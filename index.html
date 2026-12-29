@@ -1772,7 +1772,7 @@
          PAGE 2: THE BIRTHDAY CAKE
     ====================================================== -->
     <section id="page-2" class="page-section">
-      <h2 class="cake-header">KUE ULANG TAHUN KE-19</h2>
+      <h2 class="cake-header">SELAMAT ULANG TAHUN KE-19</h2>
       <div class="wish-banner" id="wishBanner">★ SEMOGA SEMUA DOA MU TERKABUL! ★</div>
 
       <div class="pixel-box cake-stage-box">
@@ -1880,13 +1880,13 @@
     <div class="pixel-box modal-card">
       <h3 id="accessModalTitle">AKSES PENYUNTINGAN</h3>
       <div class="form-group">
-        <label for="accessCodeInput">Kode sandi:</label>
-        <input type="password" id="accessCodeInput" class="pixel-input" autocomplete="current-password" />
+        <label for="accessCodeInput">Email untuk tautan login:</label>
+        <input type="email" id="accessCodeInput" class="pixel-input" autocomplete="email" placeholder="nama@email.com" />
       </div>
-      <p id="accessError" class="form-group" role="alert" hidden>Kode sandi tidak dikenali.</p>
+      <p id="accessError" class="form-group" role="status" hidden></p>
       <div class="modal-actions">
         <button class="pixel-btn sm cream" id="cancelAccessBtn">BATAL</button>
-        <button class="pixel-btn sm mint" id="unlockAccessBtn">BUKA AKSES</button>
+        <button class="pixel-btn sm mint" id="unlockAccessBtn">KIRIM TAUTAN</button>
       </div>
     </div>
   </div>
@@ -1907,9 +1907,6 @@
         <button class="pixel-btn sm cream" id="cancelModalBtn">BATAL</button>
         <button class="pixel-btn sm mint" id="saveModalBtn">SIMPAN ★</button>
       </div>
-      <button class="pixel-btn sm lavender" id="copyShareLinkBtn" style="width:100%; margin-top:10px;">
-        SALIN TAUTAN UNTUK DIBUKA DI HP
-      </button>
     </div>
   </div>
 
@@ -1945,7 +1942,9 @@
        1. APP STATE & DEFAULT BIRTHDAY CONTENT
     ============================================================ */
     const DEFAULT_NAME = "UMI";
-    const EDIT_ACCESS_CODE = "LarpingAnjir123";
+    const SUPABASE_URL = "https://puenpxjpuecdhjbartoa.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_Xi6Z-lGzASb4MPVIPklVTg_HQKD-GdE";
+    const AUTH_SESSION_KEY = "lks_birthday_editor_session";
     let editAccessGranted = false;
     const DEFAULT_LETTER =
       "Selamat ulang tahun!\n\n" +
@@ -1964,6 +1963,30 @@
         return null;
       }
     })();
+
+    function readEditorSession() {
+      try {
+        const params = new URLSearchParams(window.location.hash.slice(1));
+        const accessToken = params.get("access_token");
+        const refreshToken = params.get("refresh_token");
+        if (accessToken && refreshToken) {
+          const session = {
+            access_token: accessToken,
+            refresh_token: refreshToken,
+            expires_at: Date.now() + Number(params.get("expires_in") || 3600) * 1000
+          };
+          localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(session));
+          window.history.replaceState(null, "", window.location.pathname + window.location.search);
+          return session;
+        }
+        const cached = JSON.parse(localStorage.getItem(AUTH_SESSION_KEY) || "null");
+        return cached && cached.refresh_token ? cached : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    let authSession = readEditorSession();
 
     // Safely read customized values from localStorage (may be blocked in sandboxes)
     let savedName = null;
@@ -5347,6 +5370,80 @@
       document.addEventListener("pointerdown", retryAutoplay);
       document.addEventListener("keydown", retryAutoplay);
     })();
+    async function getFreshEditorSession() {
+      if (!authSession) return null;
+      if (authSession.expires_at > Date.now() + 60000) return authSession;
+      if (!authSession.refresh_token) return null;
+
+      const response = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=refresh_token`, {
+        method: "POST",
+        headers: { apikey: SUPABASE_PUBLISHABLE_KEY, "Content-Type": "application/json" },
+        body: JSON.stringify({ refresh_token: authSession.refresh_token })
+      });
+      if (!response.ok) {
+        authSession = null;
+        localStorage.removeItem(AUTH_SESSION_KEY);
+        return null;
+      }
+      const refreshed = await response.json();
+      authSession = {
+        access_token: refreshed.access_token,
+        refresh_token: refreshed.refresh_token,
+        expires_at: Date.now() + Number(refreshed.expires_in || 3600) * 1000
+      };
+      localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(authSession));
+      return authSession;
+    }
+
+    async function loadCloudContent() {
+      if (editAccessGranted && document.getElementById("customizeModal").classList.contains("open")) return;
+      try {
+        const session = await getFreshEditorSession();
+        const headers = { apikey: SUPABASE_PUBLISHABLE_KEY };
+        if (session?.access_token) headers.Authorization = `Bearer ${session.access_token}`;
+        const response = await fetch(
+          `${SUPABASE_URL}/rest/v1/birthday_site_content?select=recipient_name,letter_messages&id=eq.main&limit=1`,
+          { headers }
+        );
+        if (!response.ok) return;
+        const rows = await response.json();
+        const row = rows[0];
+        if (!row || !Array.isArray(row.letter_messages)) return;
+
+        state.recipientName = row.recipient_name || DEFAULT_NAME;
+        row.letter_messages.forEach((message, idx) => {
+          if (typeof message === "string" && state.letters[idx]) state.letters[idx].message = message;
+        });
+        state.letterText = state.letters[0]?.message || DEFAULT_LETTER;
+        try {
+          localStorage.setItem("capy_bday_name", state.recipientName);
+          localStorage.setItem("capy_bday_letters_v1", JSON.stringify(state.letters.map((letter) => letter.message)));
+        } catch (e) { }
+        updateDisplayedContent();
+      } catch (e) { }
+    }
+
+    async function saveCloudContent() {
+      const session = await getFreshEditorSession();
+      if (!session) throw new Error("Sesi login sudah habis. Masuk kembali lewat tautan email.");
+      const response = await fetch(`${SUPABASE_URL}/rest/v1/birthday_site_content?on_conflict=id`, {
+        method: "POST",
+        headers: {
+          apikey: SUPABASE_PUBLISHABLE_KEY,
+          Authorization: `Bearer ${session.access_token}`,
+          "Content-Type": "application/json",
+          Prefer: "resolution=merge-duplicates,return=minimal"
+        },
+        body: JSON.stringify({
+          id: "main",
+          recipient_name: state.recipientName,
+          letter_messages: state.letters.map((letter) => letter.message),
+          updated_at: new Date().toISOString()
+        })
+      });
+      if (!response.ok) throw new Error("Sinkronisasi gagal. Coba masuk kembali lewat email.");
+    }
+
     document.getElementById("editLetterBtn").addEventListener("click", openCustomizeModal);
     document.getElementById("editAccessBtn").addEventListener("click", () => {
       if (editAccessGranted) {
@@ -5358,6 +5455,7 @@
       }
       document.getElementById("accessCodeInput").value = "";
       document.getElementById("accessError").hidden = true;
+      document.getElementById("accessError").textContent = "";
       document.getElementById("accessModal").classList.add("open");
     });
     const closeAccessModal = () => document.getElementById("accessModal").classList.remove("open");
@@ -5365,16 +5463,37 @@
     document.getElementById("accessModal").addEventListener("click", (e) => {
       if (e.target.id === "accessModal") closeAccessModal();
     });
-    const unlockEditAccess = () => {
-      const entered = document.getElementById("accessCodeInput").value;
-      if (EDIT_ACCESS_CODE && entered === EDIT_ACCESS_CODE) {
+    const unlockEditAccess = async () => {
+      const accessError = document.getElementById("accessError");
+      const session = await getFreshEditorSession();
+      if (session) {
         editAccessGranted = true;
         document.body.classList.add("edit-access");
         document.getElementById("editAccessBtn").textContent = "KUNCI";
         closeAccessModal();
-        showToast("PENYUNTINGAN DIBUKA!");
-      } else {
-        document.getElementById("accessError").hidden = false;
+        showToast("AKSES PENYUNTINGAN DIBUKA!");
+        return;
+      }
+
+      const email = document.getElementById("accessCodeInput").value.trim();
+      if (!email) {
+        accessError.textContent = "Masukkan email untuk menerima tautan login.";
+        accessError.hidden = false;
+        return;
+      }
+      try {
+        const redirectTo = new URL(window.location.pathname, window.location.origin).toString();
+        const response = await fetch(`${SUPABASE_URL}/auth/v1/otp?redirect_to=${encodeURIComponent(redirectTo)}`, {
+          method: "POST",
+          headers: { apikey: SUPABASE_PUBLISHABLE_KEY, "Content-Type": "application/json" },
+          body: JSON.stringify({ email, create_user: true })
+        });
+        if (!response.ok) throw new Error("Tautan login gagal dikirim. Periksa alamat email lalu coba lagi.");
+        accessError.textContent = "Tautan login dikirim. Buka tautan dari email di perangkat ini.";
+        accessError.hidden = false;
+      } catch (error) {
+        accessError.textContent = error.message || "Tautan login gagal dikirim.";
+        accessError.hidden = false;
       }
     };
     document.getElementById("unlockAccessBtn").addEventListener("click", unlockEditAccess);
@@ -5386,7 +5505,7 @@
       if (e.target.id === "customizeModal") closeCustomizeModal();
     });
 
-    document.getElementById("saveModalBtn").addEventListener("click", () => {
+    document.getElementById("saveModalBtn").addEventListener("click", async () => {
       const editIdx = state.selectedLetterIndex !== null ? state.selectedLetterIndex : 0;
       const newName = document.getElementById("nameInput").value.trim() || DEFAULT_NAME;
       const newLetter = document.getElementById("letterInput").value.trim() || DEFAULT_LETTER;
@@ -5400,31 +5519,11 @@
       updateDisplayedContent();
       closeCustomizeModal();
       SoundEngine.fanfare();
-      showToast("SURAT DIPERBARUI! ★");
-    });
-
-    document.getElementById("copyShareLinkBtn").addEventListener("click", async () => {
-      const editIdx = state.selectedLetterIndex !== null ? state.selectedLetterIndex : 0;
-      state.recipientName = document.getElementById("nameInput").value.trim() || DEFAULT_NAME;
-      state.letters[editIdx].message = document.getElementById("letterInput").value.trim() || DEFAULT_LETTER;
-      if (editIdx === 0) state.letterText = state.letters[0].message;
       try {
-        localStorage.setItem("capy_bday_name", state.recipientName);
-        localStorage.setItem("capy_bday_letters_v1", JSON.stringify(state.letters.map((letter) => letter.message)));
-      } catch (e) { }
-      updateDisplayedContent();
-
-      const shareUrl = new URL(window.location.href);
-      shareUrl.searchParams.set("data", JSON.stringify({
-        name: state.recipientName,
-        letters: state.letters.map((letter) => letter.message)
-      }));
-
-      try {
-        await navigator.clipboard.writeText(shareUrl.toString());
-        showToast("TAUTAN TERSALIN — BUKA DI HP! ★");
+        await saveCloudContent();
+        showToast("SURAT TERSIMPAN DAN TERSINKRON! ★");
       } catch (e) {
-        window.prompt("Salin tautan ini lalu buka di HP:", shareUrl.toString());
+        showToast(e.message || "Surat tersimpan di perangkat ini saja.");
       }
     });
 
@@ -5457,13 +5556,24 @@
 
     window.addEventListener("resize", resizeConfetti);
 
-    window.onload = function () {
+    window.onload = async function () {
       resizeConfetti();
+      await loadCloudContent();
       buildRainbowTitle();
       buildLetterPicker();
       buildPhotoGrid();
       updateDisplayedContent();
       updateCandleUI();
+      if (await getFreshEditorSession()) {
+        editAccessGranted = true;
+        document.body.classList.add("edit-access");
+        document.getElementById("editAccessBtn").textContent = "KUNCI";
+      }
+      window.setInterval(loadCloudContent, 30000);
+      window.addEventListener("focus", loadCloudContent);
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") loadCloudContent();
+      });
       requestAnimationFrame(animate);
     };
   </script>
