@@ -1865,7 +1865,7 @@
       <div class="photo-grid" id="photoGrid"></div>
 
       <!-- Hidden file input for swapping real photos into any pixel frame -->
-      <input type="file" id="photoFileInput" accept="image/*" style="display:none;" />
+  <input type="file" id="photoFileInput" accept="image/jpeg,image/png,image/webp,image/gif" style="display:none;" />
 
       <div class="photo-page-actions">
         <button class="pixel-btn lavender" id="photosBackToLetterBtn">◀ SURAT</button>
@@ -2249,7 +2249,8 @@
           badge2: "★",
           badgeBg: "#FFF3B0",
           tilt: "-1.5deg",
-          uploadedSrc: null
+          uploadedSrc: null,
+          remotePath: null
         },
         {
           id: 1,
@@ -2261,7 +2262,8 @@
           badge2: "♥",
           badgeBg: "#FFD4E2",
           tilt: "1.5deg",
-          uploadedSrc: null
+          uploadedSrc: null,
+          remotePath: null
         },
         {
           id: 2,
@@ -2273,7 +2275,8 @@
           badge2: "♪",
           badgeBg: "#E4CCFF",
           tilt: "-1deg",
-          uploadedSrc: null
+          uploadedSrc: null,
+          remotePath: null
         },
         {
           id: 3,
@@ -2285,31 +2288,34 @@
           badge2: "★",
           badgeBg: "#CBEBFF",
           tilt: "1.2deg",
-          uploadedSrc: null
+          uploadedSrc: null,
+          remotePath: null
         },
         {
           id: 4,
           scene: "cake",
-          caption: "Sweet 19th!",
+          caption: "Usia 19 Manis!",
           accent: "#FFB3C6",
           tape: "#C79BFF",
           badge1: "🎂",
           badge2: "♥",
           badgeBg: "#FFE2EB",
           tilt: "-1.2deg",
-          uploadedSrc: null
+          uploadedSrc: null,
+          remotePath: null
         },
         {
           id: 5,
           scene: "crew",
-          caption: "Best Crew ♥",
+          caption: "Sahabat Terbaik ♥",
           accent: "#7BE0B8",
           tape: "#FFD54F",
           badge1: "♥",
           badge2: "★",
           badgeBg: "#C2F7E2",
           tilt: "1.5deg",
-          uploadedSrc: null
+          uploadedSrc: null,
+          remotePath: null
         }
       ],
       activePhotoIndex: null,
@@ -4749,6 +4755,7 @@
       if (!cvs || !img || !cap) return;
 
       cap.textContent = photo.caption;
+      img.alt = photo.caption;
       if (photo.uploadedSrc) {
         img.src = photo.uploadedSrc;
         img.style.display = "block";
@@ -4916,22 +4923,52 @@
       photoFileInput.click();
     }
 
-    photoFileInput.addEventListener("change", (e) => {
+    photoFileInput.addEventListener("change", async (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file || state.uploadTargetIndex === null) return;
+      const idx = state.uploadTargetIndex;
+      state.uploadTargetIndex = null;
+      if (!/^image\/(jpeg|png|webp|gif)$/.test(file.type) || file.size > 10 * 1024 * 1024) {
+        showToast("PILIH JPG, PNG, WEBP, ATAU GIF DI BAWAH 10 MB.");
+        return;
+      }
 
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        const idx = state.uploadTargetIndex;
-        state.photos[idx].uploadedSrc = ev.target.result;
+      const oldPath = state.photos[idx].remotePath;
+      const oldSrc = state.photos[idx].uploadedSrc;
+      const extension = ({ "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/gif": "gif" })[file.type];
+      const newPath = `frames/${idx + 1}/${crypto.randomUUID()}.${extension}`;
+      try {
+        const session = await getFreshEditorSession();
+        if (!session) throw new Error("Masuk kembali lewat tautan email untuk mengunggah foto.");
+        const encodedPath = newPath.split("/").map(encodeURIComponent).join("/");
+        const uploadResponse = await fetch(`${SUPABASE_URL}/storage/v1/object/birthday-photos/${encodedPath}`, {
+          method: "POST",
+          headers: {
+            apikey: SUPABASE_PUBLISHABLE_KEY,
+            Authorization: `Bearer ${session.access_token}`,
+            "Content-Type": file.type
+          },
+          body: file
+        });
+        if (!uploadResponse.ok) throw new Error("Foto gagal diunggah. Coba lagi.");
+
+        state.photos[idx].remotePath = newPath;
+        state.photos[idx].uploadedSrc = getPublicPhotoUrl(newPath);
         updatePhotoFrameUI(idx);
         if (state.activePhotoIndex === idx) {
           openPhotoModal(idx);
         }
+        await saveCloudContent();
+        if (oldPath) await deleteCloudPhoto(oldPath);
         SoundEngine.fanfare();
-        showToast("FOTO DITAMBAHKAN KE BINGKAI!");
-      };
-      reader.readAsDataURL(file);
+        showToast("FOTO TERSIMPAN DAN TERSINKRON! ★");
+      } catch (error) {
+        state.photos[idx].remotePath = oldPath;
+        state.photos[idx].uploadedSrc = oldSrc;
+        updatePhotoFrameUI(idx);
+        await deleteCloudPhoto(newPath);
+        showToast(error.message || "Foto gagal disinkronkan.");
+      }
     });
 
     document.getElementById("lightboxUploadBtn").addEventListener("click", () => {
@@ -4941,27 +4978,49 @@
       }
     });
 
-    document.getElementById("lightboxResetBtn").addEventListener("click", () => {
+    document.getElementById("lightboxResetBtn").addEventListener("click", async () => {
       if (!editAccessGranted) return;
       if (state.activePhotoIndex === null) return;
       const idx = state.activePhotoIndex;
+      const oldPath = state.photos[idx].remotePath;
+      const oldSrc = state.photos[idx].uploadedSrc;
       state.photos[idx].uploadedSrc = null;
+      state.photos[idx].remotePath = null;
       updatePhotoFrameUI(idx);
       openPhotoModal(idx);
       SoundEngine.blip();
-      showToast("SENI PIKSEL DIPULIHKAN!");
+      try {
+        await saveCloudContent();
+        if (oldPath) await deleteCloudPhoto(oldPath);
+        showToast("BINGKAI PIKSEL DIPULIHKAN DAN TERSINKRON!");
+      } catch (error) {
+        state.photos[idx].remotePath = oldPath;
+        state.photos[idx].uploadedSrc = oldSrc;
+        updatePhotoFrameUI(idx);
+        openPhotoModal(idx);
+        showToast(error.message || "Bingkai gagal disinkronkan.");
+      }
     });
 
-    document.getElementById("saveCaptionBtn").addEventListener("click", () => {
+    document.getElementById("saveCaptionBtn").addEventListener("click", async () => {
       if (!editAccessGranted) return;
       if (state.activePhotoIndex === null) return;
       const idx = state.activePhotoIndex;
-      const val = document.getElementById("lightboxCaptionInput").value.trim() || "Sweet Memory";
+      const oldCaption = state.photos[idx].caption;
+      const val = document.getElementById("lightboxCaptionInput").value.trim() || "Kenangan Manis";
       state.photos[idx].caption = val;
       updatePhotoFrameUI(idx);
       document.getElementById("photoModalTitle").textContent = `★ BINGKAI #${idx + 1}: ${val}`;
       SoundEngine.blip();
-      showToast("KETERANGAN TERSIMPAN!");
+      try {
+        await saveCloudContent();
+        showToast("KETERANGAN FOTO TERSIMPAN DAN TERSINKRON!");
+      } catch (error) {
+        state.photos[idx].caption = oldCaption;
+        updatePhotoFrameUI(idx);
+        openPhotoModal(idx);
+        showToast(error.message || "Keterangan gagal disinkronkan.");
+      }
     });
 
     document.getElementById("closePhotoModalBtn").addEventListener("click", closePhotoModal);
@@ -5395,14 +5454,36 @@
       return authSession;
     }
 
+    function getPublicPhotoUrl(path) {
+      const encodedPath = path.split("/").map(encodeURIComponent).join("/");
+      return `${SUPABASE_URL}/storage/v1/object/public/birthday-photos/${encodedPath}`;
+    }
+
+    async function deleteCloudPhoto(path) {
+      if (!path) return;
+      const session = await getFreshEditorSession();
+      if (!session) return;
+      const encodedPath = path.split("/").map(encodeURIComponent).join("/");
+      await fetch(`${SUPABASE_URL}/storage/v1/object/birthday-photos/${encodedPath}`, {
+        method: "DELETE",
+        headers: {
+          apikey: SUPABASE_PUBLISHABLE_KEY,
+          Authorization: `Bearer ${session.access_token}`
+        }
+      });
+    }
+
     async function loadCloudContent() {
-      if (editAccessGranted && document.getElementById("customizeModal").classList.contains("open")) return;
+      if (editAccessGranted && (
+        document.getElementById("customizeModal").classList.contains("open") ||
+        document.getElementById("photoModal").classList.contains("open")
+      )) return;
       try {
         const session = await getFreshEditorSession();
         const headers = { apikey: SUPABASE_PUBLISHABLE_KEY };
         if (session?.access_token) headers.Authorization = `Bearer ${session.access_token}`;
         const response = await fetch(
-          `${SUPABASE_URL}/rest/v1/birthday_site_content?select=recipient_name,letter_messages&id=eq.main&limit=1`,
+          `${SUPABASE_URL}/rest/v1/birthday_site_content?select=recipient_name,letter_messages,photos&id=eq.main&limit=1`,
           { headers }
         );
         if (!response.ok) return;
@@ -5414,6 +5495,17 @@
         row.letter_messages.forEach((message, idx) => {
           if (typeof message === "string" && state.letters[idx]) state.letters[idx].message = message;
         });
+        if (Array.isArray(row.photos)) {
+          row.photos.forEach((savedPhoto, idx) => {
+            if (!state.photos[idx] || !savedPhoto) return;
+            if (typeof savedPhoto.caption === "string") state.photos[idx].caption = savedPhoto.caption;
+            state.photos[idx].remotePath = typeof savedPhoto.path === "string" ? savedPhoto.path : null;
+            state.photos[idx].uploadedSrc = state.photos[idx].remotePath
+              ? getPublicPhotoUrl(state.photos[idx].remotePath)
+              : null;
+            updatePhotoFrameUI(idx);
+          });
+        }
         state.letterText = state.letters[0]?.message || DEFAULT_LETTER;
         try {
           localStorage.setItem("capy_bday_name", state.recipientName);
@@ -5438,6 +5530,7 @@
           id: "main",
           recipient_name: state.recipientName,
           letter_messages: state.letters.map((letter) => letter.message),
+          photos: state.photos.map((photo) => ({ caption: photo.caption, path: photo.remotePath })),
           updated_at: new Date().toISOString()
         })
       });
