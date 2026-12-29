@@ -1518,7 +1518,7 @@
     @media (max-width: 720px) {
       .photo-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 20px 14px;
+        gap: 18px 12px;
       }
 
       .letter-grid {
@@ -1528,27 +1528,78 @@
     }
 
     @media (max-width: 560px) {
-      .stage-wrapper {
-        padding-top: 118px;
-      }
-
-      .top-bar-inner {
-        justify-content: center;
-      }
-
-      .nav-tab {
-        font-size: 0.54rem;
+      .top-bar {
         padding: 7px 8px;
       }
 
+      .stage-wrapper {
+        padding: 132px 12px 28px;
+        justify-content: flex-start;
+      }
+
+      .top-bar-inner {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 7px;
+        padding: 7px;
+      }
+
+      .nav-tabs {
+        display: grid;
+        width: 100%;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 4px;
+      }
+
+      .top-tools {
+        justify-content: center;
+        width: 100%;
+      }
+
+      .nav-tab {
+        min-width: 0;
+        min-height: 38px;
+        font-size: clamp(0.4rem, 2vw, 0.52rem);
+        line-height: 1.35;
+        padding: 6px 3px;
+      }
+
       .icon-btn {
-        font-size: 0.54rem;
+        min-height: 38px;
+        font-size: clamp(0.42rem, 2.1vw, 0.52rem);
         padding: 7px 8px;
       }
 
       .pixel-btn {
         font-size: 0.64rem;
         padding: 10px 14px;
+      }
+
+      .greeting-card {
+        padding: 16px 14px;
+      }
+
+      .greeting-card p {
+        font-size: clamp(1.2rem, 5vw, 1.45rem);
+      }
+
+      .cake-stage-box {
+        padding: 13px 12px 16px;
+      }
+
+      .letter-picker-subtitle,
+      .photo-subtitle {
+        max-width: 100%;
+        line-height: 1.45;
+      }
+
+      .stationery-card {
+        padding: 20px 16px 16px;
+      }
+
+      .letter-body {
+        min-height: 120px;
+        font-size: clamp(1.3rem, 5vw, 1.55rem);
       }
 
       #heroCapyCanvas {
@@ -1562,7 +1613,7 @@
 
       .photo-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 18px 10px;
+        gap: 16px 10px;
       }
 
       .letter-grid {
@@ -1579,7 +1630,7 @@
       }
 
       .photo-caption-text {
-        font-size: 0.56rem;
+        font-size: 0.6rem;
       }
 
       .letter-actions,
@@ -1856,6 +1907,9 @@
         <button class="pixel-btn sm cream" id="cancelModalBtn">BATAL</button>
         <button class="pixel-btn sm mint" id="saveModalBtn">SIMPAN ★</button>
       </div>
+      <button class="pixel-btn sm lavender" id="copyShareLinkBtn" style="width:100%; margin-top:10px;">
+        SALIN TAUTAN UNTUK DIBUKA DI HP
+      </button>
     </div>
   </div>
 
@@ -1901,6 +1955,16 @@
       "terbang ke langit pelangi bersama asap lilin dan menjadi nyata!\n\n" +
       "Aku selalu mendukungmu!";
 
+    const sharedBirthdayData = (() => {
+      try {
+        const encoded = new URLSearchParams(window.location.search).get("data");
+        const parsed = encoded ? JSON.parse(encoded) : null;
+        return parsed && Array.isArray(parsed.letters) ? parsed : null;
+      } catch (e) {
+        return null;
+      }
+    })();
+
     // Safely read customized values from localStorage (may be blocked in sandboxes)
     let savedName = null;
     let savedLetter = null;
@@ -1912,8 +1976,8 @@
     // Centralized application state shared across all 3 pages and canvases
     const state = {
       currentPage: 1,
-      recipientName: savedName || DEFAULT_NAME,
-      letterText: savedLetter || DEFAULT_LETTER,
+      recipientName: sharedBirthdayData?.name || savedName || DEFAULT_NAME,
+      letterText: sharedBirthdayData?.letters?.[0] || savedLetter || DEFAULT_LETTER,
 
       // Page 1: Capybara Party Crew (positions inside 124x52 hero canvas)
       crew: [
@@ -4057,6 +4121,13 @@
       } else if (savedLetter) {
         state.letters[0].message = savedLetter;
       }
+      if (sharedBirthdayData) {
+        sharedBirthdayData.letters.forEach((message, idx) => {
+          if (typeof message === "string" && state.letters[idx]) {
+            state.letters[idx].message = message;
+          }
+        });
+      }
     } catch (e) { }
 
     // Shared crisp pixel-art envelope base (fits inside a 48x40 canvas)
@@ -5330,6 +5401,31 @@
       closeCustomizeModal();
       SoundEngine.fanfare();
       showToast("SURAT DIPERBARUI! ★");
+    });
+
+    document.getElementById("copyShareLinkBtn").addEventListener("click", async () => {
+      const editIdx = state.selectedLetterIndex !== null ? state.selectedLetterIndex : 0;
+      state.recipientName = document.getElementById("nameInput").value.trim() || DEFAULT_NAME;
+      state.letters[editIdx].message = document.getElementById("letterInput").value.trim() || DEFAULT_LETTER;
+      if (editIdx === 0) state.letterText = state.letters[0].message;
+      try {
+        localStorage.setItem("capy_bday_name", state.recipientName);
+        localStorage.setItem("capy_bday_letters_v1", JSON.stringify(state.letters.map((letter) => letter.message)));
+      } catch (e) { }
+      updateDisplayedContent();
+
+      const shareUrl = new URL(window.location.href);
+      shareUrl.searchParams.set("data", JSON.stringify({
+        name: state.recipientName,
+        letters: state.letters.map((letter) => letter.message)
+      }));
+
+      try {
+        await navigator.clipboard.writeText(shareUrl.toString());
+        showToast("TAUTAN TERSALIN — BUKA DI HP! ★");
+      } catch (e) {
+        window.prompt("Salin tautan ini lalu buka di HP:", shareUrl.toString());
+      }
     });
 
     // Master animation loop driven cleanly at display refresh rate
