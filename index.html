@@ -1,0 +1,5376 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ulang Tahun Kapibara Ceria! ★ Perayaan Seni Piksel</title>
+  <!-- Retro Pixel Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&family=VT323&display=swap"
+    rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       BASE & PIXEL ART DESIGN TOKENS
+    ============================================================ */
+    :root {
+      --outline: #3B2314;
+      --cream: #FFF9E8;
+      --cream-dark: #F5E6C4;
+      --pink: #FF8FB1;
+      --pink-dark: #E05A84;
+      --pink-light: #FFD4E2;
+      --gold: #FFD54F;
+      --gold-dark: #E5A91B;
+      --mint: #7BE0B8;
+      --mint-dark: #45B58A;
+      --sky: #5BB5F8;
+      --sky-dark: #388ED4;
+      --lavender: #C79BFF;
+      --lavender-dark: #9B67E0;
+      --text-main: #3B2314;
+      --text-soft: #6E4730;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      width: 100%;
+      min-height: 100%;
+      overflow-x: hidden;
+      font-family: 'VT323', monospace;
+      color: var(--text-main);
+      background-color: #B93FE0;
+      user-select: none;
+    }
+
+    /* Crisp pixel rendering for all canvases */
+    canvas {
+      image-rendering: -moz-crisp-edges;
+      image-rendering: -webkit-crisp-edges;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    /* Full-screen animated pixel sky background */
+    #skyCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover;
+      z-index: 0;
+      cursor: pointer;
+    }
+
+    /* Overlay confetti canvas for celebrations */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 40;
+      pointer-events: none;
+    }
+
+    /* ============================================================
+       PIXEL ART UI PRIMITIVES (STEPPED BORDERS & 3D BUTTONS)
+    ============================================================ */
+    .font-pixel {
+      font-family: 'Press Start 2P', monospace;
+      line-height: 1.5;
+    }
+
+    .font-silk {
+      font-family: 'Silkscreen', monospace;
+    }
+
+    .font-body {
+      font-family: 'VT323', monospace;
+      font-size: 1.5rem;
+      line-height: 1.35;
+    }
+
+    /* Classic stepped pixel-art card frame */
+    .pixel-box {
+      background: var(--cream);
+      position: relative;
+      border: 4px solid var(--outline);
+      box-shadow:
+        inset -4px -4px 0px 0px var(--cream-dark),
+        inset 4px 4px 0px 0px #FFFFFF,
+        0 6px 0 0 rgba(59, 35, 20, 0.28);
+    }
+
+    .pixel-box::before,
+    .pixel-box::after {
+      content: "";
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: var(--outline);
+      pointer-events: none;
+    }
+
+    /* Tactile 3D pixel button */
+    .pixel-btn {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.5px;
+      color: var(--outline);
+      background: var(--gold);
+      border: 4px solid var(--outline);
+      padding: 12px 18px;
+      cursor: pointer;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow:
+        inset -4px -4px 0 0 var(--gold-dark),
+        inset 4px 4px 0 0 #FFF3B0,
+        0 5px 0 0 var(--outline);
+      transition: transform 0.06s steps(2), box-shadow 0.06s steps(2);
+      text-decoration: none;
+    }
+
+    .pixel-btn:hover {
+      filter: brightness(1.05);
+      transform: translateY(-2px);
+      box-shadow:
+        inset -4px -4px 0 0 var(--gold-dark),
+        inset 4px 4px 0 0 #FFF3B0,
+        0 7px 0 0 var(--outline);
+    }
+
+    .pixel-btn:active {
+      transform: translateY(4px);
+      box-shadow:
+        inset -4px -4px 0 0 var(--gold-dark),
+        inset 4px 4px 0 0 #FFF3B0,
+        0 1px 0 0 var(--outline);
+    }
+
+    .pixel-btn.pink {
+      background: var(--pink);
+      color: #FFF;
+      text-shadow: 2px 2px 0 var(--outline);
+      box-shadow:
+        inset -4px -4px 0 0 var(--pink-dark),
+        inset 4px 4px 0 0 var(--pink-light),
+        0 5px 0 0 var(--outline);
+    }
+
+    .pixel-btn.pink:active {
+      box-shadow:
+        inset -4px -4px 0 0 var(--pink-dark),
+        inset 4px 4px 0 0 var(--pink-light),
+        0 1px 0 0 var(--outline);
+    }
+
+    .pixel-btn.mint {
+      background: var(--mint);
+      box-shadow:
+        inset -4px -4px 0 0 var(--mint-dark),
+        inset 4px 4px 0 0 #C2F7E2,
+        0 5px 0 0 var(--outline);
+    }
+
+    .pixel-btn.mint:active {
+      box-shadow:
+        inset -4px -4px 0 0 var(--mint-dark),
+        inset 4px 4px 0 0 #C2F7E2,
+        0 1px 0 0 var(--outline);
+    }
+
+    .pixel-btn.lavender {
+      background: var(--lavender);
+      color: #FFF;
+      text-shadow: 2px 2px 0 var(--outline);
+      box-shadow:
+        inset -4px -4px 0 0 var(--lavender-dark),
+        inset 4px 4px 0 0 #E4CCFF,
+        0 5px 0 0 var(--outline);
+    }
+
+    .pixel-btn.lavender:active {
+      box-shadow:
+        inset -4px -4px 0 0 var(--lavender-dark),
+        inset 4px 4px 0 0 #E4CCFF,
+        0 1px 0 0 var(--outline);
+    }
+
+    .pixel-btn.cream {
+      background: var(--cream);
+      box-shadow:
+        inset -4px -4px 0 0 var(--cream-dark),
+        inset 4px 4px 0 0 #FFFFFF,
+        0 5px 0 0 var(--outline);
+    }
+
+    .pixel-btn.cream:active {
+      box-shadow:
+        inset -4px -4px 0 0 var(--cream-dark),
+        inset 4px 4px 0 0 #FFFFFF,
+        0 1px 0 0 var(--outline);
+    }
+
+    .pixel-btn.sm {
+      font-size: 0.6rem;
+      padding: 8px 12px;
+      border-width: 3px;
+      box-shadow:
+        inset -3px -3px 0 0 rgba(0, 0, 0, 0.18),
+        inset 3px 3px 0 0 rgba(255, 255, 255, 0.45),
+        0 4px 0 0 var(--outline);
+    }
+
+    .pixel-btn.sm:active {
+      transform: translateY(3px);
+      box-shadow:
+        inset -3px -3px 0 0 rgba(0, 0, 0, 0.18),
+        inset 3px 3px 0 0 rgba(255, 255, 255, 0.45),
+        0 1px 0 0 var(--outline);
+    }
+
+    /* ============================================================
+       TOP RETRO NAVIGATION BAR
+    ============================================================ */
+    .top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      pointer-events: none;
+    }
+
+    .top-bar-inner {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      pointer-events: auto;
+      background: rgba(255, 249, 232, 0.94);
+      border: 4px solid var(--outline);
+      padding: 8px 12px;
+      box-shadow:
+        inset -3px -3px 0 0 var(--cream-dark),
+        inset 3px 3px 0 0 #FFFFFF,
+        0 5px 0 0 rgba(59, 35, 20, 0.25);
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-tab {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.62rem;
+      padding: 8px 10px;
+      border: 3px solid var(--outline);
+      background: #FFF;
+      color: var(--outline);
+      cursor: pointer;
+      transition: transform 0.08s steps(2);
+      box-shadow: 0 3px 0 0 var(--outline);
+    }
+
+    .nav-tab:hover {
+      background: #FFF3C4;
+    }
+
+    .nav-tab.active {
+      background: var(--pink);
+      color: #FFF;
+      text-shadow: 2px 2px 0 var(--outline);
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 0 var(--outline);
+    }
+
+    .top-tools {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.6rem;
+      padding: 8px 10px;
+      border: 3px solid var(--outline);
+      background: var(--mint);
+      color: var(--outline);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 3px 0 0 var(--outline);
+    }
+
+    .icon-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 0 var(--outline);
+    }
+
+    .icon-btn.muted {
+      background: #E8DFD1;
+      color: #7A6352;
+    }
+
+    .music-opt-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .icon-btn.music-opt-btn {
+      background: var(--gold);
+      color: var(--outline);
+    }
+
+    .icon-btn.music-opt-btn.playing {
+      background: var(--pink);
+      color: #FFF;
+      text-shadow: 2px 2px 0 var(--outline);
+    }
+
+    .music-menu {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      width: min(304px, calc(100vw - 28px));
+      background: var(--cream);
+      border: 4px solid var(--outline);
+      padding: 12px;
+      z-index: 60;
+      color: var(--text-main);
+      box-shadow:
+        inset -4px -4px 0 0 var(--cream-dark),
+        inset 4px 4px 0 0 #FFFFFF,
+        0 6px 0 0 rgba(59, 35, 20, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .music-menu[hidden] {
+      display: none;
+    }
+
+    .music-menu-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 6px;
+      border-bottom: 3px dashed var(--outline);
+    }
+
+    .music-menu-title {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.6rem;
+      color: var(--outline);
+    }
+
+    .music-badge {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.48rem;
+      padding: 4px 6px;
+      border: 2px solid var(--outline);
+      background: #E8DFD1;
+      color: #7A6352;
+    }
+
+    .music-badge.playing {
+      background: var(--mint);
+      color: var(--outline);
+    }
+
+    .music-badge.paused {
+      background: var(--gold);
+      color: var(--outline);
+    }
+
+    .music-now {
+      background: #FFFFFF;
+      border: 3px solid var(--outline);
+      padding: 7px 9px;
+      text-align: left;
+    }
+
+    .music-now-title {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.54rem;
+      line-height: 1.45;
+      color: var(--pink-dark);
+      overflow-wrap: anywhere;
+    }
+
+    .music-now-artist {
+      font-family: 'VT323', monospace;
+      font-size: 1.15rem;
+      line-height: 1.1;
+      color: var(--text-soft);
+      margin-top: 2px;
+    }
+
+    .music-track-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .music-track-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 9px;
+      text-align: left;
+      background: #FFFFFF;
+      border: 3px solid var(--outline);
+      color: var(--outline);
+      cursor: pointer;
+      box-shadow: 0 3px 0 0 var(--outline);
+    }
+
+    .music-track-btn:hover {
+      background: #FFF3C4;
+    }
+
+    .music-track-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 0 var(--outline);
+    }
+
+    .music-track-btn.active {
+      background: var(--pink);
+      color: #FFFFFF;
+      text-shadow: 1px 1px 0 var(--outline);
+    }
+
+    .music-track-btn.off-btn {
+      background: var(--cream-dark);
+    }
+
+    .music-track-btn.off-btn.active {
+      background: #E8DFD1;
+      color: #7A6352;
+      text-shadow: none;
+    }
+
+    .music-track-meta {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .music-track-name {
+      font-family: 'Silkscreen', monospace;
+      font-size: 0.72rem;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+    }
+
+    .music-track-artist {
+      font-family: 'VT323', monospace;
+      font-size: 1.05rem;
+      line-height: 1.05;
+      opacity: 0.85;
+    }
+
+    .music-track-mark {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.52rem;
+      flex-shrink: 0;
+    }
+
+    .music-controls {
+      display: grid;
+      grid-template-columns: 40px 1fr 40px auto;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .music-ctrl-btn {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.5rem;
+      padding: 8px 6px;
+      background: var(--gold);
+      border: 3px solid var(--outline);
+      color: var(--outline);
+      cursor: pointer;
+      box-shadow: 0 3px 0 0 var(--outline);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .music-ctrl-btn:hover {
+      filter: brightness(1.05);
+    }
+
+    .music-ctrl-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 0 var(--outline);
+    }
+
+    .music-ctrl-btn.primary {
+      background: var(--mint);
+    }
+
+    .music-ctrl-btn.loop-on {
+      background: var(--lavender);
+      color: #FFFFFF;
+      text-shadow: 1px 1px 0 var(--outline);
+    }
+
+    .music-ctrl-btn.loop-off {
+      background: #E8DFD1;
+      color: #7A6352;
+    }
+
+    .music-slider-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .music-slider-label {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.46rem;
+      color: var(--outline);
+      min-width: 30px;
+    }
+
+    .music-time {
+      font-family: 'VT323', monospace;
+      font-size: 1.05rem;
+      color: var(--text-soft);
+      text-align: right;
+      min-width: 72px;
+      white-space: nowrap;
+    }
+
+    .music-range {
+      flex: 1;
+      min-width: 0;
+      -webkit-appearance: none;
+      appearance: none;
+      height: 12px;
+      background: #FFFFFF;
+      border: 2px solid var(--outline);
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .music-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 18px;
+      background: var(--pink);
+      border: 2px solid var(--outline);
+      cursor: pointer;
+    }
+
+    .music-range::-moz-range-thumb {
+      width: 12px;
+      height: 16px;
+      border-radius: 0;
+      background: var(--pink);
+      border: 2px solid var(--outline);
+      cursor: pointer;
+    }
+
+    .music-vol-pct {
+      font-family: 'VT323', monospace;
+      font-size: 1.05rem;
+      color: var(--text-soft);
+      min-width: 34px;
+      text-align: right;
+    }
+
+    .music-error {
+      font-family: 'VT323', monospace;
+      font-size: 1.08rem;
+      line-height: 1.15;
+      color: #B3261E;
+      background: #FFE5E5;
+      border: 2px solid var(--outline);
+      padding: 5px 7px;
+      text-align: left;
+    }
+
+    .music-error[hidden] {
+      display: none;
+    }
+
+    .icon-btn:focus-visible,
+    .music-track-btn:focus-visible,
+    .music-ctrl-btn:focus-visible,
+    .music-range:focus-visible {
+      outline: 3px dashed var(--sky-dark);
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 600px) {
+      .music-menu {
+        position: fixed;
+        top: 108px;
+        left: 14px;
+        right: 14px;
+        width: auto;
+      }
+    }
+
+    /* ============================================================
+       MAIN STAGE & PAGE TRANSITIONS
+    ============================================================ */
+    .stage-wrapper {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      width: 100%;
+      padding: 88px 16px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .page-section {
+      display: none;
+      width: 100%;
+      max-width: 760px;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      pointer-events: auto;
+      animation: pixelPopIn 0.35s steps(5) forwards;
+    }
+
+    .page-section.active {
+      display: flex;
+    }
+
+    @keyframes pixelPopIn {
+      0% {
+        opacity: 0;
+        transform: translateY(16px) scale(0.96);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* ============================================================
+       PAGE 1: HAPPY BIRTHDAY GREETING
+    ============================================================ */
+    .rainbow-header {
+      position: relative;
+      margin-bottom: 12px;
+      padding: 6px 12px;
+    }
+
+    .rainbow-title {
+      font-family: 'Press Start 2P', monospace;
+      font-size: clamp(1.25rem, 4.4vw, 2.35rem);
+      line-height: 1.4;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2px;
+      filter: drop-shadow(0 5px 0 var(--outline));
+    }
+
+    .rainbow-letter {
+      display: inline-block;
+      -webkit-text-stroke: 2px var(--outline);
+      text-shadow:
+        3px 0 0 var(--outline),
+        -3px 0 0 var(--outline),
+        0 3px 0 var(--outline),
+        0 -3px 0 var(--outline);
+      animation: letterBounce 1.4s steps(4) infinite;
+    }
+
+    @keyframes letterBounce {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-7px);
+      }
+    }
+
+    .capy-hero-area {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 6px 0 12px;
+    }
+
+    .speech-bubble {
+      position: relative;
+      background: #FFFFFF;
+      border: 4px solid var(--outline);
+      padding: 10px 16px;
+      margin-bottom: 14px;
+      font-family: 'Press Start 2P', monospace;
+      font-size: clamp(0.62rem, 2vw, 0.78rem);
+      color: var(--outline);
+      box-shadow: 0 4px 0 0 rgba(59, 35, 20, 0.25);
+      animation: floatGentle 2.2s steps(4) infinite;
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .speech-bubble::after {
+      content: "";
+      position: absolute;
+      bottom: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 10px solid transparent;
+      border-right: 10px solid transparent;
+      border-top: 12px solid var(--outline);
+    }
+
+    .speech-bubble::before {
+      content: "";
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 7px solid transparent;
+      border-right: 7px solid transparent;
+      border-top: 9px solid #FFFFFF;
+      z-index: 1;
+    }
+
+    #heroCapyCanvas {
+      width: min(480px, 94vw);
+      height: auto;
+      aspect-ratio: 124 / 52;
+      cursor: pointer;
+      filter: drop-shadow(0 8px 0 rgba(59, 35, 20, 0.2));
+    }
+
+    .waddle-bar {
+      width: 100%;
+      margin-top: 10px;
+      display: flex;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    #waddleCapyCanvas {
+      width: 100%;
+      max-width: 520px;
+      height: auto;
+      aspect-ratio: 130 / 22;
+      cursor: pointer;
+    }
+
+    .tap-hint {
+      font-family: 'Silkscreen', monospace;
+      font-size: 0.78rem;
+      color: var(--outline);
+      background: rgba(255, 255, 255, 0.8);
+      border: 2px solid var(--outline);
+      padding: 3px 10px;
+      margin-top: 6px;
+    }
+
+    .greeting-card {
+      width: 100%;
+      max-width: 600px;
+      padding: 18px 22px;
+      margin-top: 10px;
+    }
+
+    .greeting-card h2 {
+      font-family: 'Press Start 2P', monospace;
+      font-size: clamp(0.85rem, 2.5vw, 1.1rem);
+      color: var(--pink-dark);
+      margin-bottom: 10px;
+    }
+
+    .greeting-card p {
+      font-size: clamp(1.3rem, 3vw, 1.55rem);
+      color: var(--text-soft);
+      margin-bottom: 16px;
+    }
+
+    .cta-bounce {
+      animation: ctaBob 1.6s steps(4) infinite;
+    }
+
+    @keyframes ctaBob {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-4px);
+      }
+    }
+
+    @keyframes floatGentle {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-5px);
+      }
+    }
+
+    /* ============================================================
+       PAGE 2: THE BIRTHDAY CAKE
+    ============================================================ */
+    .cake-header {
+      font-family: 'Press Start 2P', monospace;
+      font-size: clamp(1rem, 3.2vw, 1.5rem);
+      color: #FFF;
+      text-shadow:
+        3px 3px 0 var(--outline),
+        -2px -2px 0 var(--outline),
+        2px -2px 0 var(--outline),
+        -2px 2px 0 var(--outline),
+        0 6px 0 rgba(59, 35, 20, 0.35);
+      margin-bottom: 8px;
+    }
+
+    .wish-banner {
+      display: none;
+      background: var(--gold);
+      border: 4px solid var(--outline);
+      padding: 10px 18px;
+      margin-bottom: 10px;
+      font-family: 'Press Start 2P', monospace;
+      font-size: clamp(0.68rem, 2.2vw, 0.9rem);
+      color: var(--outline);
+      box-shadow: 0 5px 0 0 var(--outline);
+      animation: pixelPopIn 0.3s steps(4) forwards;
+    }
+
+    .wish-banner.show {
+      display: inline-block;
+    }
+
+    .cake-stage-box {
+      padding: 16px 20px 20px;
+      width: 100%;
+      max-width: 620px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    #cakeSceneCanvas {
+      width: min(490px, 94vw);
+      height: auto;
+      aspect-ratio: 160 / 120;
+      cursor: pointer;
+      display: block;
+    }
+
+    .candle-status {
+      font-family: 'Silkscreen', monospace;
+      font-size: 0.85rem;
+      color: var(--text-soft);
+      margin: 8px 0 14px;
+    }
+
+    .cake-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    /* ============================================================
+       PAGE 3: THE BIRTHDAY LETTER
+    ============================================================ */
+    .envelope-view {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      margin-top: 10px;
+    }
+
+    .envelope-view.hidden {
+      display: none;
+    }
+
+    #envelopeCanvas {
+      width: min(300px, 80vw);
+      height: auto;
+      aspect-ratio: 6 / 5;
+      cursor: pointer;
+      animation: floatGentle 2.4s steps(4) infinite;
+      filter: drop-shadow(0 10px 0 rgba(59, 35, 20, 0.22));
+    }
+
+    .letter-view {
+      display: none;
+      width: 100%;
+      max-width: 640px;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      animation: pixelPopIn 0.4s steps(5) forwards;
+    }
+
+    .letter-view.show {
+      display: flex;
+    }
+
+    .stationery-card {
+      width: 100%;
+      background: #FFFDF5;
+      border: 4px solid var(--outline);
+      padding: 26px 24px 20px;
+      text-align: left;
+      position: relative;
+      box-shadow:
+        inset 0 0 0 6px var(--pink-light),
+        inset 0 0 0 10px #FFFDF5,
+        0 8px 0 0 rgba(59, 35, 20, 0.28);
+      cursor: pointer;
+    }
+
+    .stationery-corners {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      border-bottom: 3px dashed var(--pink);
+      padding-bottom: 10px;
+    }
+
+    .stationery-badge-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .letter-stamp-canvas {
+      width: 48px;
+      height: 40px;
+      border: 2px solid var(--outline);
+      background: #FFF9E8;
+      padding: 2px;
+      box-shadow: 0 2px 0 0 rgba(59, 35, 20, 0.22);
+    }
+
+    .letter-title {
+      font-family: 'Press Start 2P', monospace;
+      font-size: clamp(0.75rem, 2.4vw, 0.98rem);
+      color: var(--pink-dark);
+    }
+
+    .letter-body {
+      font-family: 'VT323', monospace;
+      font-size: clamp(1.35rem, 3.2vw, 1.65rem);
+      line-height: 1.45;
+      color: var(--outline);
+      white-space: pre-wrap;
+      min-height: 160px;
+    }
+
+    .letter-footer {
+      margin-top: 16px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      border-top: 3px dashed var(--pink);
+      padding-top: 12px;
+    }
+
+    .letter-sign {
+      font-family: 'Silkscreen', monospace;
+      font-size: 0.85rem;
+      color: var(--pink-dark);
+      text-align: center;
+      flex: 1;
+    }
+
+    .mini-capy-canvas {
+      width: 72px;
+      height: 72px;
+      flex-shrink: 0;
+    }
+
+    .letter-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .access-only { display: none !important; }
+    body.edit-access .access-only { display: inline-flex !important; }
+    body.edit-access .access-row { display: flex !important; }
+
+    /* 12-Letter Pixel Selector Grid on Page 3 */
+    .letter-picker-view {
+      width: 100%;
+      max-width: 760px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: pixelPopIn 0.3s steps(4) forwards;
+    }
+
+    .letter-picker-view.hidden {
+      display: none;
+    }
+
+    .letter-picker-subtitle {
+      font-family: 'Silkscreen', monospace;
+      font-size: 0.78rem;
+      color: var(--outline);
+      background: rgba(255, 249, 232, 0.94);
+      border: 3px solid var(--outline);
+      padding: 6px 14px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 0 0 rgba(59, 35, 20, 0.25);
+    }
+
+    .letter-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .letter-card {
+      position: relative;
+      background: var(--cream);
+      border: 4px solid var(--outline);
+      padding: 10px 8px 9px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform 0.1s steps(2), box-shadow 0.1s steps(2);
+      box-shadow:
+        inset 0 0 0 3px var(--card-accent, var(--pink-light)),
+        0 5px 0 0 var(--outline);
+    }
+
+    .letter-card:hover {
+      transform: translateY(-4px);
+      background: #FFFFFF;
+      box-shadow:
+        inset 0 0 0 3px var(--card-accent, var(--pink-light)),
+        0 9px 0 0 var(--outline);
+    }
+
+    .letter-card:active {
+      transform: translateY(3px);
+      box-shadow:
+        inset 0 0 0 3px var(--card-accent, var(--pink-light)),
+        0 2px 0 0 var(--outline);
+    }
+
+    .letter-card.opened {
+      background: #FFF6E0;
+    }
+
+    .letter-card-num {
+      position: absolute;
+      top: -8px;
+      left: -8px;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.5rem;
+      background: var(--card-accent, var(--gold));
+      color: var(--outline);
+      border: 3px solid var(--outline);
+      padding: 3px 5px;
+      box-shadow: 0 2px 0 0 var(--outline);
+    }
+
+    .letter-card-status {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.46rem;
+      background: var(--mint);
+      color: var(--outline);
+      border: 3px solid var(--outline);
+      padding: 3px 5px;
+      box-shadow: 0 2px 0 0 var(--outline);
+      display: none;
+    }
+
+    .letter-card.opened .letter-card-status {
+      display: block;
+    }
+
+    .letter-card-canvas {
+      width: 100%;
+      max-width: 120px;
+      height: auto;
+      aspect-ratio: 48 / 40;
+      display: block;
+    }
+
+    .letter-card-label {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.54rem;
+      color: var(--outline);
+      letter-spacing: 0.4px;
+      text-align: center;
+    }
+
+    .envelope-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    /* ============================================================
+       PAGE 4: PIXEL PHOTO COLLECTION (DECORATED FRAMES)
+    ============================================================ */
+    .photo-subtitle {
+      font-family: 'Silkscreen', monospace;
+      font-size: 0.8rem;
+      color: var(--outline);
+      background: rgba(255, 249, 232, 0.92);
+      border: 3px solid var(--outline);
+      padding: 6px 14px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 0 0 rgba(59, 35, 20, 0.25);
+    }
+
+    .photo-grid {
+      width: 100%;
+      max-width: 760px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px 18px;
+      margin-bottom: 22px;
+      padding: 6px 2px;
+    }
+
+    /* Individual stepped pixel-art photo frame */
+    .pixel-photo-frame {
+      position: relative;
+      background: #FFFDF5;
+      border: 4px solid var(--outline);
+      padding: 12px 10px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      transition: transform 0.12s steps(3), box-shadow 0.12s steps(3);
+      box-shadow:
+        inset 0 0 0 4px var(--frame-accent, var(--pink-light)),
+        inset 0 0 0 7px #FFFDF5,
+        0 6px 0 0 var(--outline),
+        0 10px 0 0 rgba(59, 35, 20, 0.2);
+    }
+
+    .pixel-photo-frame:hover {
+      transform: translateY(-5px) rotate(var(--tilt-hover, 0deg));
+      box-shadow:
+        inset 0 0 0 4px var(--frame-accent, var(--pink-light)),
+        inset 0 0 0 7px #FFFDF5,
+        0 10px 0 0 var(--outline),
+        0 14px 0 0 rgba(59, 35, 20, 0.22);
+    }
+
+    /* Decorative pixel masking tape on top of each frame */
+    .pixel-tape {
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 58px;
+      height: 16px;
+      background: var(--tape-color, var(--pink));
+      border: 3px solid var(--outline);
+      box-shadow:
+        inset 0 3px 0 0 rgba(255, 255, 255, 0.45),
+        inset 0 -3px 0 0 rgba(0, 0, 0, 0.12);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    /* Pixel corner studs / charms pinned to the frame corners */
+    .frame-corner-badge {
+      position: absolute;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.58rem;
+      line-height: 1;
+      width: 22px;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--badge-bg, var(--gold));
+      color: var(--badge-fg, var(--outline));
+      border: 3px solid var(--outline);
+      box-shadow: 0 2px 0 0 var(--outline);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .frame-corner-badge.tl {
+      top: -8px;
+      left: -8px;
+    }
+
+    .frame-corner-badge.br {
+      bottom: 32px;
+      right: -8px;
+    }
+
+    /* Inner pixel mat & photo window (fits pixel canvas or uploaded photo) */
+    .photo-window {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border: 4px solid var(--outline);
+      background: #2C1D38;
+      overflow: hidden;
+      box-shadow:
+        inset 3px 3px 0 0 rgba(255, 255, 255, 0.35),
+        inset -3px -3px 0 0 rgba(59, 35, 20, 0.25);
+    }
+
+    /* Pixel inner corner notches inside the photo window */
+    .photo-window::before,
+    .photo-window::after {
+      content: "";
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: var(--outline);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .photo-window::before {
+      top: 0;
+      left: 0;
+      box-shadow: calc(100% - 6px) 0 0 0 transparent;
+    }
+
+    .photo-window::after {
+      bottom: 0;
+      right: 0;
+    }
+
+    .photo-window canvas,
+    .photo-window img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .photo-caption-bar {
+      width: 100%;
+      margin-top: 9px;
+      padding: 4px 4px 2px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      border-top: 2px dashed var(--frame-accent, var(--pink));
+    }
+
+    .photo-caption-text {
+      font-family: 'Silkscreen', monospace;
+      font-size: 0.66rem;
+      color: var(--outline);
+      text-align: left;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex: 1;
+    }
+
+    .photo-upload-mini {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.5rem;
+      background: var(--cream);
+      color: var(--outline);
+      border: 2px solid var(--outline);
+      padding: 4px 6px;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 2px 0 0 var(--outline);
+    }
+
+    .photo-upload-mini:hover {
+      background: var(--gold);
+    }
+
+    .photo-upload-mini:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    .photo-page-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    /* Deluxe Pixel Photo Lightbox Modal */
+    .lightbox-card {
+      width: 100%;
+      max-width: 520px;
+      padding: 18px;
+      text-align: center;
+      animation: pixelPopIn 0.25s steps(4) forwards;
+    }
+
+    .lightbox-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border: 4px solid var(--outline);
+      background: #2C1D38;
+      overflow: hidden;
+      margin-bottom: 12px;
+      box-shadow:
+        0 0 0 4px var(--pink-light),
+        0 0 0 8px var(--outline);
+    }
+
+    .lightbox-frame canvas,
+    .lightbox-frame img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .lightbox-caption-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 14px 0 12px;
+    }
+
+    .lightbox-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .access-row { display: none !important; }
+
+    /* ============================================================
+       CUSTOMIZE MODAL (PIXEL STYLE)
+    ============================================================ */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(59, 35, 20, 0.62);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 500px;
+      padding: 20px;
+      text-align: left;
+      animation: pixelPopIn 0.25s steps(4) forwards;
+    }
+
+    .modal-card h3 {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.9rem;
+      color: var(--pink-dark);
+      margin-bottom: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-family: 'Silkscreen', monospace;
+      font-size: 0.8rem;
+      margin-bottom: 6px;
+      color: var(--outline);
+    }
+
+    .pixel-input,
+    .pixel-textarea {
+      width: 100%;
+      font-family: 'VT323', monospace;
+      font-size: 1.35rem;
+      padding: 8px 10px;
+      border: 3px solid var(--outline);
+      background: #FFFFFF;
+      color: var(--outline);
+      outline: none;
+    }
+
+    .pixel-textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    /* Toast notification (replaces alert) */
+    .pixel-toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      z-index: 70;
+      background: var(--outline);
+      color: #FFF;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.65rem;
+      padding: 10px 16px;
+      border: 3px solid #FFF;
+      opacity: 0;
+      transition: transform 0.25s steps(4), opacity 0.25s steps(4);
+      pointer-events: none;
+    }
+
+    .pixel-toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* Responsive tweaks for smaller phones */
+    @media (max-width: 720px) {
+      .photo-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px 14px;
+      }
+
+      .letter-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .stage-wrapper {
+        padding-top: 118px;
+      }
+
+      .top-bar-inner {
+        justify-content: center;
+      }
+
+      .nav-tab {
+        font-size: 0.54rem;
+        padding: 7px 8px;
+      }
+
+      .icon-btn {
+        font-size: 0.54rem;
+        padding: 7px 8px;
+      }
+
+      .pixel-btn {
+        font-size: 0.64rem;
+        padding: 10px 14px;
+      }
+
+      #heroCapyCanvas {
+        width: 96vw;
+      }
+
+      .mini-capy-canvas {
+        width: 56px;
+        height: 56px;
+      }
+
+      .photo-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px 10px;
+      }
+
+      .letter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px 10px;
+      }
+
+      .letter-card-label {
+        font-size: 0.5rem;
+      }
+
+      .pixel-photo-frame {
+        padding: 10px 7px 8px;
+      }
+
+      .photo-caption-text {
+        font-size: 0.56rem;
+      }
+
+      .letter-actions,
+      .photo-page-actions {
+        width: 100%;
+        gap: 8px;
+      }
+
+      .letter-actions .pixel-btn,
+      .photo-page-actions .pixel-btn {
+        flex: 1 1 calc(50% - 8px);
+        min-width: 0;
+        padding: 10px 8px;
+        line-height: 1.35;
+      }
+
+      .modal-backdrop {
+        align-items: flex-end;
+        padding: 10px;
+      }
+
+      .modal-card,
+      .lightbox-card {
+        max-height: calc(100dvh - 20px);
+        overflow-y: auto;
+        padding: 14px;
+      }
+
+      .modal-card h3 { font-size: 0.76rem; }
+
+      .lightbox-caption-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .lightbox-caption-row .pixel-btn { width: 100%; }
+
+      .modal-actions { justify-content: stretch; }
+      .modal-actions .pixel-btn { flex: 1; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Animated Pixel Sky & Interactive Balloons Canvas -->
+  <canvas id="skyCanvas" title="Klik balon di langit untuk membuatnya memantul!"></canvas>
+  <!-- Celebration Pixel Confetti Canvas -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Compact Retro Top Navigation Bar -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <nav class="nav-tabs" aria-label="Halaman Ulang Tahun">
+        <button class="nav-tab active" data-page="1">1. ULANG TAHUN</button>
+        <button class="nav-tab" data-page="2">2. KUE</button>
+        <button class="nav-tab" data-page="3">3. SURAT</button>
+        <button class="nav-tab" data-page="4">4. FOTO</button>
+      </nav>
+      <div class="top-tools">
+        <button type="button" class="icon-btn" id="editAccessBtn" aria-label="Buka akses penyuntingan">AKSES</button>
+        <button id="musicToggleBtn" class="icon-btn muted" title="Aktifkan atau nonaktifkan musik ulang tahun 8-bit dan efek suara">
+          <span id="musicIcon">♪</span> <span id="musicLabel">EFEK MATI</span>
+        </button>
+        <div class="music-opt-wrap" id="musicOptionWrap">
+          <button type="button" id="musicOptionBtn" class="icon-btn music-opt-btn" aria-haspopup="true"
+            aria-expanded="false" aria-controls="musicMenu" title="Pilih lagu latar">
+            <span id="musicOptionIcon">♫</span> <span id="musicOptionLabel">MUSIK</span> <span
+              id="musicOptionCaret">▾</span>
+          </button>
+          <div class="music-menu" id="musicMenu" role="region" aria-label="Pilihan Musik" hidden>
+            <div class="music-menu-head">
+              <span class="music-menu-title">♫ MUSIK</span>
+              <span class="music-badge" id="musicBadge">MATI</span>
+            </div>
+            <div class="music-now">
+              <div class="music-now-title" id="musicNowTitle">Belum ada lagu dipilih</div>
+              <div class="music-now-artist" id="musicNowArtist">Pilih lagu di bawah</div>
+            </div>
+            <div class="music-track-list" id="musicTrackList"></div>
+            <div class="music-controls">
+              <button type="button" class="music-ctrl-btn" id="musicPrevBtn" title="Previous song"
+                aria-label="Previous song">⏮</button>
+              <button type="button" class="music-ctrl-btn primary" id="musicPlayPauseBtn">▶ PUTAR</button>
+              <button type="button" class="music-ctrl-btn" id="musicNextBtn" title="Next song"
+                aria-label="Next song">⏭</button>
+              <button type="button" class="music-ctrl-btn loop-on" id="musicLoopBtn" aria-pressed="true"
+                title="Aktifkan atau nonaktifkan pengulangan lagu">↻ ULANG</button>
+            </div>
+            <div class="music-slider-row">
+              <input type="range" id="musicSeek" class="music-range" min="0" max="100" step="0.1" value="0"
+                aria-label="Progres lagu" />
+              <span class="music-time" id="musicTime">0:00 / 0:00</span>
+            </div>
+            <div class="music-slider-row">
+              <span class="music-slider-label">VOLUME</span>
+              <input type="range" id="musicVolume" class="music-range" min="0" max="1" step="0.05" value="0.7"
+                aria-label="Volume musik" />
+              <span class="music-vol-pct" id="musicVolPct">70%</span>
+            </div>
+            <div class="music-error" id="musicError" hidden></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Stage -->
+  <main class="stage-wrapper">
+
+    <!-- ======================================================
+         PAGE 1: HAPPY BIRTHDAY GREETING
+    ====================================================== -->
+    <section id="page-1" class="page-section active">
+      <div class="rainbow-header">
+        <h1 class="rainbow-title" id="rainbowTitle" aria-label="SELAMAT ULANG TAHUN!"></h1>
+      </div>
+
+      <div class="capy-hero-area">
+        <div class="speech-bubble" id="capySpeech">Selamat Ulang Tahun! ★</div>
+        <canvas id="heroCapyCanvas" width="124" height="52" title="Klik kapibara mana saja!"></canvas>
+        <div class="tap-hint">★ Klik kapibara atau pantulkan balon di langit! ★</div>
+      </div>
+
+      <div class="pixel-box greeting-card">
+        <h2>UNTUK <span class="recipient-name-display">TEMAN</span>,</h2>
+        <p>
+          Semoga ulang tahunmu penuh kemanisan dan kebahagiaan! Semoga harimu juga dipenuhi keberuntungan, kedamaian, serta ketenangan tanpa batas ala kapibara!
+        </p>
+        <button class="pixel-btn pink cta-bounce" id="goToCakeBtn">
+          KE KUE ▶
+        </button>
+        <div class="waddle-bar">
+          <canvas id="waddleCapyCanvas" width="130" height="22" title="Klik bayi kapibara yang sedang berjalan!"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         PAGE 2: THE BIRTHDAY CAKE
+    ====================================================== -->
+    <section id="page-2" class="page-section">
+      <h2 class="cake-header">KUE ULANG TAHUN KE-19</h2>
+      <div class="wish-banner" id="wishBanner">★ SEMOGA SEMUA DOA MU TERKABUL! ★</div>
+
+      <div class="pixel-box cake-stage-box">
+        <canvas id="cakeSceneCanvas" width="160" height="120"
+          title="Klik kue untuk meniup 19 lilin!"></canvas>
+        <div class="candle-status" id="candleStatus">
+          19 lilin menyala — Klik kue untuk meniupnya!
+        </div>
+        <div class="cake-controls">
+          <button class="pixel-btn cream" id="relightBtn" style="display:none;">
+            ↻ NYALAKAN LAGI
+          </button>
+          <button class="pixel-btn pink" id="goToLetterBtn">
+            BACA SURATMU ▶
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         PAGE 3: THE BIRTHDAY LETTER
+    ====================================================== -->
+    <section id="page-3" class="page-section">
+      <!-- 12 Pixel-Art Letter Selector View -->
+      <div id="letterPickerView" class="letter-picker-view">
+        <h2 class="cake-header">PILIH SURAT UNTUK DIBUKA!</h2>
+        <div class="letter-picker-subtitle" id="letterPickerSubtitle">
+          ★ Pilih satu dari 12 surat piksel untuk dibuka! (0/12 dibuka) ★
+        </div>
+        <div class="letter-grid" id="letterGrid"></div>
+        <div class="letter-actions">
+          <button class="pixel-btn pink" id="pickerToPhotosBtn">ALBUM FOTO ▶</button>
+          <button class="pixel-btn cream" id="pickerBackToCakeBtn">◀ KEMBALI KE KUE</button>
+        </div>
+      </div>
+
+      <!-- Sealed Envelope View (Themed to the Chosen Pixel-Art Letter) -->
+      <div id="envelopeView" class="envelope-view hidden">
+        <h2 class="cake-header" id="envelopeHeading">KIRIMAN ISTIMEWA!</h2>
+        <canvas id="envelopeCanvas" width="48" height="40" title="Klik untuk membuka surat ulang tahun ini!"></canvas>
+        <div class="envelope-actions">
+          <button class="pixel-btn cream" id="envelopeBackToPickerBtn">◀ SEMUA 12 SURAT</button>
+          <button class="pixel-btn pink cta-bounce" id="openLetterBtn">
+            ✉ BUKA SURAT
+          </button>
+        </div>
+      </div>
+
+      <!-- Opened Stationery Letter View -->
+      <div id="letterView" class="letter-view">
+        <div class="stationery-card" id="stationeryCard" title="Klik untuk menampilkan seluruh pesan">
+          <div class="stationery-corners">
+            <span class="letter-title" id="letterCardHeading">🍓 DEAR <span
+                class="recipient-name-display">FRIEND</span>,</span>
+            <div class="stationery-badge-wrap">
+              <span class="font-pixel" id="letterCardBadge" style="font-size:0.6rem; color:#FF5C8A;">#01 ★</span>
+              <canvas id="letterStampCanvas" class="letter-stamp-canvas" width="48" height="40"
+                title="Selected pixel letter stamp"></canvas>
+            </div>
+          </div>
+          <div class="letter-body" id="letterBodyText"></div>
+          <div class="letter-footer">
+            <canvas id="miniCapyLeftCanvas" class="mini-capy-canvas" width="28" height="28"></canvas>
+            <div class="letter-sign">
+              Dengan pelukan kapibara yang hangat,<br />
+              ★ Sahabat Ulang Tahunmu ★
+            </div>
+            <canvas id="miniCapyRightCanvas" class="mini-capy-canvas" width="28" height="28"></canvas>
+          </div>
+        </div>
+
+        <div class="letter-actions">
+          <button class="pixel-btn mint" id="letterBackToPickerBtn">✉ SEMUA 12 SURAT</button>
+          <button class="pixel-btn sm cream" id="prevLetterBtn">◀ SEBELUMNYA</button>
+          <button class="pixel-btn sm cream" id="nextLetterBtn">BERIKUTNYA ▶</button>
+          <button class="pixel-btn lavender access-only" id="editLetterBtn">✎ EDIT SURAT</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         PAGE 4: PIXEL PHOTO COLLECTION (6 DECORATED FRAMES)
+    ====================================================== -->
+    <section id="page-4" class="page-section">
+      <h2 class="cake-header">KENANGAN FOTO KAPIBARA</h2>
+      <div class="photo-subtitle">
+        ★ Klik bingkai piksel untuk memperbesar atau mengunggah fotomu! ★
+      </div>
+
+      <div class="photo-grid" id="photoGrid"></div>
+
+      <!-- Hidden file input for swapping real photos into any pixel frame -->
+      <input type="file" id="photoFileInput" accept="image/*" style="display:none;" />
+
+      <div class="photo-page-actions">
+        <button class="pixel-btn lavender" id="photosBackToLetterBtn">◀ SURAT</button>
+        <button class="pixel-btn gold" id="photosCelebrateBtn">★ RAYAKAN!</button>
+        <button class="pixel-btn cream" id="photosBackToStartBtn">◀ KEMBALI KE AWAL</button>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="modal-backdrop" id="accessModal" role="dialog" aria-modal="true" aria-labelledby="accessModalTitle">
+    <div class="pixel-box modal-card">
+      <h3 id="accessModalTitle">AKSES PENYUNTINGAN</h3>
+      <div class="form-group">
+        <label for="accessCodeInput">Kode sandi:</label>
+        <input type="password" id="accessCodeInput" class="pixel-input" autocomplete="current-password" />
+      </div>
+      <p id="accessError" class="form-group" role="alert" hidden>Kode sandi tidak dikenali.</p>
+      <div class="modal-actions">
+        <button class="pixel-btn sm cream" id="cancelAccessBtn">BATAL</button>
+        <button class="pixel-btn sm mint" id="unlockAccessBtn">BUKA AKSES</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Customize Name & Letter Modal -->
+  <div class="modal-backdrop" id="customizeModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="pixel-box modal-card">
+      <h3 id="modalTitle">✎ SESUAIKAN UCAPAN</h3>
+      <div class="form-group">
+        <label for="nameInput">Nama penerima:</label>
+        <input type="text" id="nameInput" class="pixel-input" maxlength="28" placeholder="Teman" />
+      </div>
+      <div class="form-group">
+        <label for="letterInput">Pesan surat ulang tahun:</label>
+        <textarea id="letterInput" class="pixel-textarea"></textarea>
+      </div>
+      <div class="modal-actions">
+        <button class="pixel-btn sm cream" id="cancelModalBtn">BATAL</button>
+        <button class="pixel-btn sm mint" id="saveModalBtn">SIMPAN ★</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Photo Lightbox & Frame Editor Modal -->
+  <div class="modal-backdrop" id="photoModal" role="dialog" aria-modal="true" aria-labelledby="photoModalTitle">
+    <div class="pixel-box lightbox-card">
+      <h3 id="photoModalTitle"
+        style="font-family:'Press Start 2P',monospace; font-size:0.82rem; color:var(--pink-dark); margin-bottom:14px;">
+        ★ BINGKAI KENANGAN
+      </h3>
+      <div class="lightbox-frame" id="lightboxFrame">
+        <canvas id="lightboxCanvas" width="64" height="48"></canvas>
+        <img id="lightboxImg" alt="Foto kenangan yang diunggah" style="display:none;" />
+      </div>
+      <div class="lightbox-caption-row access-row">
+        <input type="text" id="lightboxCaptionInput" class="pixel-input" maxlength="26"
+          placeholder="Tulis keterangan foto..." />
+        <button class="pixel-btn sm mint" id="saveCaptionBtn">SIMPAN</button>
+      </div>
+      <div class="lightbox-actions">
+        <button class="pixel-btn sm pink access-only" id="lightboxUploadBtn">📷 UNGGAH FOTO</button>
+        <button class="pixel-btn sm gold" id="lightboxResetBtn" style="display:none;">↺ SENI PIKSEL</button>
+        <button class="pixel-btn sm cream" id="closePhotoModalBtn">TUTUP ✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Retro Toast Message -->
+  <div class="pixel-toast" id="pixelToast">TERSIMPAN!</div>
+
+  <script>
+    /* ============================================================
+       1. APP STATE & DEFAULT BIRTHDAY CONTENT
+    ============================================================ */
+    const DEFAULT_NAME = "UMI";
+    const EDIT_ACCESS_CODE = "LarpingAnjir123";
+    let editAccessGranted = false;
+    const DEFAULT_LETTER =
+      "Selamat ulang tahun!\n\n" +
+      "Seperti kapibara yang berendam di bak mandi yuzu hangat, semoga tahun barumu " +
+      "dipenuhi hari-hari tenang, senyum lebar, dan momen-momen manis.\n\n" +
+      "Terima kasih sudah menjadi pribadi yang luar biasa. Semoga semua harapanmu " +
+      "terbang ke langit pelangi bersama asap lilin dan menjadi nyata!\n\n" +
+      "Aku selalu mendukungmu!";
+
+    // Safely read customized values from localStorage (may be blocked in sandboxes)
+    let savedName = null;
+    let savedLetter = null;
+    try {
+      savedName = localStorage.getItem("capy_bday_name");
+      savedLetter = localStorage.getItem("capy_bday_letter");
+    } catch (e) { }
+
+    // Centralized application state shared across all 3 pages and canvases
+    const state = {
+      currentPage: 1,
+      recipientName: savedName || DEFAULT_NAME,
+      letterText: savedLetter || DEFAULT_LETTER,
+
+      // Page 1: Capybara Party Crew (positions inside 124x52 hero canvas)
+      crew: [
+        {
+          id: "yuzu",
+          x: 12,
+          y: 21,
+          jumpTimer: 0,
+          maxJump: 96,
+          speech: "Tetap santai dan ceria! 🍊"
+        },
+        {
+          id: "hat",
+          x: 49,
+          y: 20,
+          jumpTimer: 0,
+          maxJump: 100,
+          speech: "Selamat Ulang Tahun! ★"
+        },
+        {
+          id: "gift",
+          x: 83,
+          y: 21,
+          jumpTimer: 0,
+          maxJump: 96,
+          speech: "Aku bawakan hadiah! ♥"
+        }
+      ],
+      heroParticles: [],
+      speechIndex: 0,
+      speeches: [
+        "Selamat Ulang Tahun! ★",
+        "Tetap santai seperti kapibara! ~",
+        "Pelukan hangat untukmu! ♥",
+        "Saatnya makan kue stroberi!",
+        "Bounce the sky balloons! ♪",
+        "Hari terbaik! ★"
+      ],
+      waddleX: 12,
+      waddleDir: 1,
+      waddleJumpTimer: 0,
+
+      // Page 2: Birthday cake "19" candles, longer blow-out sequence & person reveal
+      candles: [true, true],
+      blowingOut: false,
+      blowTimer: 0,
+      blowDuration: 155,
+      candleBlowFrames: [82, 134],
+      windGusts: [],
+      flameEmbers: [],
+      smokePuffs: [],
+      cakeGrayFlames: [],
+      celebratingCake: false,
+      personReveal: 0,
+      personTarget: 0,
+      personCheerTimer: 0,
+      personSparkles: [],
+
+      // Page 3: 12 Selectable Pixel-Art Letters & Typewriter State
+      letters: [
+        {
+          id: "capybara",
+          label: "CAPYBARA",
+          icon: "🍊",
+          envBg: "#FFF3D6",
+          envFlap: "#F5D9A6",
+          envTrim: "#D99B66",
+          accent: "#FFD54F",
+          message:
+            "Selamat ulang tahun ke-19!\n\n" +
+            "Seperti kapibara yang berendam di bak mandi yuzu hangat, semoga tahun barumu " +
+            "dipenuhi hari-hari tenang, senyum lebar, dan momen-momen manis.\n\n" +
+            "Tetap santai, bahagia, dan jadilah pribadi paling menggemaskan!"
+        },
+        {
+          id: "moon",
+          label: "BULAN",
+          icon: "🌙",
+          envBg: "#ECE6FF",
+          envFlap: "#D5C4FF",
+          envTrim: "#7B61C9",
+          accent: "#C79BFF",
+          message:
+            "Sayangmu sampai ke bulan dan kembali!\n\n" +
+            "Saat malam terasa sibuk atau melelahkan, ingatlah bahwa sinarmu lebih terang " +
+            "dari yang kamu sadari.\n\n" +
+            "Semoga setiap impianmu di usia 19 bersinar lembut dan menuntunmu ke tempat ajaib."
+        },
+        {
+          id: "rabbit",
+          label: "KELINCI",
+          icon: "🐰",
+          envBg: "#FFEAF2",
+          envFlap: "#FFC9DE",
+          envTrim: "#FF8FB1",
+          accent: "#FFB3CE",
+          message:
+            "Lompat, lompat, hore!\n\n" +
+            "Semoga tahun ini penuh semangat, langkah beruntung, dan kejutan kecil sehari-hari " +
+            "yang membuat hatimu berbunga-bunga.\n\n" +
+            "Semoga keberuntungan menyertai setiap langkahmu tahun ini!"
+        },
+        {
+          id: "cat",
+          label: "KUCING",
+          icon: "🐱",
+          envBg: "#FFF0E0",
+          envFlap: "#FFD6AD",
+          envTrim: "#F2994A",
+          accent: "#FFC078",
+          message:
+            "Semoga usia 19-mu mengeong sempurna!\n\n" +
+            "Jangan lupa tidur siang di tempat hangat, ikuti rasa ingin tahumu, dan ingatlah " +
+            "betapa hangatnya kehadiranmu bagi orang-orang di sekitarmu.\n\n" +
+            "Kukirimkan dengkuran ulang tahun paling meriah!"
+        },
+        {
+          id: "dog",
+          label: "ANJING",
+          icon: "🐶",
+          envBg: "#E6F6FF",
+          envFlap: "#C2E7FF",
+          envTrim: "#5BB5F8",
+          accent: "#8FD3FF",
+          message:
+            "Selamat ulang tahun dengan kibasan ekor!\n\n" +
+            "Kamu pantas memiliki sahabat setia, tawa tanpa akhir, dan orang-orang yang selalu senang " +
+            "menyambutmu setiap kali kamu datang.\n\n" +
+            "Terima kasih telah membawa kebahagiaan dan kebaikan ke mana pun kamu pergi!"
+        },
+        {
+          id: "strawberry",
+          label: "STROBERI",
+          icon: "🍓",
+          envBg: "#FFE8EE",
+          envFlap: "#FFC2D2",
+          envTrim: "#FF5266",
+          accent: "#FF8FA3",
+          message:
+            "Selamat ulang tahun yang manis!\n\n" +
+            "Semoga hidup di usia 19 seperti kue stroberi: lembut, manis, cerah, " +
+            "dan dinikmati bersama orang-orang tersayang.\n\n" +
+            "Semoga hari ini terasa istimewa manis dari pagi sampai malam!"
+        },
+        {
+          id: "yuzu",
+          label: "YUZU",
+          icon: "🍋",
+          envBg: "#FFFBE0",
+          envFlap: "#FFEE9E",
+          envTrim: "#FF9F1C",
+          accent: "#FFE066",
+          message:
+            "Harapan segar dan cerah!\n\n" +
+            "Saat minggu terasa sibuk, berhentilah sejenak, tarik napas, lalu bayangkan " +
+            "sebuah yuzu di atas kepala seperti kapibara sejati.\n\n" +
+            "Semoga tahun ke-19 terasa cerah, menyegarkan, dan gemilang!"
+        },
+        {
+          id: "rainbow",
+          label: "PELANGI",
+          icon: "🌈",
+          envBg: "#EAFBFF",
+          envFlap: "#C7F2FF",
+          envTrim: "#59B8FF",
+          accent: "#7BE0B8",
+          message:
+            "Setelah mendung, datanglah warna!\n\n" +
+            "Semoga tahun ini dihiasi petualangan seru, ide-ide kreatif, " +
+            "dan kenangan berwarna yang kelak kamu ingat sambil tersenyum lebar.\n\n" +
+            "Terus warnai duniamu dengan warna kesukaanmu!"
+        },
+        {
+          id: "star",
+          label: "BINTANG",
+          icon: "★",
+          envBg: "#F3EAFF",
+          envFlap: "#DFC7FF",
+          envTrim: "#9B67E0",
+          accent: "#FFD54F",
+          message:
+            "Panjatkan harapan terbesarmu di usia 19!\n\n" +
+            "You're the star of today—and honestly, every single day you keep showing up " +
+            "memberikan yang terbaik.\n\n" +
+            "Semoga semua harapan yang kamu bisikkan di atas lilin menjadi nyata!"
+        },
+        {
+          id: "bear",
+          label: "BERUANG",
+          icon: "🐻",
+          envBg: "#F9EFE2",
+          envFlap: "#E6CFAF",
+          envTrim: "#A66A43",
+          accent: "#E8B584",
+          message:
+            "Kukirim pelukan beruang yang besar!\n\n" +
+            "Di setiap pencapaian besar dan sore biasa, semoga kamu selalu " +
+            "merasa aman, dihargai, dan diselimuti kenyamanan.\n\n" +
+            "Kamu sangat disayangi, hari ini dan selamanya!"
+        },
+        {
+          id: "frog",
+          label: "KATAK",
+          icon: "🐸",
+          envBg: "#E8FFF1",
+          envFlap: "#BFF5D4",
+          envTrim: "#45B58A",
+          accent: "#7BE0B8",
+          message:
+            "Usia 19 yang tak terlupakan!\n\n" +
+            "Jalani semuanya selangkah demi selangkah. Tak perlu terburu-buru, nikmati saja " +
+            "musik, tawa, dan kemenangan kecil di perjalanan.\n\n" +
+            "Semoga tahun yang luar biasa menantimu!"
+        },
+        {
+          id: "heart",
+          label: "HATI",
+          icon: "♥",
+          envBg: "#FFE6F0",
+          envFlap: "#FFBED8",
+          envTrim: "#E05A84",
+          accent: "#FF8FB1",
+          message:
+            "Dari lubuk hatiku!\n\n" +
+            "Terima kasih telah menjadi dirimu yang istimewa. Usia 19 adalah awal " +
+            "dari babak yang seru, dan aku senang merayakannya bersamamu.\n\n" +
+            "Selamat ulang tahun—aku selalu mendukungmu! ♥"
+        }
+      ],
+      selectedLetterIndex: null,
+      openedLetters: {},
+      letterOpened: false,
+      typewriterPos: 0,
+      typewriterDone: false,
+      typewriterTimer: null,
+
+      // Page 4: 6 Decorated Pixel-Art Photo Frames
+      photos: [
+        {
+          id: 0,
+          scene: "spa",
+          caption: "Spa Yuzu",
+          accent: "#FFD54F",
+          tape: "#FF8FB1",
+          badge1: "🍊",
+          badge2: "★",
+          badgeBg: "#FFF3B0",
+          tilt: "-1.5deg",
+          uploadedSrc: null
+        },
+        {
+          id: 1,
+          scene: "picnic",
+          caption: "Piknik Stroberi",
+          accent: "#FF8FB1",
+          tape: "#7BE0B8",
+          badge1: "🍓",
+          badge2: "♥",
+          badgeBg: "#FFD4E2",
+          tilt: "1.5deg",
+          uploadedSrc: null
+        },
+        {
+          id: 2,
+          scene: "starry",
+          caption: "Harapan Berbintang",
+          accent: "#C79BFF",
+          tape: "#FFD54F",
+          badge1: "★",
+          badge2: "♪",
+          badgeBg: "#E4CCFF",
+          tilt: "-1deg",
+          uploadedSrc: null
+        },
+        {
+          id: 3,
+          scene: "balloons",
+          caption: "Langit Balon",
+          accent: "#5BB5F8",
+          tape: "#FF8FB1",
+          badge1: "☁",
+          badge2: "★",
+          badgeBg: "#CBEBFF",
+          tilt: "1.2deg",
+          uploadedSrc: null
+        },
+        {
+          id: 4,
+          scene: "cake",
+          caption: "Sweet 19th!",
+          accent: "#FFB3C6",
+          tape: "#C79BFF",
+          badge1: "🎂",
+          badge2: "♥",
+          badgeBg: "#FFE2EB",
+          tilt: "-1.2deg",
+          uploadedSrc: null
+        },
+        {
+          id: 5,
+          scene: "crew",
+          caption: "Best Crew ♥",
+          accent: "#7BE0B8",
+          tape: "#FFD54F",
+          badge1: "♥",
+          badge2: "★",
+          badgeBg: "#C2F7E2",
+          tilt: "1.5deg",
+          uploadedSrc: null
+        }
+      ],
+      activePhotoIndex: null,
+      uploadTargetIndex: null
+    };
+
+    /* ============================================================
+       2. 8-BIT CHIPTUNE MUSIC & RETRO SFX ENGINE (WEB AUDIO API)
+    ============================================================ */
+    const SoundEngine = (() => {
+      let ctx = null;
+      let enabled = false;
+      let bgmTimer = null;
+      let noteIdx = 0;
+
+      // Classic "Happy Birthday" melody in 8-bit frequencies (Hz, beats)
+      const MELODY = [
+        [261.63, 0.75], [261.63, 0.25], [293.66, 1], [261.63, 1], [349.23, 1], [329.63, 2],
+        [261.63, 0.75], [261.63, 0.25], [293.66, 1], [261.63, 1], [392.00, 1], [349.23, 2],
+        [261.63, 0.75], [261.63, 0.25], [523.25, 1], [440.00, 1], [349.23, 1], [329.63, 1], [293.66, 1.5],
+        [466.16, 0.75], [466.16, 0.25], [440.00, 1], [349.23, 1], [392.00, 1], [349.23, 2.2]
+      ];
+
+      function ensureCtx() {
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) ctx = new AudioCtx();
+        }
+        if (ctx && ctx.state === "suspended") {
+          ctx.resume().catch(() => { });
+        }
+        return ctx;
+      }
+
+      function playTone(freq, dur = 0.12, type = "square", gainVal = 0.05, slideTo = null) {
+        if (!enabled) return;
+        const ac = ensureCtx();
+        if (!ac) return;
+        const now = ac.currentTime;
+        const osc = ac.createOscillator();
+        const g = ac.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        if (slideTo) {
+          osc.frequency.exponentialRampToValueAtTime(slideTo, now + dur);
+        }
+        g.gain.setValueAtTime(gainVal, now);
+        g.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+        osc.connect(g);
+        g.connect(ac.destination);
+        osc.start(now);
+        osc.stop(now + dur + 0.01);
+      }
+
+      function scheduleNextNote() {
+        if (!enabled) return;
+        const [freq, beats] = MELODY[noteIdx % MELODY.length];
+        noteIdx++;
+        const ms = beats * 340;
+        playTone(freq, Math.min(0.45, ms / 1000 * 0.82), "square", 0.028);
+        bgmTimer = setTimeout(scheduleNextNote, ms);
+      }
+
+      function updateBtnUI() {
+        const btn = document.getElementById("musicToggleBtn");
+        const label = document.getElementById("musicLabel");
+        if (!btn || !label) return;
+        btn.classList.toggle("muted", !enabled);
+        label.textContent = enabled ? "EFEK AKTIF" : "EFEK MATI";
+      }
+
+      return {
+        toggle() {
+          enabled = !enabled;
+          updateBtnUI();
+          clearTimeout(bgmTimer);
+          if (enabled) {
+            ensureCtx();
+            noteIdx = 0;
+            this.blip();
+            bgmTimer = setTimeout(scheduleNextNote, 260);
+          }
+        },
+        blip() {
+          playTone(620, 0.07, "square", 0.045, 780);
+        },
+        jump() {
+          playTone(320, 0.16, "triangle", 0.07, 640);
+        },
+        pop() {
+          playTone(540, 0.09, "square", 0.05, 190);
+        },
+        whoosh() {
+          if (!enabled) return;
+          const ac = ensureCtx();
+          if (!ac) return;
+          const now = ac.currentTime;
+          const bufLen = Math.floor(ac.sampleRate * 0.35);
+          const buf = ac.createBuffer(1, bufLen, ac.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < bufLen; i++) {
+            data[i] = (Math.random() * 2 - 1) * (1 - i / bufLen);
+          }
+          const src = ac.createBufferSource();
+          src.buffer = buf;
+          const filter = ac.createBiquadFilter();
+          filter.type = "bandpass";
+          filter.frequency.setValueAtTime(950, now);
+          filter.frequency.exponentialRampToValueAtTime(280, now + 0.35);
+          const g = ac.createGain();
+          g.gain.setValueAtTime(0.07, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          src.connect(filter);
+          filter.connect(g);
+          g.connect(ac.destination);
+          src.start(now);
+        },
+        fanfare() {
+          if (!enabled) return;
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((n, i) => {
+            setTimeout(() => playTone(n, i === 3 ? 0.35 : 0.12, "square", 0.05), i * 95);
+          });
+        }
+      };
+    })();
+
+    /* ============================================================
+       3. SHARED PIXEL-ART PALETTE & DRAWING PRIMITIVES
+    ============================================================ */
+    const PAL = {
+      out: "#3B2314",
+      fur: "#D49762",
+      furDark: "#B57644",
+      furLight: "#E8B788",
+      snout: "#A56A43",
+      blush: "#F27370",
+      orange: "#FF9F1C",
+      gold: "#FFD54F",
+      leaf: "#65C466",
+      leafDark: "#3E8E41",
+      berry: "#FF5266",
+      berryDark: "#C92A42",
+      pink: "#FF8FB1",
+      pinkLight: "#FFC4D8",
+      cream: "#FFFDF5",
+      creamShade: "#EEDFD0",
+      sponge: "#F9C851",
+      spongeDark: "#DE9F2B"
+    };
+
+    function px(ctx, x, y, w, h, color) {
+      ctx.fillStyle = color;
+      ctx.fillRect(Math.floor(x), Math.floor(y), Math.floor(w), Math.floor(h));
+    }
+
+    function drawPixelCircle(ctx, cx, cy, r, fill, outline = null) {
+      const ix = Math.floor(cx);
+      const iy = Math.floor(cy);
+      const ir = Math.floor(r);
+      if (outline) {
+        const or = ir + 1;
+        for (let dy = -or; dy <= or; dy++) {
+          for (let dx = -or; dx <= or; dx++) {
+            if (dx * dx + dy * dy <= or * or + 0.5) {
+              ctx.fillStyle = outline;
+              ctx.fillRect(ix + dx, iy + dy, 1, 1);
+            }
+          }
+        }
+      }
+      ctx.fillStyle = fill;
+      for (let dy = -ir; dy <= ir; dy++) {
+        for (let dx = -ir; dx <= ir; dx++) {
+          if (dx * dx + dy * dy <= ir * ir + 0.35) {
+            ctx.fillRect(ix + dx, iy + dy, 1, 1);
+          }
+        }
+      }
+    }
+
+    function drawSparkle(ctx, x, y, size, color) {
+      const ix = Math.floor(x);
+      const iy = Math.floor(y);
+      const s = Math.max(1, Math.floor(size));
+      ctx.fillStyle = color;
+      ctx.fillRect(ix, iy - s, 1, s * 2 + 1);
+      ctx.fillRect(ix - s, iy, s * 2 + 1, 1);
+    }
+
+    function drawTinyHeart(ctx, x, y, color = "#FF5C8A") {
+      const ix = Math.floor(x);
+      const iy = Math.floor(y);
+      px(ctx, ix, iy, 2, 2, color);
+      px(ctx, ix + 3, iy, 2, 2, color);
+      px(ctx, ix, iy + 1, 5, 2, color);
+      px(ctx, ix + 1, iy + 3, 3, 1, color);
+      px(ctx, ix + 2, iy + 4, 1, 1, color);
+    }
+
+    function drawPixelMap(ctx, map, ox, oy, palette) {
+      for (let r = 0; r < map.length; r++) {
+        const row = map[r];
+        for (let c = 0; c < row.length; c++) {
+          const ch = row[c];
+          if (ch !== "." && palette[ch]) {
+            px(ctx, ox + c, oy + r, 1, 1, palette[ch]);
+          }
+        }
+      }
+    }
+
+    /* ============================================================
+       4. ANIMATED PIXEL SKY ("LANGIT BALON PELANGI PIXEL CERIA")
+    ============================================================ */
+    const skyCanvas = document.getElementById("skyCanvas");
+    const skyCtx = skyCanvas.getContext("2d");
+    const SKY_W = 160;
+    const SKY_H = 96;
+    skyCanvas.width = SKY_W;
+    skyCanvas.height = SKY_H;
+
+    // 7 animal hot-air balloons positioned to match Langit Balon Pelangi Pixel Ceria
+    const scenicBalloons = [
+      {
+        id: "farLeftPink",
+        x: 13, y: 37, rx: 7, ry: 6.5,
+        fill: "#FF80C6", light: "#FFAEE0", shade: "#E64F9E", out: "#9E2A6E",
+        cap: "#FFE042", capLight: "#FFF5A8", capOut: "#B86E14",
+        facing: 1, cheek: "#FF5C9C", phase: 0.4, bounce: 0
+      },
+      {
+        id: "topLeftYellow",
+        x: 43, y: 13, rx: 9.5, ry: 8.5,
+        fill: "#FFE642", light: "#FFF699", shade: "#F7B01B", out: "#A8520B",
+        cap: "#FFF09E", capLight: "#FFFFFF", capOut: "#D98A1A",
+        facing: 1, cheek: "#FF8FA3", tiltBasket: -2, phase: 1.5, bounce: 0
+      },
+      {
+        id: "midLeftPink",
+        x: 50, y: 41, rx: 16, ry: 14,
+        fill: "#FF5AA8", light: "#FF8DC7", shade: "#DF3688", out: "#9C1E61",
+        cap: "#FFE23B", capLight: "#FFF6A3", capOut: "#B86B10",
+        facing: 1, starCheek: true, phase: 2.3, bounce: 0
+      },
+      {
+        id: "centerBlue",
+        x: 75, y: 54, rx: 8, ry: 7.2,
+        fill: "#5CC2FF", light: "#94DCFF", shade: "#3694E8", out: "#1E56A8",
+        cap: "#FFE042", capLight: "#FFF5A8", capOut: "#B86E14",
+        facing: 1, cheek: "#FF8FB8", phase: 3.1, bounce: 0
+      },
+      {
+        id: "tinyFarYellow",
+        x: 83, y: 27, rx: 3.2, ry: 3.2,
+        fill: "#FFE042", light: "#FFF5A8", shade: "#F2A11B", out: "#A35210",
+        cap: "#FFF4A8", capLight: "#FFFFFF", capOut: "#C47514",
+        facing: 0, tiny: true, phase: 4.0, bounce: 0
+      },
+      {
+        id: "midRightPink",
+        x: 102, y: 25, rx: 5.5, ry: 5,
+        fill: "#FF7BC4", light: "#FFAEE0", shade: "#E34D9E", out: "#9C296B",
+        cap: "#FFE042", capLight: "#FFF5A8", capOut: "#B86E14",
+        facing: 0, cheek: "#FF5C9C", phase: 5.1, bounce: 0
+      },
+      {
+        id: "heroRightYellow",
+        x: 130, y: 37, rx: 23.5, ry: 20.5,
+        fill: "#FFDA2E", light: "#FFF173", shade: "#F7A114", out: "#B3540A",
+        cap: "#FF7AC2", capLight: "#FFC2E6", capOut: "#C73A82",
+        facing: -1, cheek: "#FF9494", hero: true, phase: 0.9, bounce: 0
+      }
+    ];
+
+    const skyHearts = [];
+
+    function skyEllipse(ctx, cx, cy, rx, ry, fill, outline = null) {
+      const icx = Math.round(cx);
+      const icy = Math.round(cy);
+      const irx = Math.max(1, Math.round(rx));
+      const iry = Math.max(1, Math.round(ry));
+      if (outline) {
+        const orx = irx + 1;
+        const ory = iry + 1;
+        ctx.fillStyle = outline;
+        for (let dy = -ory; dy <= ory; dy++) {
+          const v = 1 - (dy * dy) / (ory * ory + 0.35);
+          if (v < 0) continue;
+          const span = Math.round(Math.sqrt(v) * orx);
+          ctx.fillRect(icx - span, icy + dy, span * 2 + 1, 1);
+        }
+      }
+      ctx.fillStyle = fill;
+      for (let dy = -iry; dy <= iry; dy++) {
+        const v = 1 - (dy * dy) / (iry * iry + 0.35);
+        if (v < 0) continue;
+        const span = Math.round(Math.sqrt(v) * irx);
+        ctx.fillRect(icx - span, icy + dy, span * 2 + 1, 1);
+      }
+    }
+
+    function drawSkyCloud(ctx, puffs, mainCol, shadeCol, topCol = null) {
+      // Cool underside shadow pass
+      puffs.forEach(([x, y, rx, ry]) => {
+        skyEllipse(ctx, x, y + 1, rx, ry, shadeCol);
+      });
+      // Fluffy bright main body
+      puffs.forEach(([x, y, rx, ry]) => {
+        skyEllipse(ctx, x, y, rx, Math.max(1, ry - 1), mainCol);
+      });
+      if (topCol) {
+        puffs.forEach(([x, y, rx, ry]) => {
+          skyEllipse(ctx, x, y - 1, Math.max(1, rx - 2), Math.max(1, ry - 2), topCol);
+        });
+      }
+    }
+
+    function drawOutlinedSkyStar(ctx, x, y, big = true) {
+      const ix = Math.round(x);
+      const iy = Math.round(y);
+      if (big) {
+        // Chunky cyan-outlined white pixel diamond/plus sparkle
+        px(ctx, ix - 1, iy - 3, 3, 7, "#6BB8FF");
+        px(ctx, ix - 3, iy - 1, 7, 3, "#6BB8FF");
+        px(ctx, ix - 2, iy - 2, 5, 5, "#9CD4FF");
+        px(ctx, ix - 1, iy - 2, 3, 5, "#FFFFFF");
+        px(ctx, ix - 2, iy - 1, 5, 3, "#FFFFFF");
+      } else {
+        px(ctx, ix, iy - 2, 1, 5, "#6BB8FF");
+        px(ctx, ix - 2, iy, 5, 1, "#6BB8FF");
+        px(ctx, ix - 1, iy - 1, 3, 3, "#FFFFFF");
+      }
+    }
+
+    function drawPixelBubble(ctx, cx, cy, r, ringCol = "#FFE3C4", fillCol = "rgba(154, 128, 255, 0.34)") {
+      const ix = Math.round(cx);
+      const iy = Math.round(cy);
+      const ir = Math.max(2, Math.round(r));
+      for (let dy = -ir; dy <= ir; dy++) {
+        for (let dx = -ir; dx <= ir; dx++) {
+          const d2 = dx * dx + dy * dy;
+          if (d2 <= ir * ir + 0.4) {
+            if (d2 >= (ir - 1.15) * (ir - 1.15)) {
+              px(ctx, ix + dx, iy + dy, 1, 1, dx + dy < 0 ? "#FFF4E0" : ringCol);
+            } else {
+              px(ctx, ix + dx, iy + dy, 1, 1, fillCol);
+            }
+          }
+        }
+      }
+      // Glossy top-left pixel sparkle inside bubble
+      const hiOff = Math.max(1, Math.floor(ir * 0.45));
+      px(ctx, ix - hiOff, iy - hiOff, ir >= 5 ? 2 : 1, ir >= 5 ? 2 : 1, "#FFFFFF");
+      if (ir >= 6) {
+        px(ctx, ix + Math.floor(ir * 0.35), iy + Math.floor(ir * 0.3), 1, 1, "#FFFFFF");
+      }
+    }
+
+    function drawScenicHotAirBalloon(ctx, b, t) {
+      const bob = Math.round(Math.sin(t * 1.7 + b.phase) * (b.tiny ? 0.8 : 1.4));
+      const clickLift = b.bounce > 0 ? Math.round(Math.sin((b.bounce / 44) * Math.PI) * 5) : 0;
+      const cx = Math.round(b.x);
+      const cy = Math.round(b.y + bob - clickLift);
+      const rx = Math.round(b.rx);
+      const ry = Math.round(b.ry);
+
+      // 1. Pleated emerald-green collar & woven tan basket underneath
+      const tilt = b.tiltBasket || 0;
+      const bx = cx + (b.facing === -1 ? -4 : b.facing === 1 ? tilt : 0);
+      const basketW = b.hero ? 9 : Math.max(3, Math.round(rx * 0.52));
+      const collarH = b.hero ? 4 : Math.max(2, Math.round(ry * 0.24));
+      const basketH = b.hero ? 4 : Math.max(2, Math.round(ry * 0.26));
+      const baseTop = cy + ry - 1;
+
+      // Green collar with dark outline and light center stripe
+      px(ctx, bx - Math.floor(basketW / 2) - 2, baseTop, basketW + 4, collarH + 1, "#1C6E3B");
+      px(ctx, bx - Math.floor(basketW / 2) - 1, baseTop, basketW + 2, collarH, "#2CC462");
+      px(ctx, bx - Math.floor(basketW / 4), baseTop, Math.max(1, Math.floor(basketW / 2)), collarH, "#5FE388");
+
+      // Woven golden-brown basket
+      const bLeft = bx - Math.floor(basketW / 2);
+      px(ctx, bLeft - 1, baseTop + collarH, basketW + 2, basketH + 2, "#8C4214");
+      px(ctx, bLeft, baseTop + collarH + 1, basketW, basketH, "#F7C572");
+      px(ctx, bLeft, baseTop + collarH + 1, basketW, 1, "#FFE4A3");
+      if (basketW >= 5) {
+        px(ctx, bLeft + 1, baseTop + collarH + 2, basketW - 2, 1, "#D68A38");
+      }
+
+      // 2. Cute animal ears (3/4 perspective matching the artwork)
+      if (!b.tiny) {
+        const earRx = Math.max(2, Math.round(rx * 0.26));
+        const earRy = Math.max(2, Math.round(ry * 0.28));
+        if (b.hero) {
+          // Giant yellow right balloon: prominent left ear + tucked top-right ear
+          skyEllipse(ctx, cx - 9, cy - 18, 6, 6, b.shade, b.out);
+          skyEllipse(ctx, cx - 9, cy - 18, 4.5, 4.5, b.fill);
+          skyEllipse(ctx, cx + 12, cy - 16, 4.5, 4.5, b.shade, b.out);
+        } else {
+          const leftEarX = cx - Math.round(rx * 0.58);
+          const rightEarX = cx + Math.round(rx * 0.58);
+          const earY = cy - Math.round(ry * 0.68);
+          skyEllipse(ctx, leftEarX, earY + (b.facing === 1 ? 1 : 0), earRx, earRy, b.fill, b.out);
+          skyEllipse(ctx, rightEarX, earY - (b.facing === 1 ? 1 : 0), earRx, earRy + (b.facing === 1 ? 1 : 0), b.fill, b.out);
+          if (rx >= 12) {
+            skyEllipse(ctx, rightEarX, earY - 1, earRx - 1, earRy - 1, b.light);
+          }
+        }
+      }
+
+      // 3. Main plump animal balloon body with crisp pixel outline & warm shading
+      skyEllipse(ctx, cx, cy, rx, ry, b.fill, b.out);
+
+      // Right/bottom warm crescent shading & glossy top-left highlight
+      if (!b.tiny) {
+        for (let dy = -ry + 1; dy <= ry - 1; dy++) {
+          for (let dx = -rx + 1; dx <= rx - 1; dx++) {
+            const norm = (dx * dx) / (rx * rx) + (dy * dy) / (ry * ry);
+            if (norm <= 0.92) {
+              if (b.hero) {
+                if (dx * 0.65 + dy * 0.85 > rx * 0.42) {
+                  px(ctx, cx + dx, cy + dy, 1, 1, b.shade);
+                } else if (dx * 0.8 + dy * 0.7 < -rx * 0.32 && dy < 4) {
+                  px(ctx, cx + dx, cy + dy, 1, 1, b.light);
+                }
+              } else {
+                if (dx * 0.5 + dy * 0.9 > rx * 0.42) {
+                  px(ctx, cx + dx, cy + dy, 1, 1, b.shade);
+                } else if (dx * 0.6 + dy * 0.8 < -rx * 0.32) {
+                  px(ctx, cx + dx, cy + dy, 1, 1, b.light);
+                }
+              }
+            }
+          }
+        }
+        // Soft glossy shine spots on big balloons
+        if (b.hero) {
+          skyEllipse(ctx, cx - 10, cy - 6, 5, 4, "#FFF7A8");
+          skyEllipse(ctx, cx + 10, cy - 8, 4, 3, "#FFF173");
+        } else if (rx >= 14) {
+          skyEllipse(ctx, cx - 7, cy - 4, 3, 2, "#FFADD8");
+        }
+      }
+
+      // 4. Signature oval top cap
+      if (!b.tiny) {
+        const capX = b.hero ? cx + 3 : cx;
+        const capY = b.hero ? cy - ry + 4 : cy - ry + 2;
+        const capRx = b.hero ? 7 : Math.max(2, Math.round(rx * 0.34));
+        const capRy = b.hero ? 3 : Math.max(1, Math.round(ry * 0.16));
+        skyEllipse(ctx, capX, capY, capRx, capRy, b.cap, b.capOut);
+        if (capRx >= 4) {
+          px(ctx, capX - Math.floor(capRx * 0.5), capY - 1, Math.max(2, capRx), 1, b.capLight);
+        }
+      }
+
+      // 5. Adorable smiling pixel faces matching each balloon
+      if (b.tiny) return;
+
+      const fx = cx + (b.hero ? -10 : b.facing * Math.max(1, Math.round(rx * 0.24)));
+      const fy = cy + (b.hero ? 1 : Math.round(ry * 0.08));
+
+      if (b.hero) {
+        // Giant yellow hero face (turned joyfully toward the left)
+        // Chunky dark brown oval eyes
+        px(ctx, fx - 5, fy - 4, 3, 4, "#4A2210");
+        px(ctx, fx - 4, fy - 5, 2, 1, "#4A2210");
+        px(ctx, fx + 4, fy - 2, 3, 4, "#4A2210");
+        px(ctx, fx + 5, fy - 3, 2, 1, "#4A2210");
+        // Rosy coral-pink cheeks
+        px(ctx, fx - 9, fy, 4, 3, b.cheek);
+        px(ctx, fx + 7, fy + 4, 5, 3, b.cheek);
+        // Cute nose + happy open smile with tongue
+        px(ctx, fx - 2, fy, 3, 2, "#4A2210");
+        px(ctx, fx - 5, fy + 1, 2, 2, "#4A2210");
+        px(ctx, fx - 3, fy + 2, 5, 2, "#4A2210");
+        px(ctx, fx + 2, fy + 3, 3, 2, "#4A2210");
+        px(ctx, fx - 3, fy + 4, 4, 4, "#4A2210");
+        px(ctx, fx - 2, fy + 4, 2, 3, "#FFE266");
+      } else if (rx >= 14) {
+        // Big left-center pink balloon face (smiling right with yellow sparkle cheeks!)
+        px(ctx, fx - 2, fy - 2, 2, 3, "#4A1E2E");
+        px(ctx, fx + 5, fy - 4, 2, 3, "#4A1E2E");
+        // Glowing yellow sparkle cheeks
+        drawSparkle(ctx, fx - 5, fy + 4, 2, "#FFE859");
+        px(ctx, fx + 8, fy + 1, 2, 2, "#FFE859");
+        // Cute cat nose & happy open mouth with pink tongue
+        px(ctx, fx + 2, fy + 1, 2, 1, "#4A1E2E");
+        px(ctx, fx, fy + 2, 6, 1, "#4A1E2E");
+        px(ctx, fx - 1, fy + 1, 1, 1, "#4A1E2E");
+        px(ctx, fx + 6, fy + 1, 1, 1, "#4A1E2E");
+        px(ctx, fx + 2, fy + 3, 3, 3, "#4A1E2E");
+        px(ctx, fx + 3, fy + 3, 1, 2, "#FFA3C8");
+      } else if (rx >= 8) {
+        // Medium balloons (top-left yellow & center-lower blue)
+        px(ctx, fx - 2, fy - 1, 2, 2, "#4A2210");
+        px(ctx, fx + 3, fy - 1, 2, 2, "#4A2210");
+        px(ctx, fx - 4, fy + 1, 2, 1, b.cheek);
+        px(ctx, fx + 5, fy + 1, 2, 1, b.cheek);
+        px(ctx, fx, fy + 1, 3, 1, "#4A2210");
+        px(ctx, fx + 1, fy + 2, 2, 2, "#4A2210");
+        px(ctx, fx + 1, fy + 2, 1, 1, "#FF9EB8");
+      } else {
+        // Small pink balloons (far-left & mid-right)
+        px(ctx, fx - 2, fy, 1, 2, "#4A1E2E");
+        px(ctx, fx + 2, fy, 1, 2, "#4A1E2E");
+        px(ctx, fx - 3, fy + 2, 1, 1, b.cheek);
+        px(ctx, fx + 3, fy + 2, 1, 1, b.cheek);
+        px(ctx, fx - 1, fy + 2, 3, 1, "#4A1E2E");
+      }
+    }
+
+    function drawSky(t) {
+      // 1. Vibrant horizontal banded pixel sky (magenta -> violet -> periwinkle -> bright aqua)
+      const skyBands = [
+        [0, 7, "#B942E6"],
+        [7, 7, "#AD52EB"],
+        [14, 8, "#9B6CF5"],
+        [22, 10, "#8197FA"],
+        [32, 14, "#74C1FC"],
+        [46, 18, "#8CE2FF"],
+        [64, 32, "#B5F2FF"]
+      ];
+      skyBands.forEach(([y, h, col]) => px(skyCtx, 0, y, SKY_W, h, col));
+
+      // Tiny pixel stars dusted across the upper purple-violet sky
+      const dust = [
+        [32, 3], [69, 5], [78, 9], [89, 14], [116, 11], [137, 9], [148, 12], [60, 13]
+      ];
+      dust.forEach(([dx, dy], idx) => {
+        px(skyCtx, dx, dy, 1, 1, idx % 2 === 0 ? "#FFFFFF" : "#F4C2FF");
+      });
+
+      // 2. Left Rainbow Arch sweeping cleanly behind top-left yellow balloon
+      const leftRainbow = ["#FF628C", "#FFA64C", "#FFEA54", "#64DE85", "#4EB3FF", "#7B82FF"];
+      for (let x = 0; x < 42; x++) {
+        const dx = x - 11;
+        const baseY = Math.round(9 + (dx * dx) / 68);
+        leftRainbow.forEach((col, ci) => {
+          px(skyCtx, x, baseY + ci * 2, 1, 2, col);
+        });
+      }
+
+      // 3. Winding S-curve Rainbow Road sweeping from mid-right down to lower-center
+      const roadRainbow = ["#FF6292", "#FFA64D", "#FFEE54", "#60E08A", "#4BB8FF", "#B072FF", "#FF78D0"];
+      for (let step = 0; step < 56; step++) {
+        const p = step / 55;
+        const y = Math.round(31 + p * 46);
+        // S-curve: starts right (~105), swings left (~89), curves right (~97), sweeps wide down-left (~56)
+        const curveX = 104 - p * 44 - Math.sin(p * Math.PI * 1.85) * (9 + p * 8);
+        const stripeW = Math.max(1, Math.round(1 + p * 2.5));
+        roadRainbow.forEach((col, ci) => {
+          px(skyCtx, Math.round(curveX + (ci - 3) * stripeW), y, stripeW, 2, col);
+        });
+      }
+
+      // 4. Upper & mid-sky chunky pixel clouds
+      const drift = Math.sin(t * 0.35) * 1.4;
+
+      // Top-left white cloud
+      drawSkyCloud(skyCtx, [
+        [12 + drift * 0.4, 4, 8, 4], [20 + drift * 0.4, 3, 7, 4], [26 + drift * 0.4, 6, 5, 3]
+      ], "#FFFFFF", "#D4D6FF");
+
+      // Signature top-center pastel pink cloud
+      drawSkyCloud(skyCtx, [
+        [87 - drift * 0.3, 6, 5, 3], [92 - drift * 0.3, 4, 6, 4], [97 - drift * 0.3, 6, 4, 3]
+      ], "#FFC4F0", "#E89AE0", "#FFE0F8");
+
+      // Top-right sweeping cloud streak
+      drawSkyCloud(skyCtx, [
+        [114 + drift * 0.3, 10, 7, 3], [122 + drift * 0.3, 7, 9, 4], [131 + drift * 0.3, 4, 10, 4], [139 + drift * 0.3, 1, 9, 4]
+      ], "#FFFFFF", "#D8CFFF");
+
+      // Center-upper small white cloud
+      drawSkyCloud(skyCtx, [
+        [70 - drift * 0.3, 20, 5, 3], [75 - drift * 0.3, 18, 6, 4], [80 - drift * 0.3, 20, 4, 3]
+      ], "#FFFFFF", "#CFD9FF");
+
+      // Mid-left white cloud bank behind far-left pink balloon
+      drawSkyCloud(skyCtx, [
+        [5 + drift * 0.2, 29, 9, 5], [14 + drift * 0.2, 31, 8, 5], [22 + drift * 0.2, 36, 7, 4]
+      ], "#FFFFFF", "#CCF0FF");
+
+      // Center cloud puff behind blue & pink balloons
+      drawSkyCloud(skyCtx, [
+        [67 + drift * 0.2, 41, 8, 6], [76 + drift * 0.2, 43, 8, 6], [62 + drift * 0.2, 47, 7, 5]
+      ], "#FFFFFF", "#CFE8FF");
+
+      // Small cloud tucked below mid-right pink balloon
+      drawSkyCloud(skyCtx, [
+        [93 - drift * 0.2, 30, 6, 3], [99 - drift * 0.2, 31, 5, 3]
+      ], "#FFFFFF", "#D4E8FF");
+
+      // Far-right white clouds behind giant yellow balloon
+      drawSkyCloud(skyCtx, [
+        [149 - drift * 0.2, 16, 10, 5], [156 - drift * 0.2, 23, 10, 7], [154 - drift * 0.2, 34, 9, 6]
+      ], "#FFFFFF", "#D8D6FF");
+
+      // Soft lower white cloud rim framing the rainbow valley
+      drawSkyCloud(skyCtx, [
+        [16, 51, 12, 6], [32, 54, 12, 6], [46, 58, 10, 5],
+        [114, 65, 11, 6], [128, 61, 11, 6], [144, 58, 12, 6]
+      ], "#FFFFFF", "#D4F2FF");
+
+      // 5. Distant & mid-ground balloons (behind foreground clouds)
+      scenicBalloons.forEach((b) => {
+        if (b.bounce > 0) b.bounce--;
+        if (b.id !== "heroRightYellow" && b.id !== "midLeftPink" && b.id !== "centerBlue") {
+          drawScenicHotAirBalloon(skyCtx, b, t);
+        }
+      });
+
+      // 6. Foreground Billowing Cotton-Candy Pink & Violet Clouds (bottom framing)
+      // Left pink cloud mass
+      drawSkyCloud(skyCtx, [
+        [6, 55, 13, 8], [21, 59, 14, 9], [36, 65, 15, 10],
+        [52, 72, 15, 11], [61, 81, 12, 10], [32, 78, 18, 12]
+      ], "#FF82CA", "#EB54AA", "#FFA8DC");
+
+      // Right pink cloud mass
+      drawSkyCloud(skyCtx, [
+        [92, 76, 14, 10], [108, 70, 14, 10], [124, 66, 14, 10],
+        [142, 62, 15, 11], [156, 66, 12, 10]
+      ], "#FF7AC6", "#E84EA6", "#FFA2D8");
+
+      // Lower-left rich orchid & violet clouds
+      drawSkyCloud(skyCtx, [
+        [4, 75, 14, 11], [20, 82, 16, 12], [38, 88, 16, 10], [8, 90, 16, 10]
+      ], "#C86BF7", "#A34CEB", "#DF96FF");
+
+      // Lower-right rich orchid & violet clouds
+      drawSkyCloud(skyCtx, [
+        [82, 91, 16, 10], [102, 86, 16, 11], [122, 82, 17, 12],
+        [144, 80, 18, 13], [156, 90, 14, 10]
+      ], "#B95CF5", "#9642E3", "#D68AFF");
+
+      // 7. Hero & foreground animal balloons (mid-left pink, center-lower blue, giant right yellow)
+      drawScenicHotAirBalloon(skyCtx, scenicBalloons[3], t);
+      drawScenicHotAirBalloon(skyCtx, scenicBalloons[2], t);
+      drawScenicHotAirBalloon(skyCtx, scenicBalloons[6], t);
+
+      // 8. Signature Yellow Crosses, White Sparkles & Chunky Cyan-Outlined Stars
+      const yellowPlus = [
+        [62, 9, 0], [152, 6, 1.3], [23, 61, 2.2], [140, 67, 0.7]
+      ];
+      yellowPlus.forEach(([sx, sy, ph]) => {
+        const s = Math.sin(t * 3.2 + ph) > -0.25 ? 2 : 1;
+        drawSparkle(skyCtx, sx, sy, s, "#FFE869");
+        px(skyCtx, sx, sy, 1, 1, "#FFFCE0");
+      });
+
+      const whitePlus = [
+        [107, 6, 0.4], [24, 27, 1.1], [29, 31, 2.0], [91, 22, 2.8], [47, 76, 1.6]
+      ];
+      whitePlus.forEach(([sx, sy, ph]) => {
+        drawSparkle(skyCtx, sx, sy, Math.sin(t * 3.8 + ph) > 0.2 ? 2 : 1, "#FFFFFF");
+      });
+
+      // Iconic cyan-outlined chunky white pixel stars
+      drawOutlinedSkyStar(skyCtx, 20, 19, true);
+      drawOutlinedSkyStar(skyCtx, 25, 82, true);
+      drawOutlinedSkyStar(skyCtx, 55, 78, false);
+      drawOutlinedSkyStar(skyCtx, 122, 91, true);
+
+      // 9. Translucent Glowing Pixel Bubbles
+      const bFloat = Math.round(Math.sin(t * 2.0) * 1);
+      drawPixelBubble(skyCtx, 57, 19 + bFloat, 3, "#A8D8FF", "rgba(128, 198, 255, 0.32)");
+      drawPixelBubble(skyCtx, 121, 75 - bFloat, 4, "#FFE3F2", "rgba(218, 152, 255, 0.35)");
+      drawPixelBubble(skyCtx, 135, 81 + bFloat, 6.5, "#FFE0B8", "rgba(154, 128, 255, 0.38)");
+      drawPixelBubble(skyCtx, 154, 69 - bFloat, 5.5, "#D6EAFF", "rgba(148, 178, 255, 0.36)");
+      drawPixelBubble(skyCtx, 156, 92 + bFloat, 10, "#FFDCC4", "rgba(214, 148, 255, 0.24)");
+      drawPixelBubble(skyCtx, 5, 89 - bFloat, 8, "#FFDCC4", "rgba(202, 132, 255, 0.24)");
+      drawPixelBubble(skyCtx, 38, 95 + bFloat, 7, "#FFE0CC", "rgba(214, 150, 255, 0.24)");
+
+      // 10. Heart bursts from clicking any scenic balloon
+      for (let i = skyHearts.length - 1; i >= 0; i--) {
+        const h = skyHearts[i];
+        h.y -= 0.4;
+        h.x += h.vx;
+        h.life--;
+        drawTinyHeart(skyCtx, h.x, h.y, h.color);
+        if (h.life <= 0) skyHearts.splice(i, 1);
+      }
+    }
+
+    // Bounce scenic sky balloons with heart particles on click/tap (accounting for object-fit: cover)
+    skyCanvas.addEventListener("pointerdown", (e) => {
+      const rect = skyCanvas.getBoundingClientRect();
+      const scale = Math.max(rect.width / SKY_W, rect.height / SKY_H);
+      const offsetX = (rect.width - SKY_W * scale) / 2;
+      const offsetY = (rect.height - SKY_H * scale) / 2;
+      const gx = (e.clientX - rect.left - offsetX) / scale;
+      const gy = (e.clientY - rect.top - offsetY) / scale;
+
+      for (let i = scenicBalloons.length - 1; i >= 0; i--) {
+        const b = scenicBalloons[i];
+        const dx = gx - b.x;
+        const dy = gy - b.y;
+        const hitR = Math.max(b.rx, b.ry) + 4;
+        if (dx * dx + dy * dy <= hitR * hitR) {
+          b.bounce = 44;
+          SoundEngine.pop();
+          for (let k = 0; k < 4; k++) {
+            skyHearts.push({
+              x: b.x + (Math.random() - 0.5) * b.rx,
+              y: b.y - b.ry * 0.4,
+              vx: (Math.random() - 0.5) * 0.45,
+              life: 48,
+              color: k % 2 === 0 ? "#FF5C8A" : "#FFE047"
+            });
+          }
+          break;
+        }
+      }
+    });
+
+    /* ============================================================
+       5. CELEBRATION PIXEL CONFETTI OVERLAY
+    ============================================================ */
+    const confettiCanvas = document.getElementById("confettiCanvas");
+    const confettiCtx = confettiCanvas.getContext("2d");
+    const confettiPieces = [];
+    const CONFETTI_COLORS = ["#FF6B9D", "#FFD54F", "#7BE0B8", "#5BB5F8", "#C79BFF", "#FFA64D", "#FFFFFF"];
+
+    function resizeConfetti() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+
+    function triggerConfettiShower(count = 75) {
+      const W = confettiCanvas.width || window.innerWidth;
+      for (let i = 0; i < count; i++) {
+        confettiPieces.push({
+          x: Math.random() * W,
+          y: -12 - Math.random() * 140,
+          vx: (Math.random() - 0.5) * 3.2,
+          vy: 2.2 + Math.random() * 3.2,
+          size: Math.random() > 0.4 ? 8 : 6,
+          color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.16,
+          wobble: Math.random() * Math.PI * 2
+        });
+      }
+    }
+
+    function updateConfetti(t) {
+      confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      for (let i = confettiPieces.length - 1; i >= 0; i--) {
+        const p = confettiPieces[i];
+        p.x += p.vx + Math.sin(t * 3 + p.wobble) * 0.7;
+        p.y += p.vy;
+        p.rot += p.vRot;
+
+        confettiCtx.save();
+        confettiCtx.translate(Math.floor(p.x), Math.floor(p.y));
+        confettiCtx.fillStyle = PAL.out;
+        confettiCtx.fillRect(-p.size / 2 - 1, -p.size / 2 - 1, p.size + 2, p.size + 2);
+        confettiCtx.fillStyle = p.color;
+        confettiCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+        confettiCtx.restore();
+
+        if (p.y > confettiCanvas.height + 24) {
+          confettiPieces.splice(i, 1);
+        }
+      }
+    }
+
+    /* ============================================================
+       6. CAPYBARA SPRITES & PAGE 1 FRONT-FACING PARTY CREW
+    ============================================================ */
+    // Side-facing classic pixel capybara (26x24 footprint, used on Page 3 & 4)
+    function drawCapybara(ctx, x, y, opts = {}) {
+      const { facingLeft = false, hat = false, yuzu = false, happy = false, breath = 0 } = opts;
+      ctx.save();
+      if (facingLeft) {
+        ctx.translate(Math.floor(x + 26), Math.floor(y));
+        ctx.scale(-1, 1);
+        x = 0;
+        y = 0;
+      } else {
+        x = Math.floor(x);
+        y = Math.floor(y);
+      }
+      const by = y + (breath ? 1 : 0);
+
+      // Ears
+      px(ctx, x + 7, by + 3, 3, 3, PAL.out);
+      px(ctx, x + 8, by + 4, 1, 2, PAL.snout);
+      px(ctx, x + 13, by + 3, 3, 3, PAL.out);
+      px(ctx, x + 14, by + 4, 1, 2, PAL.snout);
+
+      // Chubby body + head outline
+      px(ctx, x + 3, by + 8, 17, 13, PAL.out);
+      px(ctx, x + 6, by + 5, 16, 10, PAL.out);
+      px(ctx, x + 2, by + 10, 19, 9, PAL.out);
+
+      // Main warm fur fill
+      px(ctx, x + 4, by + 9, 15, 11, PAL.fur);
+      px(ctx, x + 7, by + 6, 14, 8, PAL.fur);
+      px(ctx, x + 3, by + 11, 17, 7, PAL.fur);
+      px(ctx, x + 7, by + 6, 10, 2, PAL.furLight);
+
+      // Rounded snout
+      px(ctx, x + 17, by + 8, 5, 6, PAL.snout);
+      px(ctx, x + 20, by + 9, 1, 1, PAL.out);
+      px(ctx, x + 18, by + 12, 3, 1, PAL.out);
+
+      // Eye & rosy cheek
+      if (happy) {
+        px(ctx, x + 14, by + 8, 2, 1, PAL.out);
+        px(ctx, x + 13, by + 9, 1, 1, PAL.out);
+        px(ctx, x + 16, by + 9, 1, 1, PAL.out);
+      } else {
+        px(ctx, x + 14, by + 9, 2, 1, PAL.out);
+      }
+      px(ctx, x + 12, by + 11, 3, 2, PAL.blush);
+
+      // Little paws
+      px(ctx, x + 5, by + 20, 4, 2, PAL.out);
+      px(ctx, x + 6, by + 20, 2, 1, PAL.snout);
+      px(ctx, x + 14, by + 20, 4, 2, PAL.out);
+      px(ctx, x + 15, by + 20, 2, 1, PAL.snout);
+
+      // Optional yuzu on head
+      if (yuzu) {
+        px(ctx, x + 9, by + 1, 6, 5, PAL.out);
+        px(ctx, x + 10, by + 2, 4, 3, PAL.orange);
+        px(ctx, x + 10, by + 2, 2, 1, PAL.gold);
+        px(ctx, x + 12, by, 3, 2, PAL.leaf);
+      }
+
+      // Optional striped party hat
+      if (hat) {
+        px(ctx, x + 9, by + 3, 7, 3, PAL.out);
+        px(ctx, x + 10, by + 1, 5, 3, PAL.out);
+        px(ctx, x + 11, by - 1, 3, 3, PAL.out);
+        px(ctx, x + 10, by + 4, 5, 1, PAL.pink);
+        px(ctx, x + 11, by + 2, 3, 2, "#FFF");
+        px(ctx, x + 12, by, 1, 2, "#5BB5F8");
+        px(ctx, x + 11, by - 3, 3, 2, PAL.gold);
+      }
+      ctx.restore();
+    }
+
+    // Front-facing pixel capybara (used on Page 1 Hero Crew & Page 4 Crew Photo)
+    function drawFrontCapybara(ctx, x, y, opts = {}) {
+      const { hat = false, yuzu = false, gift = false, happy = false, breath = 0 } = opts;
+      const ix = Math.floor(x);
+      const iy = Math.floor(y) + (breath ? 1 : 0);
+
+      // Symmetrical ears
+      px(ctx, ix + 4, iy + 2, 4, 4, PAL.out);
+      px(ctx, ix + 5, iy + 3, 2, 2, PAL.snout);
+      px(ctx, ix + 18, iy + 2, 4, 4, PAL.out);
+      px(ctx, ix + 19, iy + 3, 2, 2, PAL.snout);
+
+      // Front-facing pear-shaped head & plump body outline
+      px(ctx, ix + 5, iy + 4, 16, 10, PAL.out);
+      px(ctx, ix + 4, iy + 6, 18, 9, PAL.out);
+      px(ctx, ix + 3, iy + 13, 20, 12, PAL.out);
+      px(ctx, ix + 5, iy + 24, 16, 2, PAL.out);
+
+      // Warm fur fill & soft belly highlight
+      px(ctx, ix + 6, iy + 5, 14, 9, PAL.fur);
+      px(ctx, ix + 5, iy + 7, 16, 7, PAL.fur);
+      px(ctx, ix + 4, iy + 14, 18, 10, PAL.fur);
+      px(ctx, ix + 8, iy + 5, 10, 2, PAL.furLight);
+      px(ctx, ix + 7, iy + 17, 12, 6, PAL.furLight);
+
+      // Centered broad snout with nostrils & ":3" smile
+      px(ctx, ix + 9, iy + 9, 8, 6, PAL.snout);
+      px(ctx, ix + 10, iy + 10, 1, 1, PAL.out);
+      px(ctx, ix + 15, iy + 10, 1, 1, PAL.out);
+      px(ctx, ix + 11, iy + 13, 4, 1, PAL.out);
+      px(ctx, ix + 12, iy + 12, 2, 1, PAL.out);
+
+      // Wide-set eyes (chill flat line or happy ^ ^ arcs)
+      if (happy) {
+        px(ctx, ix + 6, iy + 9, 1, 1, PAL.out);
+        px(ctx, ix + 7, iy + 8, 1, 1, PAL.out);
+        px(ctx, ix + 8, iy + 9, 1, 1, PAL.out);
+        px(ctx, ix + 17, iy + 9, 1, 1, PAL.out);
+        px(ctx, ix + 18, iy + 8, 1, 1, PAL.out);
+        px(ctx, ix + 19, iy + 9, 1, 1, PAL.out);
+      } else {
+        px(ctx, ix + 6, iy + 9, 3, 1, PAL.out);
+        px(ctx, ix + 17, iy + 9, 3, 1, PAL.out);
+      }
+
+      // Rosy double blush cheeks
+      px(ctx, ix + 5, iy + 11, 3, 2, PAL.blush);
+      px(ctx, ix + 18, iy + 11, 3, 2, PAL.blush);
+
+      // Front paws & sitting feet
+      px(ctx, ix + 6, iy + 24, 5, 3, PAL.out);
+      px(ctx, ix + 7, iy + 24, 3, 2, PAL.snout);
+      px(ctx, ix + 15, iy + 24, 5, 3, PAL.out);
+      px(ctx, ix + 16, iy + 24, 3, 2, PAL.snout);
+
+      if (gift) {
+        // Holding a wrapped birthday gift box right in front
+        px(ctx, ix + 8, iy + 16, 10, 8, PAL.out);
+        px(ctx, ix + 9, iy + 17, 8, 6, "#FF8FB1");
+        px(ctx, ix + 12, iy + 17, 2, 6, PAL.gold);
+        px(ctx, ix + 9, iy + 19, 8, 2, PAL.gold);
+        px(ctx, ix + 10, iy + 15, 2, 2, PAL.gold);
+        px(ctx, ix + 14, iy + 15, 2, 2, PAL.gold);
+        // Little hugging paws on sides of gift
+        px(ctx, ix + 6, iy + 18, 3, 3, PAL.snout);
+        px(ctx, ix + 17, iy + 18, 3, 3, PAL.snout);
+      } else {
+        px(ctx, ix + 6, iy + 18, 3, 3, PAL.furDark);
+        px(ctx, ix + 17, iy + 18, 3, 3, PAL.furDark);
+      }
+
+      // Centered Yuzu citrus on crown
+      if (yuzu) {
+        px(ctx, ix + 10, iy - 1, 6, 6, PAL.out);
+        px(ctx, ix + 11, iy, 4, 4, PAL.orange);
+        px(ctx, ix + 11, iy, 2, 1, PAL.gold);
+        px(ctx, ix + 13, iy - 2, 3, 2, PAL.leaf);
+      }
+
+      // Centered striped birthday party hat
+      if (hat) {
+        px(ctx, ix + 9, iy + 2, 8, 3, PAL.out);
+        px(ctx, ix + 10, iy, 6, 3, PAL.out);
+        px(ctx, ix + 11, iy - 2, 4, 3, PAL.out);
+        px(ctx, ix + 12, iy - 4, 2, 3, PAL.out);
+        px(ctx, ix + 10, iy + 3, 6, 1, "#FF6B9D");
+        px(ctx, ix + 11, iy + 1, 4, 2, "#FFFFFF");
+        px(ctx, ix + 12, iy - 1, 2, 2, "#5BB5F8");
+        px(ctx, ix + 11, iy - 6, 4, 3, PAL.gold);
+      }
+    }
+
+    // Front-facing baby capybara (Page 1 sidekick)
+    function drawFrontBabyCapybara(ctx, x, y, opts = {}) {
+      const { happy = false, bounce = 0 } = opts;
+      const ix = Math.floor(x);
+      const iy = Math.floor(y - bounce);
+
+      px(ctx, ix + 2, iy, 3, 3, PAL.out);
+      px(ctx, ix + 9, iy, 3, 3, PAL.out);
+      px(ctx, ix + 2, iy + 2, 10, 9, PAL.out);
+      px(ctx, ix + 1, iy + 4, 12, 6, PAL.out);
+      px(ctx, ix + 3, iy + 3, 8, 7, PAL.fur);
+      px(ctx, ix + 2, iy + 5, 10, 4, PAL.fur);
+
+      // Centered baby snout, eyes & rosy blush
+      px(ctx, ix + 5, iy + 6, 4, 3, PAL.snout);
+      px(ctx, ix + 6, iy + 7, 2, 1, PAL.out);
+      px(ctx, ix + 3, iy + 5, 2, happy ? 1 : 1, PAL.out);
+      px(ctx, ix + 9, iy + 5, 2, happy ? 1 : 1, PAL.out);
+      px(ctx, ix + 2, iy + 7, 2, 1, PAL.blush);
+      px(ctx, ix + 10, iy + 7, 2, 1, PAL.blush);
+
+      // Tiny feet
+      px(ctx, ix + 3, iy + 10, 3, 2, PAL.out);
+      px(ctx, ix + 8, iy + 10, 3, 2, PAL.out);
+    }
+
+    // Side-facing baby capybara (waddling bar, Page 2 cake sidekicks, Page 4 photos)
+    function drawBabyCapybara(ctx, x, y, opts = {}) {
+      const { facingLeft = false, happy = false, bounce = 0 } = opts;
+      ctx.save();
+      if (facingLeft) {
+        ctx.translate(Math.floor(x + 15), Math.floor(y - bounce));
+        ctx.scale(-1, 1);
+        x = 0;
+        y = 0;
+      } else {
+        x = Math.floor(x);
+        y = Math.floor(y - bounce);
+      }
+
+      // Ears & chubby mini body
+      px(ctx, x + 5, y + 1, 2, 2, PAL.out);
+      px(ctx, x + 9, y + 1, 2, 2, PAL.out);
+      px(ctx, x + 2, y + 3, 11, 8, PAL.out);
+      px(ctx, x + 1, y + 5, 13, 5, PAL.out);
+      px(ctx, x + 3, y + 4, 9, 6, PAL.fur);
+      px(ctx, x + 2, y + 6, 11, 3, PAL.fur);
+
+      // Snout, eye & cheek
+      px(ctx, x + 10, y + 5, 3, 4, PAL.snout);
+      px(ctx, x + 12, y + 6, 1, 1, PAL.out);
+      px(ctx, x + 8, y + 5, 2, 1, PAL.out);
+      if (happy) px(ctx, x + 8, y + 4, 1, 1, PAL.out);
+      px(ctx, x + 7, y + 7, 2, 1, PAL.blush);
+
+      // Mini paws
+      px(ctx, x + 3, y + 10, 3, 2, PAL.out);
+      px(ctx, x + 9, y + 10, 3, 2, PAL.out);
+      ctx.restore();
+    }
+
+    const heroCanvas = document.getElementById("heroCapyCanvas");
+    const heroCtx = heroCanvas.getContext("2d");
+    const waddleCanvas = document.getElementById("waddleCapyCanvas");
+    const waddleCtx = waddleCanvas.getContext("2d");
+
+    function drawHeroCapy(t) {
+      heroCtx.clearRect(0, 0, heroCanvas.width, heroCanvas.height);
+
+      // Soft pixel shadow oval under the party crew
+      px(heroCtx, 12, 46, 100, 3, "rgba(59, 35, 20, 0.16)");
+
+      // Draw all 3 front-facing capybara crew members with slow, cozy eased bounce
+      state.crew.forEach((member, idx) => {
+        let lift = 0;
+        let isJumping = false;
+        if (member.jumpTimer > 0) {
+          member.jumpTimer--;
+          isJumping = true;
+          const prog = 1 - member.jumpTimer / member.maxJump;
+          // Smooth, slow ~1.6s eased arc
+          lift = Math.round(Math.sin(prog * Math.PI) * 9);
+        }
+        const breath = !isJumping && Math.sin(t * 2.1 + idx * 1.4) > 0.35 ? 1 : 0;
+
+        drawFrontCapybara(heroCtx, member.x, member.y - lift, {
+          yuzu: member.id === "yuzu",
+          hat: member.id === "hat",
+          gift: member.id === "gift",
+          happy: isJumping || Math.sin(t * 1.5 + idx) > 0.55,
+          breath
+        });
+      });
+
+      // Front-facing baby capybara cheering beside the gift capybara
+      const babyBounce = Math.round(Math.abs(Math.sin(t * 2.6)) * 2);
+      drawFrontBabyCapybara(heroCtx, 107, 36, { happy: true, bounce: babyBounce });
+
+      // Slowly rising pixel hearts & sparkles on click
+      for (let i = state.heroParticles.length - 1; i >= 0; i--) {
+        const p = state.heroParticles[i];
+        p.y -= 0.16;
+        p.x += p.vx;
+        p.life--;
+        if (p.kind === "heart") {
+          drawTinyHeart(heroCtx, p.x, p.y, p.color);
+        } else {
+          drawSparkle(heroCtx, p.x, p.y, 1, p.color);
+        }
+        if (p.life <= 0) state.heroParticles.splice(i, 1);
+      }
+    }
+
+    heroCanvas.addEventListener("pointerdown", (e) => {
+      const rect = heroCanvas.getBoundingClientRect();
+      const gx = ((e.clientX - rect.left) / rect.width) * heroCanvas.width;
+
+      // Pick the closest capybara in the crew
+      let target = state.crew[1];
+      let bestDist = Infinity;
+      state.crew.forEach((m) => {
+        const dist = Math.abs(gx - (m.x + 13));
+        if (dist < bestDist) {
+          bestDist = dist;
+          target = m;
+        }
+      });
+
+      // Ignore spam-clicks mid-bounce so the animation stays cozy and smooth
+      if (target.jumpTimer > 12) return;
+
+      target.jumpTimer = target.maxJump;
+      SoundEngine.jump();
+
+      // Update speech bubble
+      const speechEl = document.getElementById("capySpeech");
+      if (speechEl) {
+        if (Math.random() < 0.5) {
+          speechEl.textContent = target.speech;
+        } else {
+          state.speechIndex = (state.speechIndex + 1) % state.speeches.length;
+          speechEl.textContent = state.speeches[state.speechIndex];
+        }
+      }
+
+      // Release slow floating pixel hearts & sparkles
+      for (let i = 0; i < 4; i++) {
+        state.heroParticles.push({
+          x: target.x + 7 + Math.random() * 12,
+          y: target.y + 4,
+          vx: (Math.random() - 0.5) * 0.12,
+          life: 85 + Math.floor(Math.random() * 25),
+          kind: i % 2 === 0 ? "heart" : "spark",
+          color: i % 2 === 0 ? "#FF5C8A" : "#FFD54F"
+        });
+      }
+    });
+
+    function drawWaddleCapy(t) {
+      waddleCtx.clearRect(0, 0, waddleCanvas.width, waddleCanvas.height);
+
+      // Gentle ground dotted line
+      for (let gx = 4; gx < waddleCanvas.width - 4; gx += 6) {
+        px(waddleCtx, gx, 19, 3, 1, "rgba(110, 71, 48, 0.25)");
+      }
+
+      state.waddleX += state.waddleDir * 0.22;
+      if (state.waddleX > waddleCanvas.width - 20) state.waddleDir = -1;
+      if (state.waddleX < 5) state.waddleDir = 1;
+
+      let jumpLift = 0;
+      if (state.waddleJumpTimer > 0) {
+        state.waddleJumpTimer--;
+        jumpLift = Math.round(Math.sin((state.waddleJumpTimer / 45) * Math.PI) * 6);
+      }
+
+      const stepBob = Math.round(Math.abs(Math.sin(t * 5.2)) * 1.4);
+      drawBabyCapybara(waddleCtx, state.waddleX, 8 - jumpLift, {
+        facingLeft: state.waddleDir < 0,
+        happy: state.waddleJumpTimer > 0,
+        bounce: stepBob
+      });
+    }
+
+    waddleCanvas.addEventListener("pointerdown", () => {
+      if (state.waddleJumpTimer > 0) return;
+      state.waddleJumpTimer = 45;
+      SoundEngine.jump();
+    });
+
+    /* ============================================================
+       7. PAGE 2: POLISHED KUE ULANG TAHUN KE-19, LONGER BLOW-OUT & REVEAL
+    ============================================================ */
+    const cakeCanvas = document.getElementById("cakeSceneCanvas");
+    const cakeCtx = cakeCanvas.getContext("2d");
+
+    // Centered pixel-art "1" and "9" candle coordinates & matching 12px-tall bitmaps
+    const CANDLE_WICKS = [
+      { x: 71, y: 54 },
+      { x: 86, y: 54 }
+    ];
+
+    const DIGIT_1_MAP = [
+      "..OOO..",
+      ".O121O.",
+      "O1212O.",
+      "OO212O.",
+      "..O12O.",
+      "..O21O.",
+      "..O12O.",
+      "..O21O.",
+      "..O12O.",
+      "..O21O.",
+      ".O1212O",
+      ".OOOOOO"
+    ];
+
+    const DIGIT_9_MAP = [
+      ".OOOOO.",
+      "O12121O",
+      "O21212O",
+      "O1O.O1O",
+      "O2O.O2O",
+      "O12121O",
+      ".OOOO2O",
+      "....O1O",
+      ".OO.O2O",
+      "O12121O",
+      "O21212O",
+      ".OOOOO."
+    ];
+
+    // Smooth springy pop-up progress for the Page 2 character reveal
+    let personPopProgress = 0;
+
+    function easeOutBack(u) {
+      const c1 = 1.45;
+      const c3 = c1 + 1;
+      return 1 + c3 * Math.pow(u - 1, 3) + c1 * Math.pow(u - 1, 2);
+    }
+
+    // Helper for crisp filled pixel ellipses (used for curved cake layers & platter)
+    function drawPixelEllipse(ctx, cx, cy, rx, ry, color) {
+      const icx = Math.floor(cx);
+      const icy = Math.floor(cy);
+      const irx = Math.max(1, Math.floor(rx));
+      const iry = Math.max(1, Math.floor(ry));
+      ctx.fillStyle = color;
+      for (let dy = -iry; dy <= iry; dy++) {
+        const ratio = 1 - (dy * dy) / (iry * iry + 0.25);
+        if (ratio < 0) continue;
+        const span = Math.round(Math.sqrt(ratio) * irx);
+        ctx.fillRect(icx - span, icy + dy, span * 2, 1);
+      }
+    }
+
+    function drawCakeStrawberry(ctx, x, y, tilted = false) {
+      const ix = Math.floor(x);
+      const iy = Math.floor(y);
+      // Leafy green crown
+      px(ctx, ix + (tilted ? 1 : 2), iy - 2, 5, 2, PAL.out);
+      px(ctx, ix + (tilted ? 2 : 3), iy - 1, 3, 1, PAL.leaf);
+      px(ctx, ix + 4, iy - 2, 1, 1, PAL.leafDark);
+      // Plump glossy red strawberry silhouette
+      px(ctx, ix + 1, iy, 7, 5, PAL.out);
+      px(ctx, ix + 2, iy + 5, 5, 2, PAL.out);
+      px(ctx, ix + 3, iy + 7, 3, 1, PAL.out);
+      px(ctx, ix + 2, iy + 1, 5, 4, PAL.berry);
+      px(ctx, ix + 3, iy + 5, 3, 2, PAL.berryDark);
+      // Shine & cream seeds
+      px(ctx, ix + 2, iy + 1, 2, 2, "#FF8FA0");
+      px(ctx, ix + 5, iy + 2, 1, 1, "#FFF2B2");
+      px(ctx, ix + 3, iy + 4, 1, 1, "#FFF2B2");
+      px(ctx, ix + 5, iy + 4, 1, 1, "#FFF2B2");
+    }
+
+    function drawCreamSwirl(ctx, x, y) {
+      const ix = Math.floor(x);
+      const iy = Math.floor(y);
+      // Piped whipped cream swirl with crisp outline & soft ridge shading
+      px(ctx, ix + 3, iy, 2, 2, PAL.out);
+      px(ctx, ix + 2, iy + 2, 4, 2, PAL.out);
+      px(ctx, ix + 1, iy + 4, 6, 3, PAL.out);
+      px(ctx, ix, iy + 6, 8, 2, PAL.out);
+      px(ctx, ix + 3, iy + 1, 2, 1, "#FFFFFF");
+      px(ctx, ix + 2, iy + 3, 4, 2, "#FFFDF5");
+      px(ctx, ix + 1, iy + 5, 6, 2, "#FFFDF5");
+      px(ctx, ix + 2, iy + 4, 3, 1, "#F2E2D5");
+      px(ctx, ix + 2, iy + 6, 5, 1, "#EBDBCE");
+    }
+
+    // Flickering multi-tone gray pixelated flame particle (after blow-out cake clicks)
+    function drawGrayPixelFlame(ctx, x, y, scale, phase) {
+      const ix = Math.floor(x);
+      const iy = Math.floor(y);
+      const sway = Math.round(Math.sin(phase) * 1);
+      const s = scale > 0.7 ? 1 : 0;
+
+      // Outer dark charcoal flame silhouette
+      px(ctx, ix - 2 - s, iy - 1, 5 + s * 2, 4 + s, "#3A3A44");
+      px(ctx, ix - 1 + sway, iy - 4 - s, 3, 4, "#3A3A44");
+      px(ctx, ix + sway, iy - 6 - s, 1, 2, "#595966");
+
+      // Mid ash-gray flame body
+      px(ctx, ix - 1 - s, iy, 3 + s * 2, 3, "#8A8A96");
+      px(ctx, ix + sway, iy - 3 - s, 2, 3, "#A8A8B5");
+
+      // Bright silver-white inner core
+      px(ctx, ix, iy, 1 + s, 2, "#E4E4EE");
+    }
+
+    // Polished pixel-art portrait of the birthday person popping up behind the cake
+    function drawBirthdayPerson(ctx, cx, baseY, t, cheering) {
+      const x = Math.floor(cx);
+      const y = Math.floor(baseY);
+      const bob = Math.round(Math.sin(t * (cheering ? 7.5 : 2.8)) * (cheering ? 1.8 : 0.8));
+      const fistBob = Math.round(Math.sin(t * (cheering ? 11 : 4.2)) * (cheering ? 2.5 : 1));
+      const py = y + bob;
+
+      // 1. Rounded shoulders & horizontal-striped polo torso
+      px(ctx, x - 20, py + 24, 40, 34, "#241914");
+      px(ctx, x - 22, py + 27, 44, 30, "#241914");
+      px(ctx, x - 19, py + 25, 38, 32, "#F4F6FA");
+      px(ctx, x - 21, py + 28, 42, 28, "#F4F6FA");
+      // Crisp gray-blue polo stripes
+      for (let sy = py + 27; sy < py + 56; sy += 3) {
+        const span = sy < py + 29 ? 38 : 42;
+        px(ctx, x - Math.floor(span / 2), sy, span, 1, "#8D97A8");
+      }
+      // Subtle side torso shading
+      px(ctx, x - 21, py + 28, 3, 28, "rgba(43, 50, 64, 0.14)");
+      px(ctx, x + 18, py + 28, 3, 28, "rgba(43, 50, 64, 0.14)");
+
+      // Pale-blue pointed polo collar & 3-button placket
+      px(ctx, x - 10, py + 22, 20, 8, "#241914");
+      px(ctx, x - 9, py + 23, 7, 5, "#AFC5DC");
+      px(ctx, x + 2, py + 23, 7, 5, "#AFC5DC");
+      px(ctx, x - 8, py + 28, 5, 2, "#AFC5DC");
+      px(ctx, x + 3, py + 28, 5, 2, "#AFC5DC");
+      px(ctx, x - 7, py + 26, 4, 1, "#89A3C0");
+      px(ctx, x + 3, py + 26, 4, 1, "#89A3C0");
+      px(ctx, x - 3, py + 26, 6, 17, "#241914");
+      px(ctx, x - 2, py + 26, 4, 16, "#E1E9F3");
+      px(ctx, x - 1, py + 28, 2, 2, "#2B3240");
+      px(ctx, x - 1, py + 33, 2, 2, "#2B3240");
+      px(ctx, x - 1, py + 38, 2, 2, "#2B3240");
+
+      // 2. Forearms & cheering raised fists positioned cleanly outside the "19" candles
+      const leftFistY = py + 22 - fistBob;
+      const rightFistY = py + 22 + fistBob;
+
+      // Left arm & fist
+      px(ctx, x - 29, leftFistY + 6, 9, 14, "#241914");
+      px(ctx, x - 28, leftFistY + 7, 7, 12, "#F2B382");
+      px(ctx, x - 28, leftFistY + 13, 7, 6, "#E09A6A");
+      px(ctx, x - 32, leftFistY, 11, 9, "#241914");
+      px(ctx, x - 31, leftFistY + 1, 9, 7, "#F2B382");
+      px(ctx, x - 29, leftFistY + 3, 2, 4, "#D68E5E");
+      px(ctx, x - 26, leftFistY + 3, 2, 4, "#D68E5E");
+      px(ctx, x - 23, leftFistY + 4, 2, 3, "#C47D50");
+      px(ctx, x - 30, leftFistY + 1, 4, 1, "#FFD0AA");
+
+      // Right arm & fist
+      px(ctx, x + 20, rightFistY + 6, 9, 14, "#241914");
+      px(ctx, x + 21, rightFistY + 7, 7, 12, "#F2B382");
+      px(ctx, x + 21, rightFistY + 13, 7, 6, "#E09A6A");
+      px(ctx, x + 21, rightFistY, 11, 9, "#241914");
+      px(ctx, x + 22, rightFistY + 1, 9, 7, "#F2B382");
+      px(ctx, x + 23, rightFistY + 4, 2, 3, "#C47D50");
+      px(ctx, x + 25, rightFistY + 3, 2, 4, "#D68E5E");
+      px(ctx, x + 28, rightFistY + 3, 2, 4, "#D68E5E");
+      px(ctx, x + 26, rightFistY + 1, 4, 1, "#FFD0AA");
+
+      // 3. Neck with warm chin-cast shadow
+      px(ctx, x - 5, py + 17, 10, 8, "#241914");
+      px(ctx, x - 4, py + 18, 8, 7, "#E8A676");
+      px(ctx, x - 4, py + 18, 8, 3, "#C67E50");
+
+      // 4. Fluffy dark parted hair (rounded silhouette + nape volume)
+      px(ctx, x - 9, py - 13, 18, 3, "#19171E");
+      px(ctx, x - 13, py - 11, 26, 4, "#19171E");
+      px(ctx, x - 15, py - 8, 30, 18, "#19171E");
+      px(ctx, x - 16, py - 4, 32, 11, "#19171E");
+      px(ctx, x - 13, py + 10, 26, 8, "#19171E");
+
+      // Ears
+      px(ctx, x - 14, py + 4, 3, 6, "#241914");
+      px(ctx, x - 13, py + 5, 2, 4, "#E8A878");
+      px(ctx, x + 11, py + 4, 3, 6, "#241914");
+      px(ctx, x + 11, py + 5, 2, 4, "#E8A878");
+
+      // 5. Softly contoured face & jawline
+      px(ctx, x - 12, py - 2, 24, 15, "#241914");
+      px(ctx, x - 11, py + 13, 22, 3, "#241914");
+      px(ctx, x - 9, py + 16, 18, 2, "#241914");
+      px(ctx, x - 6, py + 18, 12, 2, "#241914");
+
+      px(ctx, x - 11, py - 1, 22, 14, "#F2B382");
+      px(ctx, x - 10, py + 13, 20, 2, "#F2B382");
+      px(ctx, x - 8, py + 15, 16, 2, "#F2B382");
+      px(ctx, x - 5, py + 17, 10, 2, "#E49F6E");
+      // Subtle warm forehead & cheek highlight
+      px(ctx, x - 5, py + 1, 10, 2, "#FAC498");
+
+      // 6. Center-parted dark bangs framing the forehead cleanly
+      px(ctx, x - 13, py - 8, 12, 8, "#1D1B24");
+      px(ctx, x + 1, py - 8, 12, 8, "#1D1B24");
+      px(ctx, x - 12, py - 1, 6, 4, "#1D1B24");
+      px(ctx, x + 6, py - 1, 6, 4, "#1D1B24");
+      px(ctx, x - 13, py + 2, 3, 3, "#1D1B24");
+      px(ctx, x + 10, py + 2, 3, 3, "#1D1B24");
+      // Forehead part triangle
+      px(ctx, x - 1, py - 4, 2, 4, "#F2B382");
+      // Hair sheen highlights
+      px(ctx, x - 9, py - 9, 5, 1, "#3A3747");
+      px(ctx, x + 4, py - 9, 5, 1, "#3A3747");
+      px(ctx, x - 11, py - 6, 3, 1, "#3A3747");
+      px(ctx, x + 8, py - 6, 3, 1, "#3A3747");
+
+      // 7. Eyebrows & happy smiling squinted eyes
+      px(ctx, x - 9, py + 3, 5, 1, "#241914");
+      px(ctx, x + 4, py + 3, 5, 1, "#241914");
+
+      px(ctx, x - 9, py + 6, 5, 1, "#241914");
+      px(ctx, x - 8, py + 5, 3, 1, "#241914");
+      px(ctx, x + 4, py + 6, 5, 1, "#241914");
+      px(ctx, x + 5, py + 5, 3, 1, "#241914");
+
+      // 8. Signature clear white-silver square glasses with soft lens glare
+      px(ctx, x - 10, py + 4, 7, 5, "rgba(255, 255, 255, 0.24)");
+      px(ctx, x + 3, py + 4, 7, 5, "rgba(255, 255, 255, 0.24)");
+      // Left frame
+      px(ctx, x - 11, py + 4, 9, 1, "#FFFFFF");
+      px(ctx, x - 10, py + 9, 7, 1, "#CFD9E6");
+      px(ctx, x - 11, py + 4, 1, 5, "#FFFFFF");
+      px(ctx, x - 2, py + 4, 1, 5, "#D8E2EE");
+      px(ctx, x - 12, py + 5, 1, 1, "#FFFFFF");
+      // Bridge
+      px(ctx, x - 2, py + 5, 4, 1, "#FFFFFF");
+      // Right frame
+      px(ctx, x + 2, py + 4, 9, 1, "#FFFFFF");
+      px(ctx, x + 3, py + 9, 7, 1, "#CFD9E6");
+      px(ctx, x + 2, py + 4, 1, 5, "#D8E2EE");
+      px(ctx, x + 10, py + 4, 1, 5, "#FFFFFF");
+      px(ctx, x + 11, py + 5, 1, 1, "#FFFFFF");
+      // Tiny lens shine
+      px(ctx, x - 9, py + 5, 1, 1, "rgba(255, 255, 255, 0.7)");
+      px(ctx, x + 4, py + 5, 1, 1, "rgba(255, 255, 255, 0.7)");
+
+      // 9. Nose, warm rosy blush, content smile & signature cheek mole
+      px(ctx, x - 1, py + 9, 2, 1, "#C47D50");
+      px(ctx, x - 2, py + 10, 1, 1, "#A8633B");
+      px(ctx, x + 1, py + 10, 1, 1, "#A8633B");
+
+      px(ctx, x - 10, py + 10, 3, 2, "rgba(242, 115, 112, 0.48)");
+      px(ctx, x + 7, py + 10, 3, 2, "rgba(242, 115, 112, 0.48)");
+
+      // Happy confident grin
+      px(ctx, x - 4, py + 13, 8, 1, "#5C3022");
+      px(ctx, x - 5, py + 12, 1, 1, "#5C3022");
+      px(ctx, x + 4, py + 12, 1, 1, "#5C3022");
+      px(ctx, x - 2, py + 14, 4, 1, "#D68E5E");
+
+      // Signature mole on viewer's right cheek
+      px(ctx, x + 7, py + 11, 1, 1, "#2A1C17");
+    }
+
+    function updateCandleUI() {
+      const litCount = state.candles.filter(Boolean).length;
+      const statusEl = document.getElementById("candleStatus");
+      const bannerEl = document.getElementById("wishBanner");
+      const relightBtn = document.getElementById("relightBtn");
+
+      if (state.blowingOut) {
+        statusEl.textContent = "WHOOOOSH! Blowing out the 19 candles...";
+        bannerEl.classList.remove("show");
+        relightBtn.style.display = "none";
+      } else if (litCount > 0) {
+        statusEl.textContent = '19 lilin menyala — Klik kue untuk meniupnya!';
+        bannerEl.classList.remove("show");
+        relightBtn.style.display = "none";
+      } else {
+        statusEl.textContent = "Semua 19 lilin sudah padam! Klik kue atau orangnya untuk merayakan!";
+        bannerEl.classList.add("show");
+        relightBtn.style.display = "inline-flex";
+      }
+    }
+
+    function startBlowOutSequence() {
+      if (state.blowingOut || !state.candles.some(Boolean)) return;
+      state.blowingOut = true;
+      state.blowTimer = 0;
+      state.windGusts = [];
+      state.flameEmbers = [];
+      SoundEngine.whoosh();
+      updateCandleUI();
+    }
+
+    function relightCandles() {
+      state.candles = [true, true];
+      state.blowingOut = false;
+      state.blowTimer = 0;
+      state.celebratingCake = false;
+      state.personTarget = 0;
+      state.personReveal = 0;
+      personPopProgress = 0;
+      state.windGusts = [];
+      state.flameEmbers = [];
+      state.smokePuffs = [];
+      state.cakeGrayFlames = [];
+      SoundEngine.blip();
+      updateCandleUI();
+    }
+
+    function drawCakeScene(t) {
+      const W = cakeCanvas.width;
+      const H = cakeCanvas.height;
+      cakeCtx.clearRect(0, 0, W, H);
+
+      // Advance longer (~2.5s) candle blow-out wind sequence
+      if (state.blowingOut) {
+        state.blowTimer++;
+        if (state.blowTimer % 10 === 1 && state.blowTimer < state.blowDuration - 18) {
+          state.windGusts.push({
+            x: 16,
+            y: 41 + Math.random() * 18,
+            len: 14 + Math.floor(Math.random() * 10),
+            speed: 2.3 + Math.random() * 1.1,
+            life: 48
+          });
+        }
+        if (state.blowTimer === 46 || state.blowTimer === 98) {
+          SoundEngine.whoosh();
+        }
+
+        // Sputter embers off lit flames during the wind gust
+        if (state.blowTimer % 5 === 0) {
+          CANDLE_WICKS.forEach((w, idx) => {
+            if (state.candles[idx]) {
+              state.flameEmbers.push({
+                x: w.x + 1,
+                y: w.y - 4,
+                vx: 1.1 + Math.random() * 1.2,
+                vy: -0.5 + (Math.random() - 0.5) * 0.6,
+                life: 24 + Math.floor(Math.random() * 12),
+                color: Math.random() > 0.4 ? "#FFD54F" : "#FF7043"
+              });
+            }
+          });
+        }
+
+        // Staggered candle extinguishment ("1" then "9")
+        state.candleBlowFrames.forEach((frame, idx) => {
+          if (state.blowTimer === frame && state.candles[idx]) {
+            state.candles[idx] = false;
+            SoundEngine.pop();
+            const w = CANDLE_WICKS[idx];
+            for (let s = 0; s < 10; s++) {
+              state.smokePuffs.push({
+                x: w.x + (Math.random() - 0.5) * 3,
+                y: w.y - 2 - s * 1.5,
+                vx: 0.14 + Math.random() * 0.22,
+                vy: -0.24 - Math.random() * 0.14,
+                size: s < 5 ? 3 : 2,
+                life: 85 + s * 6
+              });
+            }
+          }
+        });
+
+        // Finish blow-out sequence and pop up the pixel-art birthday person!
+        if (state.blowTimer >= state.blowDuration) {
+          state.blowingOut = false;
+          state.celebratingCake = true;
+          state.personTarget = 1;
+          state.personCheerTimer = 120;
+          SoundEngine.fanfare();
+          triggerConfettiShower(85);
+          updateCandleUI();
+        }
+      }
+
+      // Smooth spring-out pop-up from completely behind the cake top
+      if (state.personTarget === 1) {
+        personPopProgress = Math.min(1, personPopProgress + 0.028);
+      } else {
+        personPopProgress = Math.max(0, personPopProgress - 0.08);
+      }
+      state.personReveal = personPopProgress;
+      if (state.personCheerTimer > 0) state.personCheerTimer--;
+
+      if (personPopProgress > 0.01) {
+        const eased = easeOutBack(personPopProgress);
+        const revealY = 86 - eased * 66; // Starts hidden at y=86, pops smoothly to y=20
+
+        cakeCtx.save();
+        cakeCtx.beginPath();
+        cakeCtx.rect(0, 0, W, 74);
+        cakeCtx.clip();
+        drawBirthdayPerson(cakeCtx, 80, revealY, t, state.personCheerTimer > 0);
+        cakeCtx.restore();
+
+        // Festive sparkles framing the revealed birthday person
+        if (personPopProgress > 0.65) {
+          drawSparkle(cakeCtx, 38, 22 + Math.round(Math.sin(t * 4) * 2), 2, "#FFD54F");
+          drawSparkle(cakeCtx, 122, 24 + Math.round(Math.cos(t * 4) * 2), 2, "#FF8FB1");
+          drawSparkle(cakeCtx, 48, 10, Math.sin(t * 5) > 0 ? 2 : 1, "#FFFFFF");
+          drawSparkle(cakeCtx, 112, 11, Math.cos(t * 5) > 0 ? 2 : 1, "#FFF59D");
+        }
+      }
+
+      // 1. Round layered lavender-white cake platter with curved pedestal base
+      px(cakeCtx, 62, 112, 36, 4, "#6A42A8");
+      px(cakeCtx, 64, 113, 32, 2, "#A87EE6");
+      drawPixelEllipse(cakeCtx, 80, 104, 55, 11, "#6A42A8");
+      drawPixelEllipse(cakeCtx, 80, 103, 52, 9, "#F7EEFF");
+      drawPixelEllipse(cakeCtx, 80, 105, 48, 7, "#DEC6FF");
+      drawPixelEllipse(cakeCtx, 80, 102, 46, 6, "#FFFDFC");
+
+      // 2. Curved 3D Strawberry Shortcake Body (rounded bottom contour resting on platter)
+      const cakeL = 42;
+      const cakeR = 118;
+      const cakeW = cakeR - cakeL;
+
+      // Dark outer cake silhouette (sides + rounded bottom oval)
+      px(cakeCtx, cakeL - 1, 74, cakeW + 2, 29, PAL.out);
+      drawPixelEllipse(cakeCtx, 80, 103, 39, 7, PAL.out);
+
+      // Golden sponge body & curved bottom
+      px(cakeCtx, cakeL, 75, cakeW, 28, "#FFD059");
+      drawPixelEllipse(cakeCtx, 80, 103, 38, 6, "#FFD059");
+
+      // Warm 3D cylindrical side shading & bottom lip shade
+      px(cakeCtx, cakeL, 75, 6, 28, "#E89D32");
+      px(cakeCtx, cakeR - 7, 75, 7, 28, "#E89D32");
+      drawPixelEllipse(cakeCtx, 80, 105, 34, 4, "#E89D32");
+      drawPixelEllipse(cakeCtx, 80, 103, 32, 4, "#FFD059");
+      // Sponge crumb highlights
+      px(cakeCtx, 55, 101, 2, 1, "#FFE699");
+      px(cakeCtx, 76, 103, 2, 1, "#FFE699");
+      px(cakeCtx, 101, 101, 2, 1, "#FFE699");
+
+      // Thick creamy vanilla middle filling following the gentle curve
+      px(cakeCtx, cakeL, 84, cakeW, 12, "#FFFDF5");
+      drawPixelEllipse(cakeCtx, 80, 96, 38, 4, "#FFFDF5");
+      // Side shading on the cream layer
+      px(cakeCtx, cakeL, 84, 5, 12, "#EFE0D4");
+      px(cakeCtx, cakeR - 5, 84, 5, 12, "#EFE0D4");
+      // Crisp top & bottom cream seams
+      px(cakeCtx, cakeL, 84, cakeW, 1, "#E5CBBF");
+      drawPixelEllipse(cakeCtx, 80, 97, 36, 3, "#E5CBBF");
+      drawPixelEllipse(cakeCtx, 80, 96, 36, 3, "#FFFDF5");
+
+      // 4 Sliced Strawberries nestled cleanly inside the cream layer
+      const sliceXs = [46, 65, 85, 104];
+      sliceXs.forEach((sx, idx) => {
+        const sy = idx === 0 || idx === 3 ? 87 : 88;
+        px(cakeCtx, sx, sy + 2, 9, 7, PAL.out);
+        px(cakeCtx, sx + 1, sy, 7, 2, PAL.out);
+        px(cakeCtx, sx + 2, sy - 1, 5, 1, PAL.out);
+        px(cakeCtx, sx + 1, sy + 2, 7, 6, PAL.berry);
+        px(cakeCtx, sx + 2, sy, 5, 2, PAL.berry);
+        px(cakeCtx, sx + 3, sy + 3, 3, 4, "#FFB3C4");
+        px(cakeCtx, sx + 2, sy + 6, 5, 2, "#FF8A9A");
+        px(cakeCtx, sx + 4, sy + 4, 1, 2, "#FFE3EA");
+      });
+
+      // 3. Seamless Glossy Pink Frosting Blanket & Smooth Rounded Drips (no vertical seams!)
+      const dripLobes = [
+        { cx: 46, cy: 82, r: 4 },
+        { cx: 54, cy: 81, r: 4 },
+        { cx: 62, cy: 84, r: 4 },
+        { cx: 70, cy: 82, r: 4 },
+        { cx: 80, cy: 86, r: 5 },
+        { cx: 90, cy: 82, r: 4 },
+        { cx: 98, cy: 84, r: 4 },
+        { cx: 106, cy: 81, r: 4 },
+        { cx: 114, cy: 82, r: 4 }
+      ];
+
+      // Pass A: Unified dark brown outline for frosting top + all drip lobes
+      drawPixelEllipse(cakeCtx, 80, 74, 39, 7, PAL.out);
+      px(cakeCtx, cakeL - 1, 74, cakeW + 2, 6, PAL.out);
+      dripLobes.forEach((d) => {
+        px(cakeCtx, d.cx - d.r - 1, 74, d.r * 2 + 2, d.cy - 74, PAL.out);
+        drawPixelCircle(cakeCtx, d.cx, d.cy, d.r + 1, PAL.out);
+      });
+
+      // Pass B: Unified main pink frosting fill across top & all drips
+      drawPixelEllipse(cakeCtx, 80, 74, 38, 6, "#FF84B7");
+      px(cakeCtx, cakeL, 74, cakeW, 5, "#FF84B7");
+      dripLobes.forEach((d) => {
+        px(cakeCtx, d.cx - d.r, 74, d.r * 2, d.cy - 74, "#FF84B7");
+        drawPixelCircle(cakeCtx, d.cx, d.cy, d.r, "#FF84B7");
+      });
+
+      // Pass C: Soft pastel pink top sheen & glossy drip highlights
+      drawPixelEllipse(cakeCtx, 80, 72, 35, 4, "#FFC2DB");
+      drawPixelEllipse(cakeCtx, 80, 71, 28, 2, "#FFE0EE");
+      dripLobes.forEach((d) => {
+        px(cakeCtx, d.cx - 1, d.cy - 1, 2, 2, "#FFB8D6");
+      });
+
+      // 4. Back-flank Strawberries (symmetrical, cleanly outside the "19" candles)
+      drawCakeStrawberry(cakeCtx, 46, 62, true);
+      drawCakeStrawberry(cakeCtx, 105, 62, false);
+
+      // 5. Centered Striped Pixel-Art "19" Candles (both 12px tall, grounded cleanly on top)
+      // Tiny cream wax collars where each candle meets the cake top
+      px(cakeCtx, 67, 66, 9, 2, "#FFF2D6");
+      px(cakeCtx, 82, 66, 9, 2, "#FFF2D6");
+
+      // Pink-and-white striped "1"
+      drawPixelMap(cakeCtx, DIGIT_1_MAP, 68, 55, {
+        O: PAL.out,
+        "1": "#FF5E9C",
+        "2": "#FFFFFF"
+      });
+
+      // Sky-blue-and-white striped "9"
+      drawPixelMap(cakeCtx, DIGIT_9_MAP, 83, 55, {
+        O: PAL.out,
+        "1": "#4FB3FF",
+        "2": "#FFFFFF"
+      });
+
+      // 6. Front-rim Whipped Cream Swirls & Plump Strawberries framing "19"
+      drawCreamSwirl(cakeCtx, 43, 68);
+      drawCakeStrawberry(cakeCtx, 55, 66, false);
+      drawCreamSwirl(cakeCtx, 65, 69);
+      drawCreamSwirl(cakeCtx, 76, 70);
+      drawCreamSwirl(cakeCtx, 87, 69);
+      drawCakeStrawberry(cakeCtx, 96, 66, true);
+      drawCreamSwirl(cakeCtx, 109, 68);
+
+      // 7. Wicks & Animated Flickering Flames (bend & flicker during blow-out wind)
+      CANDLE_WICKS.forEach((w, idx) => {
+        px(cakeCtx, w.x, w.y - 1, 1, 2, PAL.out);
+
+        if (state.candles[idx]) {
+          const windBend = state.blowingOut ? Math.round(2 + Math.sin(t * 28 + idx) * 1.5) : 0;
+          const flick = Math.round(Math.sin(t * 14 + idx * 2.1) * 0.8);
+          const fx = w.x + windBend;
+          const fy = w.y - 3;
+
+          // Warm flickering halo around each lit flame
+          drawPixelCircle(cakeCtx, fx, fy - 2, 5 + (flick > 0 ? 1 : 0), "rgba(255, 224, 102, 0.25)");
+
+          // 3-tone pixel flame
+          px(cakeCtx, fx - 2, fy - 2, 5, 4, "#FF6D00");
+          px(cakeCtx, fx - 1 + flick, fy - 5, 3, 4, "#FF8F00");
+          px(cakeCtx, fx + flick, fy - 7, 1, 3, "#FFD54F");
+          px(cakeCtx, fx - 1, fy - 2, 3, 3, "#FFE047");
+          px(cakeCtx, fx, fy - 1, 1, 2, "#FFFFFF");
+        }
+      });
+
+      // 8. Cheering baby capybaras flanking the cake platter
+      const capyHop = state.celebratingCake ? Math.round(Math.abs(Math.sin(t * 4.5)) * 4) : 0;
+      drawBabyCapybara(cakeCtx, 9, 98, { facingLeft: false, happy: state.celebratingCake, bounce: capyHop });
+      drawBabyCapybara(cakeCtx, 136, 98, { facingLeft: true, happy: state.celebratingCake, bounce: capyHop });
+
+      // 9. Blow-out pixel wind gusts
+      for (let i = state.windGusts.length - 1; i >= 0; i--) {
+        const g = state.windGusts[i];
+        g.x += g.speed;
+        g.life--;
+        px(cakeCtx, g.x, g.y, g.len, 1, "rgba(255, 255, 255, 0.85)");
+        px(cakeCtx, g.x + 3, g.y + 1, Math.max(4, g.len - 6), 1, "rgba(186, 232, 255, 0.65)");
+        if (g.life <= 0 || g.x > W) state.windGusts.splice(i, 1);
+      }
+
+      // 10. Sputtering embers during blow-out
+      for (let i = state.flameEmbers.length - 1; i >= 0; i--) {
+        const em = state.flameEmbers[i];
+        em.x += em.vx;
+        em.y += em.vy;
+        em.vy += 0.03;
+        em.life--;
+        px(cakeCtx, em.x, em.y, 1, 1, em.color);
+        if (em.life <= 0) state.flameEmbers.splice(i, 1);
+      }
+
+      // 11. Lingering curling smoke plumes rising from blown-out candles
+      for (let i = state.smokePuffs.length - 1; i >= 0; i--) {
+        const s = state.smokePuffs[i];
+        s.x += s.vx + Math.sin(t * 4 + i) * 0.12;
+        s.y += s.vy;
+        s.life--;
+        const col = s.life > 45 ? "rgba(195, 195, 210, 0.85)" : "rgba(220, 220, 232, 0.45)";
+        px(cakeCtx, s.x, s.y, s.size, s.size, col);
+        if (s.life <= 0) state.smokePuffs.splice(i, 1);
+      }
+
+      // 12. Gray pixelated flame particles spawned when clicking the cake after blowing it out
+      for (let i = state.cakeGrayFlames.length - 1; i >= 0; i--) {
+        const gf = state.cakeGrayFlames[i];
+        gf.x += gf.vx;
+        gf.y += gf.vy;
+        gf.life--;
+        drawGrayPixelFlame(cakeCtx, gf.x, gf.y, gf.life / gf.maxLife, t * 14 + gf.phase);
+        if (gf.life <= 0) state.cakeGrayFlames.splice(i, 1);
+      }
+
+      // 13. Celebratory hearts when clicking the birthday person
+      for (let i = state.personSparkles.length - 1; i >= 0; i--) {
+        const sp = state.personSparkles[i];
+        sp.x += sp.vx;
+        sp.y += sp.vy;
+        sp.life--;
+        drawTinyHeart(cakeCtx, sp.x, sp.y, sp.color);
+        if (sp.life <= 0) state.personSparkles.splice(i, 1);
+      }
+    }
+
+    cakeCanvas.addEventListener("pointerdown", (e) => {
+      const rect = cakeCanvas.getBoundingClientRect();
+      const gx = ((e.clientX - rect.left) / rect.width) * cakeCanvas.width;
+      const gy = ((e.clientY - rect.top) / rect.height) * cakeCanvas.height;
+
+      if (state.candles.some(Boolean)) {
+        startBlowOutSequence();
+        return;
+      }
+
+      // If clicking the revealed birthday person above the cake, make him cheer!
+      if (state.personReveal > 0.5 && gy < 62 && gx > 42 && gx < 118) {
+        state.personCheerTimer = 95;
+        SoundEngine.jump();
+        for (let i = 0; i < 4; i++) {
+          state.personSparkles.push({
+            x: 68 + Math.random() * 24,
+            y: 14 + Math.random() * 14,
+            vx: (Math.random() - 0.5) * 0.45,
+            vy: -0.35 - Math.random() * 0.25,
+            life: 52,
+            color: i % 2 === 0 ? "#FF5C8A" : "#FFD54F"
+          });
+        }
+        return;
+      }
+
+      // Clicking the cake after candles are out spawns flickering gray pixelated flames
+      SoundEngine.pop();
+      const spawns = [
+        { x: gx, y: gy },
+        { x: CANDLE_WICKS[0].x, y: CANDLE_WICKS[0].y - 3 },
+        { x: CANDLE_WICKS[1].x, y: CANDLE_WICKS[1].y - 3 }
+      ];
+      spawns.forEach((pt, idx) => {
+        const count = idx === 0 ? 3 : 2;
+        for (let k = 0; k < count; k++) {
+          state.cakeGrayFlames.push({
+            x: pt.x + (Math.random() - 0.5) * 8,
+            y: pt.y + (Math.random() - 0.5) * 4,
+            vx: (Math.random() - 0.5) * 0.3,
+            vy: -0.32 - Math.random() * 0.25,
+            life: 44 + Math.floor(Math.random() * 18),
+            maxLife: 62,
+            phase: Math.random() * Math.PI * 2
+          });
+        }
+      });
+    });
+
+    document.getElementById("relightBtn").addEventListener("click", relightCandles);
+
+    /* ============================================================
+       8. PAGE 3: 12 PIXEL-ART LETTERS, ENVELOPE & TYPEWRITER
+    ============================================================ */
+    const letterGridEl = document.getElementById("letterGrid");
+    const letterCardCanvases = [];
+    const envelopeCanvas = document.getElementById("envelopeCanvas");
+    const envCtx = envelopeCanvas.getContext("2d");
+    const letterStampCanvas = document.getElementById("letterStampCanvas");
+    const letterStampCtx = letterStampCanvas.getContext("2d");
+    const miniLeftCanvas = document.getElementById("miniCapyLeftCanvas");
+    const miniLeftCtx = miniLeftCanvas.getContext("2d");
+    const miniRightCanvas = document.getElementById("miniCapyRightCanvas");
+    const miniRightCtx = miniRightCanvas.getContext("2d");
+
+    // Load any saved custom edits to the 12 letters safely
+    try {
+      const savedLettersJson = localStorage.getItem("capy_bday_letters_v1");
+      if (savedLettersJson) {
+        const parsed = JSON.parse(savedLettersJson);
+        if (Array.isArray(parsed)) {
+          parsed.forEach((msg, idx) => {
+            if (typeof msg === "string" && state.letters[idx]) {
+              state.letters[idx].message = msg;
+            }
+          });
+        }
+      } else if (savedLetter) {
+        state.letters[0].message = savedLetter;
+      }
+    } catch (e) { }
+
+    // Shared crisp pixel-art envelope base (fits inside a 48x40 canvas)
+    function drawBasePixelLetter(ctx, x, y, w, h, bg, flap, shade, flapDepth = 10) {
+      // Soft ground shadow
+      px(ctx, x + 2, y + h, w - 4, 2, "rgba(59, 35, 20, 0.16)");
+      // Outer outline & body fill
+      px(ctx, x, y, w, h, PAL.out);
+      px(ctx, x + 1, y + 1, w - 2, h - 2, bg);
+      // Bottom fold shading
+      px(ctx, x + 1, y + h - 3, w - 2, 2, shade);
+      // Diagonal inner pocket lines at bottom corners
+      for (let i = 0; i < 6; i++) {
+        px(ctx, x + 2 + i, y + h - 2 - i, 1, 1, shade);
+        px(ctx, x + w - 3 - i, y + h - 2 - i, 1, 1, shade);
+      }
+      // Triangular top flap
+      for (let row = 0; row < flapDepth; row++) {
+        const inset = Math.floor((row / flapDepth) * (w / 2 - 2));
+        const span = Math.max(0, w - 4 - inset * 2);
+        px(ctx, x + 2 + inset, y + 2 + row, span, 1, row % 2 === 0 ? flap : bg);
+        px(ctx, x + 1 + inset, y + 2 + row, 1, 1, PAL.out);
+        px(ctx, x + w - 2 - inset, y + 2 + row, 1, 1, PAL.out);
+      }
+    }
+
+    // 12 bespoke shaped pixel-art letter designs (48x40):
+    // Capybara, Moon, Rabbit, Cat, Dog, Berry, Yuzu, Rainbow, Star, Bear, Frog, Heart
+    function drawPixelLetterDesign(ctx, letter, t, phaseOffset = 0) {
+      ctx.clearRect(0, 0, 48, 40);
+      const bob = Math.round(Math.sin(t * 2.6 + phaseOffset) * 1);
+      const blink = Math.sin(t * 2.2 + phaseOffset * 1.7) > 0.94;
+      const y = 13 + bob;
+
+      if (letter.id === "capybara") {
+        // Round capybara ears on top corners
+        px(ctx, 10, y - 4, 6, 5, PAL.out);
+        px(ctx, 11, y - 3, 4, 3, PAL.fur);
+        px(ctx, 12, y - 2, 2, 2, PAL.snout);
+        px(ctx, 32, y - 4, 6, 5, PAL.out);
+        px(ctx, 33, y - 3, 4, 3, PAL.fur);
+        px(ctx, 34, y - 2, 2, 2, PAL.snout);
+
+        // Warm fur-colored capybara envelope
+        drawBasePixelLetter(ctx, 7, y, 34, 23, PAL.fur, PAL.furLight, PAL.furDark, 10);
+
+        // Balanced orange Yuzu citrus on crown
+        px(ctx, 20, y - 6, 8, 7, PAL.out);
+        px(ctx, 21, y - 5, 6, 5, PAL.orange);
+        px(ctx, 22, y - 5, 2, 2, PAL.gold);
+        px(ctx, 24, y - 8, 4, 2, PAL.leaf);
+        px(ctx, 23, y - 7, 1, 2, PAL.out);
+
+        // Centered capybara snout seal, chill eyes & rosy cheeks
+        px(ctx, 19, y + 8, 10, 7, PAL.out);
+        px(ctx, 20, y + 9, 8, 5, PAL.snout);
+        px(ctx, 21, y + 10, 1, 1, PAL.out);
+        px(ctx, 26, y + 10, 1, 1, PAL.out);
+        px(ctx, 22, y + 12, 4, 1, PAL.out);
+        px(ctx, 23, y + 11, 2, 1, PAL.out);
+        // Chill eyes & blush
+        px(ctx, 12, y + 8, 4, 1, PAL.out);
+        px(ctx, 32, y + 8, 4, 1, PAL.out);
+        px(ctx, 11, y + 11, 4, 2, PAL.blush);
+        px(ctx, 33, y + 11, 4, 2, PAL.blush);
+      } else if (letter.id === "moon") {
+        // Twinkling sky stars floating above the night letter
+        drawSparkle(ctx, 11, y - 5, Math.sin(t * 4) > 0 ? 2 : 1, "#FFF59D");
+        drawSparkle(ctx, 37, y - 4, Math.sin(t * 4 + 1.4) > 0 ? 2 : 1, "#D6C4FF");
+        drawSparkle(ctx, 24, y - 7, 1, "#FFFFFF");
+
+        // Midnight-indigo starry letter
+        drawBasePixelLetter(ctx, 7, y, 34, 23, "#2E2257", "#44337A", "#1E153D", 10);
+        // Starlight gold corner studs
+        px(ctx, 9, y + 2, 2, 2, "#FFE066");
+        px(ctx, 37, y + 2, 2, 2, "#FFE066");
+        px(ctx, 9, y + 19, 2, 2, "#FFE066");
+        px(ctx, 37, y + 19, 2, 2, "#FFE066");
+
+        // Crisp golden crescent moon seal (carved cleanly with midnight indigo)
+        drawPixelCircle(ctx, 23, y + 11, 7, "#FFE047", PAL.out);
+        drawPixelCircle(ctx, 26, y + 9, 5, "#2E2257");
+        px(ctx, 19, y + 8, 2, 2, "#FFF8B8");
+        // Tiny sleeping eye & sparkle beside the moon
+        px(ctx, 20, y + 12, 2, 1, PAL.out);
+        drawSparkle(ctx, 31, y + 11, Math.sin(t * 4.5) > 0 ? 2 : 1, "#FFF59D");
+      } else if (letter.id === "rabbit") {
+        // Tall fluffy pixel bunny ears poking high above the letter
+        px(ctx, 11, y - 10, 7, 11, PAL.out);
+        px(ctx, 12, y - 9, 5, 10, "#FFFFFF");
+        px(ctx, 13, y - 7, 3, 7, "#FFA8C6");
+        px(ctx, 30, y - 10, 7, 11, PAL.out);
+        px(ctx, 31, y - 9, 5, 10, "#FFFFFF");
+        px(ctx, 32, y - 7, 3, 7, "#FFA8C6");
+
+        // Snowy white rabbit envelope
+        drawBasePixelLetter(ctx, 7, y, 34, 23, "#FFFFFF", "#FFEAF2", "#F2D3DF", 10);
+
+        // Cute blinking bunny eyes, pink blush & nose/heart seal
+        px(ctx, 13, y + 8, 3, blink ? 1 : 3, PAL.out);
+        px(ctx, 32, y + 8, 3, blink ? 1 : 3, PAL.out);
+        if (!blink) {
+          px(ctx, 13, y + 8, 1, 1, "#FFFFFF");
+          px(ctx, 32, y + 8, 1, 1, "#FFFFFF");
+        }
+        px(ctx, 10, y + 12, 4, 2, "#FFB3CE");
+        px(ctx, 34, y + 12, 4, 2, "#FFB3CE");
+        drawTinyHeart(ctx, 22, y + 9, "#FF6B9D");
+        px(ctx, 22, y + 15, 2, 1, PAL.out);
+        px(ctx, 25, y + 15, 2, 1, PAL.out);
+      } else if (letter.id === "cat") {
+        // Pointy cat ears on top corners
+        for (let r = 0; r < 6; r++) {
+          px(ctx, 9 + Math.floor(r / 2), y - 6 + r, 8 - r, 1, PAL.out);
+          px(ctx, 31 + Math.floor(r / 2), y - 6 + r, 8 - r, 1, PAL.out);
+        }
+        px(ctx, 10, y - 4, 5, 4, "#FFB35C");
+        px(ctx, 11, y - 3, 3, 3, "#FFA8C6");
+        px(ctx, 33, y - 4, 5, 4, "#FFB35C");
+        px(ctx, 34, y - 3, 3, 3, "#FFA8C6");
+
+        // Warm orange tabby cat envelope
+        drawBasePixelLetter(ctx, 7, y, 34, 23, "#FFB86C", "#FFD199", "#E5903E", 10);
+
+        // Tabby stripes on top edge
+        px(ctx, 20, y + 1, 2, 3, "#C96A1E");
+        px(ctx, 23, y + 1, 2, 4, "#C96A1E");
+        px(ctx, 26, y + 1, 2, 3, "#C96A1E");
+
+        // Pixel whiskers sticking out left and right
+        px(ctx, 2, y + 9, 5, 1, PAL.out);
+        px(ctx, 3, y + 12, 4, 1, PAL.out);
+        px(ctx, 41, y + 9, 5, 1, PAL.out);
+        px(ctx, 41, y + 12, 4, 1, PAL.out);
+
+        // Cat eyes, pink triangle nose & :3 mouth
+        px(ctx, 13, y + 8, 3, blink ? 1 : 3, PAL.out);
+        px(ctx, 32, y + 8, 3, blink ? 1 : 3, PAL.out);
+        if (!blink) {
+          px(ctx, 13, y + 8, 1, 1, "#FFFFFF");
+          px(ctx, 32, y + 8, 1, 1, "#FFFFFF");
+        }
+        px(ctx, 22, y + 9, 4, 2, "#FF6B9D");
+        px(ctx, 23, y + 11, 2, 1, PAL.out);
+        px(ctx, 20, y + 12, 3, 1, PAL.out);
+        px(ctx, 25, y + 12, 3, 1, PAL.out);
+      } else if (letter.id === "dog") {
+        // Floppy chocolate-brown puppy ears hanging off both sides
+        px(ctx, 2, y + 1, 6, 15, PAL.out);
+        px(ctx, 3, y + 2, 4, 13, "#9C613B");
+        px(ctx, 40, y + 1, 6, 15, PAL.out);
+        px(ctx, 41, y + 2, 4, 13, "#9C613B");
+
+        // Warm cream puppy envelope
+        drawBasePixelLetter(ctx, 7, y, 34, 23, "#F9E3C1", "#FFF1DB", "#DFC092", 10);
+
+        // Cute brown puppy patch over left eye
+        px(ctx, 11, y + 5, 8, 8, "#C78652");
+        // Puppy eyes, button nose & wagging pink tongue
+        px(ctx, 14, y + 8, 3, blink ? 1 : 3, PAL.out);
+        px(ctx, 31, y + 8, 3, blink ? 1 : 3, PAL.out);
+        px(ctx, 21, y + 8, 6, 4, PAL.out);
+        px(ctx, 22, y + 9, 2, 1, "#6E4730");
+        const tongueLen = Math.sin(t * 5 + phaseOffset) > 0 ? 4 : 3;
+        px(ctx, 22, y + 12, 4, tongueLen + 1, PAL.out);
+        px(ctx, 23, y + 12, 2, tongueLen, "#FF6B9D");
+      } else if (letter.id === "strawberry") {
+        // Green leafy pixel strawberry crown & stem on top
+        px(ctx, 22, y - 7, 4, 4, PAL.out);
+        px(ctx, 23, y - 6, 2, 3, PAL.leafDark);
+        px(ctx, 10, y - 4, 28, 5, PAL.out);
+        px(ctx, 11, y - 3, 26, 4, PAL.leaf);
+        px(ctx, 14, y - 2, 6, 3, PAL.leafDark);
+        px(ctx, 28, y - 2, 6, 3, PAL.leafDark);
+
+        // Juicy berry-red envelope
+        drawBasePixelLetter(ctx, 7, y, 34, 23, PAL.berry, "#FF7A8C", PAL.berryDark, 10);
+
+        // Golden pixel seeds scattered across the berry
+        const seeds = [[12, 6], [17, 15], [13, 18], [34, 6], [30, 15], [35, 18], [23, 18]];
+        seeds.forEach(([sx, sy]) => px(ctx, sx, y + sy, 2, 2, "#FFF2B2"));
+        // Whipped cream swirl seal in center
+        px(ctx, 20, y + 7, 8, 7, PAL.out);
+        px(ctx, 21, y + 8, 6, 5, "#FFFDF5");
+        px(ctx, 22, y + 6, 4, 2, "#FFFFFF");
+      } else if (letter.id === "yuzu") {
+        // Citrus stem & bright green leaves on top
+        px(ctx, 22, y - 7, 3, 5, PAL.out);
+        px(ctx, 23, y - 6, 1, 4, "#6E4730");
+        px(ctx, 25, y - 7, 8, 5, PAL.out);
+        px(ctx, 26, y - 6, 6, 3, PAL.leaf);
+        px(ctx, 27, y - 5, 3, 1, "#9BF08E");
+
+        // Sunny golden-orange yuzu envelope
+        drawBasePixelLetter(ctx, 7, y, 34, 23, "#FFAC1C", "#FFD54F", "#DE860B", 10);
+        // Glossy citrus highlight
+        px(ctx, 10, y + 3, 5, 2, "#FFF6B8");
+        px(ctx, 10, y + 5, 2, 2, "#FFF6B8");
+
+        // Happy kawaii ^ ◡ ^ citrus face
+        px(ctx, 14, y + 9, 1, 1, PAL.out);
+        px(ctx, 15, y + 8, 2, 1, PAL.out);
+        px(ctx, 17, y + 9, 1, 1, PAL.out);
+        px(ctx, 30, y + 9, 1, 1, PAL.out);
+        px(ctx, 31, y + 8, 2, 1, PAL.out);
+        px(ctx, 33, y + 9, 1, 1, PAL.out);
+        px(ctx, 12, y + 12, 4, 2, "#FF7A8C");
+        px(ctx, 32, y + 12, 4, 2, "#FF7A8C");
+        px(ctx, 22, y + 11, 4, 1, PAL.out);
+        px(ctx, 21, y + 10, 1, 1, PAL.out);
+        px(ctx, 26, y + 10, 1, 1, PAL.out);
+      } else if (letter.id === "rainbow") {
+        // 5-color pixel rainbow arch curving right above the letter
+        const rb = ["#FF5FA2", "#FFB347", "#FFEE63", "#70E68E", "#59B8FF"];
+        rb.forEach((col, ci) => {
+          const rad = 14 - ci * 2;
+          for (let dx = -rad; dx <= rad; dx++) {
+            const dy = Math.round(Math.sqrt(Math.max(0, rad * rad - dx * dx)));
+            px(ctx, 24 + dx, y + 2 - dy, 1, 2, col);
+          }
+        });
+
+        // Sky-blue rainbow letter
+        drawBasePixelLetter(ctx, 7, y, 34, 23, "#8CE0FF", "#C4F1FF", "#59B8FF", 10);
+
+        // Fluffy white pixel clouds hugging the bottom corners
+        drawPixelCircle(ctx, 10, y + 20, 4, "#FFFFFF", "#7CB8E8");
+        drawPixelCircle(ctx, 14, y + 21, 3, "#FFFFFF");
+        drawPixelCircle(ctx, 38, y + 20, 4, "#FFFFFF", "#7CB8E8");
+        drawPixelCircle(ctx, 34, y + 21, 3, "#FFFFFF");
+
+        // Golden sun-sparkle seal
+        drawPixelCircle(ctx, 24, y + 10, 4, "#FFE047", PAL.out);
+        px(ctx, 23, y + 9, 2, 2, "#FFFFFF");
+      } else if (letter.id === "star") {
+        // Floating stardust above
+        drawSparkle(ctx, 10, y - 4, 2, "#FFE066");
+        drawSparkle(ctx, 38, y - 5, Math.sin(t * 4) > 0 ? 2 : 1, "#FFFFFF");
+
+        // Cosmic pastel lavender letter
+        drawBasePixelLetter(ctx, 7, y, 34, 23, "#C79BFF", "#E4CCFF", "#9B67E0", 10);
+
+        // Big pulsing 5-point golden pixel star centerpiece
+        const pulse = Math.sin(t * 4 + phaseOffset) > 0.2 ? 1 : 0;
+        const sy = y + 10 - pulse;
+        px(ctx, 22, sy - 6, 4, 12, PAL.out);
+        px(ctx, 17, sy - 1, 14, 4, PAL.out);
+        px(ctx, 19, sy - 3, 10, 8, PAL.out);
+        px(ctx, 23, sy - 5, 2, 10, "#FFD54F");
+        px(ctx, 18, sy, 12, 2, "#FFD54F");
+        px(ctx, 20, sy - 2, 8, 6, "#FFE875");
+        px(ctx, 23, sy, 2, 2, "#FFFFFF");
+      } else if (letter.id === "bear") {
+        // Round teddy-bear ears on top corners
+        drawPixelCircle(ctx, 12, y - 2, 4, "#B57947", PAL.out);
+        drawPixelCircle(ctx, 12, y - 2, 2, "#F2D3A8");
+        drawPixelCircle(ctx, 36, y - 2, 4, "#B57947", PAL.out);
+        drawPixelCircle(ctx, 36, y - 2, 2, "#F2D3A8");
+
+        // Cozy teddy-brown envelope
+        drawBasePixelLetter(ctx, 7, y, 34, 23, "#B87B4B", "#D19564", "#8F5932", 10);
+
+        // Cream bear muzzle, button nose, eyes & cheeks
+        px(ctx, 18, y + 7, 12, 8, PAL.out);
+        px(ctx, 19, y + 8, 10, 6, "#F7DFBA");
+        px(ctx, 22, y + 9, 4, 2, PAL.out);
+        px(ctx, 23, y + 11, 2, 2, PAL.out);
+        px(ctx, 13, y + 8, 3, blink ? 1 : 3, PAL.out);
+        px(ctx, 32, y + 8, 3, blink ? 1 : 3, PAL.out);
+        px(ctx, 11, y + 12, 4, 2, PAL.blush);
+        px(ctx, 33, y + 12, 4, 2, PAL.blush);
+      } else if (letter.id === "frog") {
+        // Two big cheerful frog eyes perched on top
+        drawPixelCircle(ctx, 14, y - 2, 5, "#74D654", PAL.out);
+        px(ctx, 12, y - 4, 4, 4, "#FFFFFF");
+        px(ctx, 13, y - 3, 2, blink ? 1 : 2, PAL.out);
+        drawPixelCircle(ctx, 34, y - 2, 5, "#74D654", PAL.out);
+        px(ctx, 32, y - 4, 4, 4, "#FFFFFF");
+        px(ctx, 33, y - 3, 2, blink ? 1 : 2, PAL.out);
+
+        // Bright lily-pad green frog envelope
+        drawBasePixelLetter(ctx, 7, y, 34, 23, "#74D654", "#9BE87E", "#4BA83E", 10);
+
+        // Soft pale-green froggy belly pocket, pink blush & happy smile
+        px(ctx, 15, y + 14, 18, 7, "#D6FAD0");
+        px(ctx, 11, y + 8, 4, 2, "#FF8FB1");
+        px(ctx, 33, y + 8, 4, 2, "#FF8FB1");
+        px(ctx, 18, y + 9, 12, 1, PAL.out);
+        px(ctx, 17, y + 8, 1, 1, PAL.out);
+        px(ctx, 30, y + 8, 1, 1, PAL.out);
+      } else {
+        // "heart": Twin floating mini hearts above + scalloped love-letter envelope
+        const beat = Math.sin(t * 4.5 + phaseOffset) > 0.45 ? 1 : 0;
+        drawTinyHeart(ctx, 10, y - 8 - beat, "#FF5C8A");
+        drawTinyHeart(ctx, 33, y - 7 + beat, "#FFA8C6");
+
+        // Scalloped twin heart lobes crowning the top of the letter
+        drawPixelCircle(ctx, 16, y + 1, 6, "#FF7AA8", PAL.out);
+        drawPixelCircle(ctx, 32, y + 1, 6, "#FF7AA8", PAL.out);
+
+        // Rose-pink love envelope
+        drawBasePixelLetter(ctx, 7, y, 34, 23, "#FF7AA8", "#FFB3CE", "#DE4E7E", 10);
+
+        // White pixel-lace trim along bottom
+        for (let lx = 9; lx < 39; lx += 4) {
+          px(ctx, lx, y + 20, 2, 2, "#FFFDF5");
+        }
+
+        // Pulsing glossy ruby heart centerpiece
+        const hy = y + 9 - beat;
+        px(ctx, 18, hy - 3, 5, 5, PAL.out);
+        px(ctx, 25, hy - 3, 5, 5, PAL.out);
+        px(ctx, 18, hy - 1, 12, 4, PAL.out);
+        px(ctx, 19, hy + 3, 10, 2, PAL.out);
+        px(ctx, 21, hy + 5, 6, 2, PAL.out);
+        px(ctx, 23, hy + 7, 2, 1, PAL.out);
+        px(ctx, 19, hy - 2, 4, 4, "#FF3366");
+        px(ctx, 25, hy - 2, 4, 4, "#FF3366");
+        px(ctx, 19, hy, 10, 3, "#FF3366");
+        px(ctx, 20, hy + 3, 8, 2, "#D61F52");
+        px(ctx, 22, hy + 5, 4, 1, "#D61F52");
+        px(ctx, 20, hy - 1, 2, 2, "#FFC2D6");
+        px(ctx, 20, hy - 1, 1, 1, "#FFFFFF");
+      }
+    }
+
+    function updateLetterPickerSubtitle() {
+      const openedCount = Object.keys(state.openedLetters).length;
+      const subEl = document.getElementById("letterPickerSubtitle");
+      if (subEl) {
+        subEl.textContent = `★ Pilih satu dari 12 surat piksel untuk dibuka! (${openedCount}/12 dibuka) ★`;
+      }
+    }
+
+    function buildLetterPicker() {
+      letterGridEl.innerHTML = "";
+      letterCardCanvases.length = 0;
+
+      state.letters.forEach((letter, idx) => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "letter-card" + (state.openedLetters[idx] ? " opened" : "");
+        card.style.setProperty("--card-accent", letter.accent);
+        card.title = `Buka surat #${String(idx + 1).padStart(2, "0")} ${letter.label}`;
+
+        const numLabel = "#" + String(idx + 1).padStart(2, "0");
+        card.innerHTML = `
+          <span class="letter-card-num">${numLabel}</span>
+          <span class="letter-card-status">READ ✓</span>
+          <canvas class="letter-card-canvas" width="48" height="40"></canvas>
+          <span class="letter-card-label">${letter.label}</span>
+        `;
+
+        const cvs = card.querySelector("canvas");
+        letterCardCanvases.push(cvs);
+
+        card.addEventListener("click", () => selectLetter(idx));
+        letterGridEl.appendChild(card);
+      });
+
+      updateLetterPickerSubtitle();
+    }
+
+    function refreshLetterCardStatuses() {
+      const cards = letterGridEl.querySelectorAll(".letter-card");
+      cards.forEach((card, idx) => {
+        card.classList.toggle("opened", Boolean(state.openedLetters[idx]));
+      });
+      updateLetterPickerSubtitle();
+    }
+
+    function renderLetterPicker(t) {
+      state.letters.forEach((letter, idx) => {
+        const cvs = letterCardCanvases[idx];
+        if (cvs) {
+          drawPixelLetterDesign(cvs.getContext("2d"), letter, t, idx * 0.55);
+        }
+      });
+    }
+
+    function selectLetter(idx) {
+      state.selectedLetterIndex = idx;
+      state.letterOpened = false;
+      clearInterval(state.typewriterTimer);
+
+      const letter = state.letters[idx];
+      const numLabel = "#" + String(idx + 1).padStart(2, "0");
+      document.getElementById("envelopeHeading").textContent = `${numLabel} SURAT ${letter.label}`;
+      document.getElementById("letterPickerView").classList.add("hidden");
+      document.getElementById("letterView").classList.remove("show");
+      document.getElementById("envelopeView").classList.remove("hidden");
+
+      SoundEngine.blip();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function backToLetterPicker() {
+      clearInterval(state.typewriterTimer);
+      state.selectedLetterIndex = null;
+      state.letterOpened = false;
+      document.getElementById("envelopeView").classList.add("hidden");
+      document.getElementById("letterView").classList.remove("show");
+      document.getElementById("letterPickerView").classList.remove("hidden");
+      refreshLetterCardStatuses();
+      SoundEngine.blip();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function drawEnvelopeScene(t) {
+      const idx = state.selectedLetterIndex !== null ? state.selectedLetterIndex : 0;
+      const letter = state.letters[idx];
+      drawPixelLetterDesign(envCtx, letter, t, 0);
+      // Extra festive corner sparkles around the big sealed letter
+      drawSparkle(envCtx, 4, 6 + Math.round(Math.sin(t * 3) * 1), Math.sin(t * 4) > 0 ? 2 : 1, "#FFF59D");
+      drawSparkle(envCtx, 43, 6 - Math.round(Math.sin(t * 3) * 1), Math.sin(t * 4 + 1.5) > 0 ? 2 : 1, "#FFD4F2");
+    }
+
+    function drawMiniLetterCapys(t) {
+      miniLeftCtx.clearRect(0, 0, 28, 28);
+      miniRightCtx.clearRect(0, 0, 28, 28);
+
+      const b1 = Math.sin(t * 2.2) > 0.3 ? 1 : 0;
+      const b2 = Math.sin(t * 2.2 + 1.5) > 0.3 ? 1 : 0;
+
+      // Left corner cozy yuzu capybara
+      drawCapybara(miniLeftCtx, 1, 2, {
+        facingLeft: false,
+        yuzu: true,
+        happy: true,
+        breath: b1
+      });
+
+      // Right corner cozy party-hat capybara
+      drawCapybara(miniRightCtx, 1, 2, {
+        facingLeft: true,
+        hat: true,
+        happy: true,
+        breath: b2
+      });
+
+      // Keep the chosen letter's pixel-art stamp animated in the stationery corner
+      const idx = state.selectedLetterIndex !== null ? state.selectedLetterIndex : 0;
+      drawPixelLetterDesign(letterStampCtx, state.letters[idx], t, idx * 0.4);
+    }
+
+    function getCurrentLetterText() {
+      const idx = state.selectedLetterIndex !== null ? state.selectedLetterIndex : 0;
+      return state.letters[idx] ? state.letters[idx].message : state.letterText;
+    }
+
+    function startTypewriter() {
+      clearInterval(state.typewriterTimer);
+      state.typewriterPos = 0;
+      state.typewriterDone = false;
+      const text = getCurrentLetterText();
+      const bodyEl = document.getElementById("letterBodyText");
+      bodyEl.textContent = "";
+
+      state.typewriterTimer = setInterval(() => {
+        if (state.typewriterPos < text.length) {
+          state.typewriterPos += 2;
+          bodyEl.textContent = text.slice(0, state.typewriterPos);
+        } else {
+          finishTypewriter();
+        }
+      }, 28);
+    }
+
+    function finishTypewriter() {
+      clearInterval(state.typewriterTimer);
+      const text = getCurrentLetterText();
+      state.typewriterPos = text.length;
+      state.typewriterDone = true;
+      document.getElementById("letterBodyText").textContent = text;
+    }
+
+    function openLetter(skipConfetti = false) {
+      const idx = state.selectedLetterIndex !== null ? state.selectedLetterIndex : 0;
+      state.selectedLetterIndex = idx;
+      state.letterOpened = true;
+      state.openedLetters[idx] = true;
+
+      const letter = state.letters[idx];
+      const numLabel = "#" + String(idx + 1).padStart(2, "0");
+
+      // Safely update stationery header & border accent to match the chosen pixel letter
+      const headingEl = document.getElementById("letterCardHeading");
+      headingEl.textContent = `${letter.icon} DEAR `;
+      const nameSpan = document.createElement("span");
+      nameSpan.className = "recipient-name-display";
+      nameSpan.textContent = state.recipientName.toUpperCase();
+      headingEl.appendChild(nameSpan);
+      headingEl.appendChild(document.createTextNode(","));
+
+      document.getElementById("letterCardBadge").textContent = `${numLabel} ${letter.label}`;
+      document.getElementById("stationeryCard").style.boxShadow =
+        `inset 0 0 0 6px ${letter.envFlap}, inset 0 0 0 10px #FFFDF5, 0 8px 0 0 rgba(59, 35, 20, 0.28)`;
+
+      document.getElementById("letterPickerView").classList.add("hidden");
+      document.getElementById("envelopeView").classList.add("hidden");
+      document.getElementById("letterView").classList.add("show");
+      refreshLetterCardStatuses();
+
+      if (!skipConfetti) {
+        SoundEngine.fanfare();
+        triggerConfettiShower(55);
+      } else {
+        SoundEngine.blip();
+      }
+      startTypewriter();
+    }
+
+    function navigateLetter(delta) {
+      const cur = state.selectedLetterIndex !== null ? state.selectedLetterIndex : 0;
+      const next = (cur + delta + state.letters.length) % state.letters.length;
+      state.selectedLetterIndex = next;
+      openLetter(true);
+    }
+
+    document.getElementById("openLetterBtn").addEventListener("click", () => openLetter(false));
+    envelopeCanvas.addEventListener("pointerdown", () => openLetter(false));
+    document.getElementById("envelopeBackToPickerBtn").addEventListener("click", backToLetterPicker);
+    document.getElementById("letterBackToPickerBtn").addEventListener("click", backToLetterPicker);
+    document.getElementById("prevLetterBtn").addEventListener("click", () => navigateLetter(-1));
+    document.getElementById("nextLetterBtn").addEventListener("click", () => navigateLetter(1));
+    document.getElementById("pickerToPhotosBtn").addEventListener("click", () => showPage(4));
+    document.getElementById("pickerBackToCakeBtn").addEventListener("click", () => showPage(2));
+
+    document.getElementById("stationeryCard").addEventListener("click", () => {
+      if (!state.typewriterDone) {
+        finishTypewriter();
+        SoundEngine.blip();
+      }
+    });
+
+    /* ============================================================
+       9. PAGE 4: 6 DECORATED PIXEL-ART PHOTO FRAMES & LIGHTBOX
+    ============================================================ */
+    const photoCanvases = [];
+    const photoGridEl = document.getElementById("photoGrid");
+    const photoFileInput = document.getElementById("photoFileInput");
+    const lightboxCanvas = document.getElementById("lightboxCanvas");
+    const lightboxCtx = lightboxCanvas.getContext("2d");
+
+    function buildPhotoGrid() {
+      photoGridEl.innerHTML = "";
+      photoCanvases.length = 0;
+
+      state.photos.forEach((photo, idx) => {
+        const frame = document.createElement("div");
+        frame.className = "pixel-photo-frame";
+        frame.style.setProperty("--frame-accent", photo.accent);
+        frame.style.setProperty("--tape-color", photo.tape);
+        frame.style.setProperty("--badge-bg", photo.badgeBg);
+        frame.style.setProperty("--tilt-hover", photo.tilt);
+
+        frame.innerHTML = `
+          <div class="pixel-tape"></div>
+          <div class="frame-corner-badge tl">${photo.badge1}</div>
+          <div class="frame-corner-badge br">${photo.badge2}</div>
+          <div class="photo-window">
+            <canvas width="64" height="48" data-photo-canvas="${idx}"></canvas>
+            <img alt="${photo.caption}" data-photo-img="${idx}" style="display:none;" />
+          </div>
+          <div class="photo-caption-bar">
+            <span class="photo-caption-text" data-photo-caption="${idx}">${photo.caption}</span>
+            <button type="button" class="photo-upload-mini access-only" data-photo-upload="${idx}" title="Unggah fotomu ke bingkai piksel ini">📷</button>
+          </div>
+        `;
+
+        const cvs = frame.querySelector(`[data-photo-canvas="${idx}"]`);
+        photoCanvases.push(cvs);
+
+        // Open lightbox on frame click
+        frame.addEventListener("click", (e) => {
+          if (e.target.closest("[data-photo-upload]")) return;
+          openPhotoModal(idx);
+        });
+
+        // Quick upload button inside the frame
+        frame.querySelector(`[data-photo-upload="${idx}"]`).addEventListener("click", (e) => {
+          e.stopPropagation();
+          triggerPhotoUpload(idx);
+        });
+
+        photoGridEl.appendChild(frame);
+        updatePhotoFrameUI(idx);
+      });
+    }
+
+    function updatePhotoFrameUI(idx) {
+      const photo = state.photos[idx];
+      const cvs = photoGridEl.querySelector(`[data-photo-canvas="${idx}"]`);
+      const img = photoGridEl.querySelector(`[data-photo-img="${idx}"]`);
+      const cap = photoGridEl.querySelector(`[data-photo-caption="${idx}"]`);
+      if (!cvs || !img || !cap) return;
+
+      cap.textContent = photo.caption;
+      if (photo.uploadedSrc) {
+        img.src = photo.uploadedSrc;
+        img.style.display = "block";
+        cvs.style.display = "none";
+      } else {
+        img.style.display = "none";
+        cvs.style.display = "block";
+      }
+    }
+
+    // Renders each of the 6 animated capybara pixel-art memory scenes (64x48)
+    function drawPhotoScene(ctx, scene, t) {
+      const W = 64;
+      const H = 48;
+      ctx.clearRect(0, 0, W, H);
+
+      if (scene === "spa") {
+        // Warm wooden hot-spring spa with floating yuzus & rising steam
+        px(ctx, 0, 0, W, 22, "#F9D6B0");
+        px(ctx, 0, 18, W, 6, "#C48352");
+        px(ctx, 0, 24, W, 24, "#5DC8E8");
+        px(ctx, 0, 26, W, 4, "#92E3FA");
+        // Water ripples
+        const rx = Math.round(Math.sin(t * 2.2) * 3);
+        px(ctx, 8 + rx, 34, 10, 1, "#B8F2FF");
+        px(ctx, 44 - rx, 39, 12, 1, "#B8F2FF");
+        // Floating yuzu oranges
+        const fy = Math.round(Math.sin(t * 2.5) * 1);
+        drawPixelCircle(ctx, 11, 31 + fy, 3, PAL.orange, PAL.out);
+        px(ctx, 11, 27 + fy, 2, 1, PAL.leaf);
+        drawPixelCircle(ctx, 52, 33 - fy, 3, PAL.orange, PAL.out);
+        px(ctx, 52, 29 - fy, 2, 1, PAL.leaf);
+        // Soaking capybara with yuzu on head
+        drawCapybara(ctx, 19, 14, { yuzu: true, happy: true, breath: Math.sin(t * 2) > 0 ? 1 : 0 });
+        px(ctx, 16, 33, 32, 15, "#5DC8E8");
+        px(ctx, 18, 33, 28, 2, "#B8F2FF");
+        // Gentle rising steam wisps
+        for (let i = 0; i < 3; i++) {
+          const sy = 14 - ((Math.floor(t * 8 + i * 6)) % 12);
+          px(ctx, 12 + i * 20 + Math.round(Math.sin(t * 3 + i)), sy, 2, 3, "rgba(255,255,255,0.75)");
+        }
+      } else if (scene === "picnic") {
+        // Sunny pastel berry picnic on checkered blanket
+        px(ctx, 0, 0, W, 24, "#8CE4FA");
+        px(ctx, 0, 24, W, 24, "#86DC7E");
+        drawPixelCircle(ctx, 53, 8, 5, "#FFE066");
+        // Red & white pixel checkered picnic blanket
+        for (let y = 32; y < 46; y += 3) {
+          for (let x = 8; x < 56; x += 4) {
+            const alt = ((x / 4) + ((y - 32) / 3)) % 2 === 0;
+            px(ctx, x, y, 4, 3, alt ? "#FF7A9C" : "#FFFDF5");
+          }
+        }
+        drawCapybara(ctx, 10, 16, { happy: true, breath: Math.sin(t * 2.4) > 0 ? 1 : 0 });
+        drawBabyCapybara(ctx, 41, 27, { facingLeft: true, happy: true, bounce: Math.round(Math.abs(Math.sin(t * 3)) * 2) });
+        drawCakeStrawberry(ctx, 35, 34, false);
+      } else if (scene === "starry") {
+        // Dreamy twilight starry sky with crescent moon & wishing capybara
+        px(ctx, 0, 0, W, 32, "#35245E");
+        px(ctx, 0, 18, W, 14, "#533A85");
+        px(ctx, 0, 32, W, 16, "#466E5F");
+        // Crescent pixel moon
+        drawPixelCircle(ctx, 50, 10, 5, "#FFF29C");
+        drawPixelCircle(ctx, 52, 9, 4, "#35245E");
+        // Twinkling stars
+        drawSparkle(ctx, 10, 8, Math.sin(t * 4) > 0 ? 3 : 2, "#FFF59D");
+        drawSparkle(ctx, 26, 12, Math.sin(t * 4 + 1.4) > 0 ? 2 : 1, "#FFFFFF");
+        drawSparkle(ctx, 38, 6, Math.sin(t * 4 + 2.5) > 0 ? 3 : 2, "#FFD4F2");
+        drawCapybara(ctx, 18, 17, { hat: true, happy: true, breath: Math.sin(t * 2) > 0 ? 1 : 0 });
+        drawTinyHeart(ctx, 44, 21 + Math.round(Math.sin(t * 3)), "#FF8FB1");
+      } else if (scene === "balloons") {
+        // Mini rainbow sky with bobbing animal balloon & cheering capybaras
+        px(ctx, 0, 0, W, 16, "#B952EB");
+        px(ctx, 0, 16, W, 16, "#78B8FA");
+        px(ctx, 0, 32, W, 16, "#FFB8E6");
+        const rb = ["#FF648C", "#FFB347", "#FFEE63", "#70E68E", "#59B8FF"];
+        rb.forEach((c, idx) => px(ctx, 0, 20 + idx * 2, W, 2, c));
+        const by = 12 + Math.round(Math.sin(t * 2.2) * 2);
+        drawPixelCircle(ctx, 45, by, 7, "#FFD93B", "#7D370C");
+        px(ctx, 42, by - 1, 1, 2, PAL.out);
+        px(ctx, 47, by - 1, 1, 2, PAL.out);
+        px(ctx, 44, by + 2, 2, 1, PAL.out);
+        drawCapybara(ctx, 10, 19, { happy: true, breath: Math.sin(t * 2.6) > 0 ? 1 : 0 });
+      } else if (scene === "cake") {
+        // Sweet 19th mini strawberry cake memory
+        px(ctx, 0, 0, W, 30, "#FFE4F0");
+        px(ctx, 0, 30, W, 18, "#E8C7FF");
+        drawPixelCircle(ctx, 32, 37, 16, "#FFFFFF", "#8C65BD");
+        px(ctx, 18, 25, 28, 12, PAL.out);
+        px(ctx, 19, 26, 26, 10, "#F8C246");
+        px(ctx, 19, 29, 26, 4, "#FFFDF5");
+        px(ctx, 19, 25, 26, 4, "#FF88B4");
+        // Mini twin candles + flickering flames
+        px(ctx, 27, 17, 3, 8, "#FF6CA8");
+        px(ctx, 34, 17, 3, 8, "#52B5FF");
+        const fl = Math.sin(t * 9) > 0 ? 1 : 0;
+        px(ctx, 28, 13 - fl, 2, 4, "#FFD54F");
+        px(ctx, 35, 13 + fl, 2, 4, "#FFD54F");
+        drawBabyCapybara(ctx, 3, 29, { happy: true, bounce: Math.round(Math.abs(Math.sin(t * 4)) * 2) });
+        drawBabyCapybara(ctx, 46, 29, { facingLeft: true, happy: true, bounce: Math.round(Math.abs(Math.sin(t * 4 + 1.5)) * 2) });
+      } else {
+        // "crew": Full party crew hugging together with confetti
+        px(ctx, 0, 0, W, 32, "#A8E6FF");
+        px(ctx, 0, 32, W, 16, "#A6E89E");
+        drawFrontCapybara(ctx, 4, 16, { yuzu: true, happy: true });
+        drawFrontCapybara(ctx, 21, 15, { hat: true, happy: true, breath: Math.sin(t * 3) > 0 ? 1 : 0 });
+        drawFrontCapybara(ctx, 37, 16, { gift: true, happy: true });
+        drawTinyHeart(ctx, 30, 5 + Math.round(Math.sin(t * 3) * 1.5), "#FF5C8A");
+        drawSparkle(ctx, 10, 8, 2, "#FFD54F");
+        drawSparkle(ctx, 54, 9, 2, "#FFD54F");
+      }
+    }
+
+    function renderAllPhotos(t) {
+      state.photos.forEach((photo, idx) => {
+        if (!photo.uploadedSrc && photoCanvases[idx]) {
+          drawPhotoScene(photoCanvases[idx].getContext("2d"), photo.scene, t);
+        }
+      });
+
+      // Keep lightbox canvas animated when viewing a pixel-art frame
+      if (state.activePhotoIndex !== null) {
+        const activePhoto = state.photos[state.activePhotoIndex];
+        if (activePhoto && !activePhoto.uploadedSrc) {
+          drawPhotoScene(lightboxCtx, activePhoto.scene, t);
+        }
+      }
+    }
+
+    function openPhotoModal(idx) {
+      state.activePhotoIndex = idx;
+      const photo = state.photos[idx];
+      const modal = document.getElementById("photoModal");
+      const img = document.getElementById("lightboxImg");
+      const resetBtn = document.getElementById("lightboxResetBtn");
+      const capInput = document.getElementById("lightboxCaptionInput");
+
+      document.getElementById("photoModalTitle").textContent = `★ BINGKAI #${idx + 1}: ${photo.caption}`;
+      capInput.value = photo.caption;
+
+      if (photo.uploadedSrc) {
+        img.src = photo.uploadedSrc;
+        img.style.display = "block";
+        lightboxCanvas.style.display = "none";
+        resetBtn.style.display = editAccessGranted ? "inline-flex" : "none";
+      } else {
+        img.style.display = "none";
+        lightboxCanvas.style.display = "block";
+        resetBtn.style.display = "none";
+      }
+
+      modal.classList.add("open");
+      SoundEngine.blip();
+    }
+
+    function closePhotoModal() {
+      document.getElementById("photoModal").classList.remove("open");
+      state.activePhotoIndex = null;
+    }
+
+    function triggerPhotoUpload(idx) {
+      if (!editAccessGranted) return;
+      state.uploadTargetIndex = idx;
+      photoFileInput.value = "";
+      photoFileInput.click();
+    }
+
+    photoFileInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file || state.uploadTargetIndex === null) return;
+
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const idx = state.uploadTargetIndex;
+        state.photos[idx].uploadedSrc = ev.target.result;
+        updatePhotoFrameUI(idx);
+        if (state.activePhotoIndex === idx) {
+          openPhotoModal(idx);
+        }
+        SoundEngine.fanfare();
+        showToast("FOTO DITAMBAHKAN KE BINGKAI!");
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("lightboxUploadBtn").addEventListener("click", () => {
+      if (!editAccessGranted) return;
+      if (state.activePhotoIndex !== null) {
+        triggerPhotoUpload(state.activePhotoIndex);
+      }
+    });
+
+    document.getElementById("lightboxResetBtn").addEventListener("click", () => {
+      if (!editAccessGranted) return;
+      if (state.activePhotoIndex === null) return;
+      const idx = state.activePhotoIndex;
+      state.photos[idx].uploadedSrc = null;
+      updatePhotoFrameUI(idx);
+      openPhotoModal(idx);
+      SoundEngine.blip();
+      showToast("SENI PIKSEL DIPULIHKAN!");
+    });
+
+    document.getElementById("saveCaptionBtn").addEventListener("click", () => {
+      if (!editAccessGranted) return;
+      if (state.activePhotoIndex === null) return;
+      const idx = state.activePhotoIndex;
+      const val = document.getElementById("lightboxCaptionInput").value.trim() || "Sweet Memory";
+      state.photos[idx].caption = val;
+      updatePhotoFrameUI(idx);
+      document.getElementById("photoModalTitle").textContent = `★ BINGKAI #${idx + 1}: ${val}`;
+      SoundEngine.blip();
+      showToast("KETERANGAN TERSIMPAN!");
+    });
+
+    document.getElementById("closePhotoModalBtn").addEventListener("click", closePhotoModal);
+    document.getElementById("photoModal").addEventListener("click", (e) => {
+      if (e.target.id === "photoModal") closePhotoModal();
+    });
+
+    /* ============================================================
+       10. NAVIGATION, CUSTOMIZE MODAL, TOAST & MAIN LOOP
+    ============================================================ */
+    function buildRainbowTitle() {
+      const titleEl = document.getElementById("rainbowTitle");
+      const text = "HAPPY BIRTHDAY!";
+      const colors = ["#FF6B9D", "#FFA64D", "#FFE047", "#7BE0B8", "#6EC4FF", "#C79BFF"];
+      titleEl.innerHTML = "";
+
+      Array.from(text).forEach((ch, idx) => {
+        const span = document.createElement("span");
+        span.className = "rainbow-letter";
+        span.textContent = ch === " " ? "\u00A0" : ch;
+        span.style.color = colors[idx % colors.length];
+        span.style.animationDelay = `${(idx * 0.08).toFixed(2)}s`;
+        titleEl.appendChild(span);
+      });
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("pixelToast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => toast.classList.remove("show"), 2000);
+    }
+
+    function updateDisplayedContent() {
+      document.querySelectorAll(".recipient-name-display").forEach((el) => {
+        el.textContent = state.recipientName.toUpperCase();
+      });
+      if (state.letterOpened) {
+        if (state.typewriterDone) {
+          document.getElementById("letterBodyText").textContent = getCurrentLetterText();
+        } else {
+          startTypewriter();
+        }
+      }
+    }
+
+    function showPage(pageNum) {
+      state.currentPage = Number(pageNum);
+      document.querySelectorAll(".page-section").forEach((sec) => {
+        sec.classList.toggle("active", sec.id === `page-${state.currentPage}`);
+      });
+      document.querySelectorAll(".nav-tab").forEach((tab) => {
+        tab.classList.toggle("active", Number(tab.dataset.page) === state.currentPage);
+      });
+      SoundEngine.blip();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Top bar & CTA page navigation bindings
+    document.querySelectorAll(".nav-tab").forEach((tab) => {
+      tab.addEventListener("click", () => showPage(tab.dataset.page));
+    });
+    document.getElementById("goToCakeBtn").addEventListener("click", () => showPage(2));
+    document.getElementById("goToLetterBtn").addEventListener("click", () => showPage(3));
+    document.getElementById("photosBackToLetterBtn").addEventListener("click", () => showPage(3));
+    document.getElementById("photosBackToStartBtn").addEventListener("click", () => showPage(1));
+
+    // Celebration & music controls
+    document.getElementById("musicToggleBtn").addEventListener("click", () => SoundEngine.toggle());
+    document.getElementById("photosCelebrateBtn").addEventListener("click", () => {
+      SoundEngine.fanfare();
+      triggerConfettiShower(95);
+    });
+
+    // Customize Name & Letter modal bindings
+    function openCustomizeModal() {
+      if (!editAccessGranted) return;
+      const editIdx = state.selectedLetterIndex !== null ? state.selectedLetterIndex : 0;
+      const activeLetter = state.letters[editIdx];
+      document.getElementById("modalTitle").textContent =
+        `✎ UBAH NAMA & SURAT #${String(editIdx + 1).padStart(2, "0")} ${activeLetter.label}`;
+      document.getElementById("nameInput").value = state.recipientName;
+      document.getElementById("letterInput").value = activeLetter.message;
+      document.getElementById("customizeModal").classList.add("open");
+      SoundEngine.blip();
+    }
+
+    function closeCustomizeModal() {
+      document.getElementById("customizeModal").classList.remove("open");
+    }
+
+    (() => {
+      const TRACKS = [
+        { id: "semua", title: "Semua Aku Dirayakan", artist: "Nadin Amizah", src: "music/semua-aku-dirayakan.mp3" },
+        { id: "nina", title: "Nina", artist: ".Feast", src: "music/nina.mp3" },
+        { id: "lilin", title: "Lilin Kecil", artist: "Monica Christiana", src: "music/lilin-kecil.mp3" }
+      ];
+
+      const wrap = document.getElementById("musicOptionWrap");
+      const toggleBtn = document.getElementById("musicOptionBtn");
+      const caretEl = document.getElementById("musicOptionCaret");
+      const labelEl = document.getElementById("musicOptionLabel");
+      const menu = document.getElementById("musicMenu");
+      const badgeEl = document.getElementById("musicBadge");
+      const nowTitleEl = document.getElementById("musicNowTitle");
+      const nowArtistEl = document.getElementById("musicNowArtist");
+      const listEl = document.getElementById("musicTrackList");
+      const prevBtn = document.getElementById("musicPrevBtn");
+      const playPauseBtn = document.getElementById("musicPlayPauseBtn");
+      const nextBtn = document.getElementById("musicNextBtn");
+      const loopBtn = document.getElementById("musicLoopBtn");
+      const seekEl = document.getElementById("musicSeek");
+      const timeEl = document.getElementById("musicTime");
+      const volEl = document.getElementById("musicVolume");
+      const volPctEl = document.getElementById("musicVolPct");
+      const errEl = document.getElementById("musicError");
+
+      const audio = new Audio();
+      audio.preload = "metadata";
+      audio.volume = Number(volEl.value);
+
+      let currentIndex = -1;
+      let isLoop = true;
+      let isSeeking = false;
+      let menuOpen = false;
+      let autoplayNeedsGesture = false;
+      const trackButtons = [];
+      let offBtn = null;
+
+      function fmtTime(sec) {
+        if (!Number.isFinite(sec) || sec < 0) return "0:00";
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return `${m}:${String(s).padStart(2, "0")}`;
+      }
+
+      function clearError() {
+        errEl.textContent = "";
+        errEl.hidden = true;
+      }
+
+      function showError(msg) {
+        errEl.textContent = msg;
+        errEl.hidden = false;
+      }
+
+      function positionMenuForViewport() {
+        if (window.innerWidth <= 600) {
+          const rect = wrap.getBoundingClientRect();
+          menu.style.top = `${Math.round(rect.bottom + 8)}px`;
+        } else {
+          menu.style.top = "";
+        }
+      }
+
+      function setMenuOpen(next) {
+        menuOpen = next;
+        menu.hidden = !menuOpen;
+        toggleBtn.setAttribute("aria-expanded", String(menuOpen));
+        caretEl.textContent = menuOpen ? "▴" : "▾";
+        if (menuOpen) positionMenuForViewport();
+      }
+
+      function updateUI() {
+        const hasTrack = currentIndex >= 0 && currentIndex < TRACKS.length;
+        const playing = hasTrack && !audio.paused && !audio.ended;
+
+        toggleBtn.classList.toggle("playing", playing);
+        labelEl.textContent = playing ? "MEMUTAR" : "MUSIK";
+
+        if (!hasTrack) {
+          badgeEl.textContent = "MATI";
+          badgeEl.className = "music-badge";
+          nowTitleEl.textContent = "Belum ada lagu dipilih";
+          nowArtistEl.textContent = "Pilih lagu di bawah";
+          playPauseBtn.textContent = "▶ PUTAR";
+        } else if (playing) {
+          badgeEl.textContent = "MEMUTAR";
+          badgeEl.className = "music-badge playing";
+          nowTitleEl.textContent = TRACKS[currentIndex].title;
+          nowArtistEl.textContent = TRACKS[currentIndex].artist;
+          playPauseBtn.textContent = "❚❚ JEDA";
+        } else {
+          badgeEl.textContent = "DIJEDA";
+          badgeEl.className = "music-badge paused";
+          nowTitleEl.textContent = TRACKS[currentIndex].title;
+          nowArtistEl.textContent = TRACKS[currentIndex].artist;
+          playPauseBtn.textContent = "▶ PUTAR";
+        }
+
+        trackButtons.forEach((btn, i) => {
+          const active = i === currentIndex;
+          btn.classList.toggle("active", active);
+          btn.setAttribute("aria-pressed", String(active));
+          const mark = btn.querySelector(".music-track-mark");
+          if (mark) mark.textContent = active ? (playing ? "❚❚" : "▶") : String(i + 1);
+        });
+
+        if (offBtn) {
+          const offActive = !hasTrack;
+          offBtn.classList.toggle("active", offActive);
+          offBtn.setAttribute("aria-pressed", String(offActive));
+        }
+
+        loopBtn.classList.toggle("loop-on", isLoop);
+        loopBtn.classList.toggle("loop-off", !isLoop);
+        loopBtn.setAttribute("aria-pressed", String(isLoop));
+
+        const dur = audio.duration;
+        if (!isSeeking) {
+          seekEl.value = Number.isFinite(dur) && dur > 0 ? String((audio.currentTime / dur) * 100) : "0";
+          timeEl.textContent = `${fmtTime(audio.currentTime)} / ${fmtTime(dur)}`;
+        }
+        volPctEl.textContent = `${Math.round(audio.volume * 100)}%`;
+      }
+
+      function playCurrent() {
+        clearError();
+        const p = audio.play();
+        if (p && typeof p.catch === "function") {
+          p.catch(() => {
+            autoplayNeedsGesture = true;
+            showError("Musik belum bisa diputar otomatis. Klik Putar, atau periksa folder musik.");
+            updateUI();
+          });
+        }
+      }
+
+      function selectTrack(index, autoplay = true) {
+        clearError();
+        if (index < 0 || index >= TRACKS.length) return;
+        const track = TRACKS[index];
+        const changed = currentIndex !== index || !audio.src;
+        currentIndex = index;
+        if (changed) {
+          audio.src = track.src;
+          audio.currentTime = 0;
+          seekEl.value = "0";
+          timeEl.textContent = "0:00 / 0:00";
+        }
+        updateUI();
+        if (autoplay) {
+          playCurrent();
+        }
+      }
+
+      function stopMusic() {
+        clearError();
+        currentIndex = -1;
+        audio.pause();
+        audio.removeAttribute("src");
+        audio.load();
+        seekEl.value = "0";
+        timeEl.textContent = "0:00 / 0:00";
+        updateUI();
+      }
+
+      // Build track option buttons
+      TRACKS.forEach((track, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "music-track-btn";
+        btn.setAttribute("aria-pressed", "false");
+
+        const meta = document.createElement("span");
+        meta.className = "music-track-meta";
+        const name = document.createElement("span");
+        name.className = "music-track-name";
+        name.textContent = track.title;
+        const artist = document.createElement("span");
+        artist.className = "music-track-artist";
+        artist.textContent = track.artist;
+        meta.appendChild(name);
+        meta.appendChild(artist);
+
+        const mark = document.createElement("span");
+        mark.className = "music-track-mark";
+        mark.textContent = String(i + 1);
+
+        btn.appendChild(meta);
+        btn.appendChild(mark);
+        btn.addEventListener("click", () => {
+          if (currentIndex === i && !audio.paused) {
+            audio.pause();
+          } else {
+            selectTrack(i, true);
+          }
+        });
+        listEl.appendChild(btn);
+        trackButtons.push(btn);
+      });
+
+      offBtn = document.createElement("button");
+      offBtn.type = "button";
+      offBtn.className = "music-track-btn off-btn active";
+      offBtn.setAttribute("aria-pressed", "true");
+      const offMeta = document.createElement("span");
+      offMeta.className = "music-track-meta";
+      const offName = document.createElement("span");
+      offName.className = "music-track-name";
+      offName.textContent = "Musik Mati";
+      offMeta.appendChild(offName);
+      const offMark = document.createElement("span");
+      offMark.className = "music-track-mark";
+      offMark.textContent = "■";
+      offBtn.appendChild(offMeta);
+      offBtn.appendChild(offMark);
+      offBtn.addEventListener("click", stopMusic);
+      listEl.appendChild(offBtn);
+
+      toggleBtn.addEventListener("click", () => setMenuOpen(!menuOpen));
+
+      playPauseBtn.addEventListener("click", () => {
+        if (currentIndex < 0) {
+          selectTrack(0, true);
+        } else if (audio.paused || audio.ended) {
+          if (audio.ended) audio.currentTime = 0;
+          playCurrent();
+        } else {
+          audio.pause();
+        }
+      });
+
+      prevBtn.addEventListener("click", () => {
+        const nextIdx = currentIndex < 0 ? TRACKS.length - 1 : (currentIndex - 1 + TRACKS.length) % TRACKS.length;
+        selectTrack(nextIdx, true);
+      });
+
+      nextBtn.addEventListener("click", () => {
+        const nextIdx = currentIndex < 0 ? 0 : (currentIndex + 1) % TRACKS.length;
+        selectTrack(nextIdx, true);
+      });
+
+      loopBtn.addEventListener("click", () => {
+        isLoop = !isLoop;
+        audio.loop = isLoop;
+        updateUI();
+      });
+      audio.loop = isLoop;
+
+      seekEl.addEventListener("input", () => {
+        isSeeking = true;
+        const dur = audio.duration;
+        if (Number.isFinite(dur) && dur > 0) {
+          timeEl.textContent = `${fmtTime((Number(seekEl.value) / 100) * dur)} / ${fmtTime(dur)}`;
+        }
+      });
+      seekEl.addEventListener("change", () => {
+        const dur = audio.duration;
+        if (Number.isFinite(dur) && dur > 0) {
+          audio.currentTime = (Number(seekEl.value) / 100) * dur;
+        }
+        isSeeking = false;
+        updateUI();
+      });
+      seekEl.addEventListener("pointerup", () => { isSeeking = false; });
+      seekEl.addEventListener("blur", () => { isSeeking = false; });
+
+      volEl.addEventListener("input", () => {
+        audio.volume = Number(volEl.value);
+        updateUI();
+      });
+
+      audio.addEventListener("play", updateUI);
+      audio.addEventListener("pause", updateUI);
+      audio.addEventListener("loadedmetadata", updateUI);
+      audio.addEventListener("durationchange", updateUI);
+      audio.addEventListener("timeupdate", updateUI);
+      audio.addEventListener("ended", () => {
+        if (!isLoop && currentIndex >= 0) {
+          selectTrack((currentIndex + 1) % TRACKS.length, true);
+        } else {
+          updateUI();
+        }
+      });
+      audio.addEventListener("error", () => {
+        if (currentIndex >= 0) {
+          showError(`Lagu "${TRACKS[currentIndex].src}" tidak dapat dimuat. Pastikan folder musik berada di samping berkas HTML.`);
+        }
+        updateUI();
+      });
+
+      document.addEventListener("click", (e) => {
+        if (menuOpen && !wrap.contains(e.target)) {
+          setMenuOpen(false);
+        }
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && menuOpen) {
+          setMenuOpen(false);
+          toggleBtn.focus();
+        }
+      });
+      window.addEventListener("resize", () => {
+        if (menuOpen) positionMenuForViewport();
+      });
+
+      updateUI();
+      selectTrack(0, true);
+      const retryAutoplay = () => {
+        if (!autoplayNeedsGesture) return;
+        autoplayNeedsGesture = false;
+        playCurrent();
+      };
+      document.addEventListener("pointerdown", retryAutoplay);
+      document.addEventListener("keydown", retryAutoplay);
+    })();
+    document.getElementById("editLetterBtn").addEventListener("click", openCustomizeModal);
+    document.getElementById("editAccessBtn").addEventListener("click", () => {
+      if (editAccessGranted) {
+        editAccessGranted = false;
+        document.body.classList.remove("edit-access");
+        document.getElementById("editAccessBtn").textContent = "AKSES";
+        showToast("PENYUNTINGAN DIKUNCI");
+        return;
+      }
+      document.getElementById("accessCodeInput").value = "";
+      document.getElementById("accessError").hidden = true;
+      document.getElementById("accessModal").classList.add("open");
+    });
+    const closeAccessModal = () => document.getElementById("accessModal").classList.remove("open");
+    document.getElementById("cancelAccessBtn").addEventListener("click", closeAccessModal);
+    document.getElementById("accessModal").addEventListener("click", (e) => {
+      if (e.target.id === "accessModal") closeAccessModal();
+    });
+    const unlockEditAccess = () => {
+      const entered = document.getElementById("accessCodeInput").value;
+      if (EDIT_ACCESS_CODE && entered === EDIT_ACCESS_CODE) {
+        editAccessGranted = true;
+        document.body.classList.add("edit-access");
+        document.getElementById("editAccessBtn").textContent = "KUNCI";
+        closeAccessModal();
+        showToast("PENYUNTINGAN DIBUKA!");
+      } else {
+        document.getElementById("accessError").hidden = false;
+      }
+    };
+    document.getElementById("unlockAccessBtn").addEventListener("click", unlockEditAccess);
+    document.getElementById("accessCodeInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") unlockEditAccess();
+    });
+    document.getElementById("cancelModalBtn").addEventListener("click", closeCustomizeModal);
+    document.getElementById("customizeModal").addEventListener("click", (e) => {
+      if (e.target.id === "customizeModal") closeCustomizeModal();
+    });
+
+    document.getElementById("saveModalBtn").addEventListener("click", () => {
+      const editIdx = state.selectedLetterIndex !== null ? state.selectedLetterIndex : 0;
+      const newName = document.getElementById("nameInput").value.trim() || DEFAULT_NAME;
+      const newLetter = document.getElementById("letterInput").value.trim() || DEFAULT_LETTER;
+      state.recipientName = newName;
+      state.letters[editIdx].message = newLetter;
+      if (editIdx === 0) state.letterText = newLetter;
+      try {
+        localStorage.setItem("capy_bday_name", newName);
+        localStorage.setItem("capy_bday_letters_v1", JSON.stringify(state.letters.map((l) => l.message)));
+      } catch (e) { }
+      updateDisplayedContent();
+      closeCustomizeModal();
+      SoundEngine.fanfare();
+      showToast("SURAT DIPERBARUI! ★");
+    });
+
+    // Master animation loop driven cleanly at display refresh rate
+    function animate(now) {
+      const t = (now || 0) * 0.001;
+
+      drawSky(t);
+      updateConfetti(t);
+
+      if (state.currentPage === 1) {
+        drawHeroCapy(t);
+        drawWaddleCapy(t);
+      } else if (state.currentPage === 2) {
+        drawCakeScene(t);
+      } else if (state.currentPage === 3) {
+        if (state.selectedLetterIndex === null) {
+          renderLetterPicker(t);
+        } else if (!state.letterOpened) {
+          drawEnvelopeScene(t);
+        } else {
+          drawMiniLetterCapys(t);
+        }
+      } else if (state.currentPage === 4) {
+        renderAllPhotos(t);
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    window.addEventListener("resize", resizeConfetti);
+
+    window.onload = function () {
+      resizeConfetti();
+      buildRainbowTitle();
+      buildLetterPicker();
+      buildPhotoGrid();
+      updateDisplayedContent();
+      updateCandleUI();
+      requestAnimationFrame(animate);
+    };
+  </script>
+</body>
+
+</html>
